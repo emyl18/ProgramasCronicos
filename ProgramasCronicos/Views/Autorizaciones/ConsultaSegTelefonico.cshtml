@@ -1,0 +1,497 @@
+﻿
+@{
+    ViewBag.Title = "ConsultaSegTelefonico";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    [data-id="ddlDiagnosticos"] {
+        background-color: #133461 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        background-color: #133461 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        font-size: 11px;
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+    /*table.trigth tr,td {
+        text-align: right;
+    }*/
+
+    #header-values label, span {
+        display: inline;
+        font-size: 11px;
+    }
+
+    #header-values .col-md-12 {
+        line-height: 1.2;
+        margin-top: 10px;
+    }
+
+    #table-values {
+        /*overflow-x : scroll;*/
+    }
+
+    .profile_title {
+        margin-top: 10px;
+    }
+
+    .has-error-custom {
+        color: red;
+        border-color: red;
+    }
+</style>
+
+<link href="~/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+
+<script src="~/Scripts/accounting.min.js"></script>
+<link href="~/Content/tile.css" rel="stylesheet" />
+<link href="~/Content/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+
+<div id="consultaView">
+    <h1 style="text-align :center;color:white;">
+        Consulta Seguimiento Telefónico
+        <input type="hidden" id="empresa" value="@Session["EmpresaCodigo"]">
+        <input type="hidden" id="msg" value="@TempData["Mensaje"]">
+        <input type="hidden" id="msgErr" value="@TempData["ErrorMensaje"]">
+    </h1>
+    <div class="row shadow" style="background-color:white; margin-top: 50px;">
+        <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname">Fecha Desde  :</label>
+                        @Html.TextBox("fechadesde", DateTime.Now, new { @class = "form-control has-feedback-left", autocomplete = "off" })
+                        <span class="fa fa-calendar-o form-control-feedback left" aria-hidden="true"></span>
+                        <span id="inputSuccess2Status" class="sr-only">(success)</span>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname">Fecha Hasta  :</label>
+                        @Html.TextBox("fechahasta", DateTime.Now, new { @class = "form-control has-feedback-left", autocomplete = "off" })
+                        <span class="fa fa-calendar-o form-control-feedback left" aria-hidden="true"></span>
+                        <span id="inputSuccess3Status" class="sr-only">(success)</span>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group">
+                        <label for="fullname">Usuario  :</label>
+                        @Html.DropDownList("ddlUsuarios", TempData["ltUsuarios"] as List<SelectListItem>, new { @class = "form-control selectpicker show-tick" })
+                        @* @Html.DropDownListFor(m => Model.CodigoPrestador, Model.ListaPrestadores, new { @class = "form-control selectpicker show-tick" })*@
+                        @*@Html.TextBox("prestadorid", "1486",new { @class = "form-control", required = "required" })*@
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname"></label>
+                        <Button ID="btsubmit" class="btn btn-success" Text="Submit" onclick="return cargar();">Buscar</Button>
+                        @*<Button ID="btnSinPluri" class="btn btn-success modal" Text="Submit" onclick="return cargarPersonasSinPluri();">Sin Reg. Encuentro</Button>*@
+                        @*<Button ID="btnPluri" class="btn btn-success modal" Text="Submit" onclick="return cargarPersonasPluri();">Con Reg. Encuentro</Button>*@
+                        <Button ID="btnPendiente" class="btn btn-success" Text="Submit" onclick="return cargarPersonasPendiente();">Seg. Pendientes</Button>
+                        <div style="text-align:right; padding-top :5px;">
+                            <a href="@Url.Action("Index","Home")" class="btn btn-default">Atrás</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row shadow" style="background-color:white; margin-top: 20px; ">
+        <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+
+                    <table id="datatable-fixed-header" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%; margin-bottom:10px; margin-top:10px">
+                        <thead>
+                            <tr>
+                                <th>Afiliado</th>
+                                <th>Nombre</th>
+                                <th>Cedula</th>
+                                <th>Especialidad</th>
+                                <th>Usuario</th>
+                                <th>Fecha</th>
+
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="modal fade" id="ModalPluri" tabindex="-1" role="dialog" aria-labelledby="ModalDetalleTitle" style="margin-right: 45.5px !important;" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="margin-right: 25% !important;" role="document">
+        <div class="modal-content" style="width:auto">
+            <div class="modal-header">
+                @*<h4 class="modal-title" id="ModalfotoTitleLong"><strong>Información</strong></h4>*@
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">x</button>
+                <h4><label class="text-info" id="lblPersonasPluri"></label> </h4>
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedArchivo" style="border:0;">
+                    <div class="x_content">
+                        <form>
+                            @*<div class="form-group">
+
+
+                                </div>*@
+                            <div class="container">
+
+
+                                <div class="row">
+
+                                    @*<div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">*@
+
+                                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                        <table id="tbPluri" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%">
+                                            <thead>
+                                                <tr>
+                                                    @*<th style="width:150px">Acción</th>*@
+                                                    <th>Inicio de programa</th>
+                                                    <th>Cedula</th>
+                                                    <th>Nombre</th>
+                                                    <th>Fecha último registro</th>
+
+
+                                                </tr>
+                                            </thead>
+                                            @* <tbody></tbody>*@
+                                        </table>
+                                    </div>
+                                    @*</div>*@
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                @*  <button type="submit" class="btn btn-next btn-fill btn-success btn-wd" onclick="MoverImagen($('#lblNUCT4').text());$('#ModalDetalle').modal('hide')">Guardar </button>*@
+                <a class="btn btn-primary" onclick="$('#ModalPluri').modal('hide')">Cerrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="ModalPendiente" tabindex="-1" role="dialog" aria-labelledby="ModalDetalleTitle" style="margin-right: 45.5px !important;" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="margin-right: 25% !important;" role="document">
+        <div class="modal-content" style="width:700px">
+            <div class="modal-header">
+                @*<h4 class="modal-title" id="ModalfotoTitleLong"><strong>Información</strong></h4>*@
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">x</button>
+                @*<h4><strong><label>Personas con autorizaciones pendientes</label></strong> </h4>*@
+                <h4><strong><label class="text-info">Personas con autorizaciones pendientes</label></strong> </h4>
+
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedArchivo" style="border:0;">
+                    <div class="x_content">
+                        <form>
+                            @*<div class="form-group">
+
+                                    <h4><strong><label >Personas con autorizaciones pendientes</label></strong> </h4>
+                                </div>*@
+                            <div class="container">
+
+
+                                <div class="row">
+
+                                    @*<div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">*@
+
+                                    <div class="col-md-7 col-sm-7 col-xs-12 form-group has-feedback">
+                                        <table id="tbpendiente" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%; font-size:7px !important;">
+                                            <thead>
+                                                <tr>
+                                                    @*<th style="width:150px">Acción</th>*@
+                                                    <th>Plastico</th>
+                                                    <th style="width: 100px !important;">Afiliado</th>
+                                                    <th>Cobertura</th>
+                                                    <th>Autorización</th>
+                                                    <th>Fecha</th>
+
+
+                                                </tr>
+                                            </thead>
+                                            @* <tbody></tbody>*@
+                                        </table>
+                                    </div>
+                                    @*</div>*@
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                @*  <button type="submit" class="btn btn-next btn-fill btn-success btn-wd" onclick="MoverImagen($('#lblNUCT4').text());$('#ModalDetalle').modal('hide')">Guardar </button>*@
+                <a class="btn btn-primary" onclick="$('#ModalPendiente').modal('hide')">Cerrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="detallesModal" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title"><strong>Detalles Consulta</strong></h4>
+            </div>
+            <div class="modal-body">
+                <div id="modal-loading-view" style="text-align:center; padding: 100px;">
+                    <h1>
+                        <i class="fa fa-spinner fa-spin" style="font-size:70px;color:black"></i>
+                    </h1>
+                </div>
+                <div id="modal-content-view" class="row" style="padding: 10px">
+                    <div class="col-md-3 col-xs-12 col-lg-3">
+                        <div id="header-values" class="row">
+                            <div class="col-md-12">
+                                <div style="text-align:center;">
+                                    <img id="consulta-img" src="~/assets/img/default-avatar.png" alt="..." class="img-thumbnail">
+                                </div>
+                            </div>
+                            <span id="txt_ind_pluri"></span>
+                            <div class="col-md-12" style="margin-top:2px">
+                                <h4 id="txt_nom_ase" style="margin-top:2px"></h4>
+                            </div>
+                            <div class="col-md-12" style="margin-top:2px">
+                                <hr style="margin-top:1px; margin-bottom:2px" />
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> No. Afiliado: </label> <span id="txt_afiliado"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label> Edad: </label><span id="txt_edad"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label> Sexo: </label><span id="txt_sexo"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Tipo Afiliado: </label><span id="txt_tip_afi"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-calendar"></i> <label> Fecha: </label><span id="txt_fec_img"></span>
+                                </div>*@
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Cedula: </label><span id="txt_ced_act"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Parentesco: </label><span id="txt_parentezco"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Tipo Reclamo: </label><span id="txt_tip_rec"></span>
+                                </div>*@
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Remitente: </label><span id="txt_proveedor_remitente"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Nombre Remitente: </label><span id="txt_nombre_prov_remitente"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Diagnostico: </label> <span id="txt_diagnostico"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-money"></i><label> Monto Recibido: </label><span id="txt_monto_rec"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-money"></i><label> Monto Pagado: </label><span id="txt_monto_pag"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-money"></i><label> Monto Diferencia: </label><span id="txt_monto_diferencia"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label id="txt_session"></label>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Estatus: </label><span id="txt_desc_estatus"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Tipo Plan: </label><span id="txt_tip_pla_afi"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label id="txt_comentario"></label>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-phone"></i><label> Tel. Casa: </label><span id="txt_tel_casa"></span>
+                                </div>*@
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Celular: </label><span id="txt_tel_cel"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-phone"></i><label> Tel. Otros: </label><span id="txt_tel_otro"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-calendar"></i> <label id="txt_fecha_reclamo"></label>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Usuario Creacion: </label></i> <span id="txt_usu_crea"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Usuario Modificacion: </label><span id="txt_usu_mod"></span>
+                                </div>*@
+
+
+                        </div>
+                    </div>
+                    <div class="col-md-9 col-xs-12 col-lg-9">
+                        <div class="row">
+                            <div class="col-md-12 profile_title">
+                                <h4 style="padding-left:10px"><i class="fa fa-align-justify"></i> Detalle</h4>
+                            </div>
+                            <div class="col-md-12">
+                                <div id="table-values" class="form-group label-floating">
+                                    <table id="datatable-fixed-header" class="table table-striped datatable-buttons compact" style="width:100%; margin-top:30px">
+                                        <thead>
+                                            <tr style="border-bottom-style:hidden">
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th class="text-center" colspan="2" scope="col" style="padding:inherit">Montos</th>
+                                                <th></th>
+                                                <th></th>
+                                            </tr>
+                                            <tr>
+                                                <th scope="col">Cobertura</th>
+                                                <th scope="col">Descripción</th>
+                                                <th class="text-right" scope="col">Frecuencia</th>
+                                                <th class="text-right" scope="col" id="tdReclamado">Reclamado</th>
+                                                <th class="text-right" scope="col">Pagado</th>
+                                                <th class="text-right" scope="col" id="tdDiferencia">Diferencia</th>
+                                                <th scope="col" id="tdPorcentaje">%</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="detalles-values"></tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td><strong id="totalr"></strong></td>
+                                                <td><strong id="totalr"></strong></td>
+                                                <td><strong id="totalr"></strong></td>
+                                                <td class="text-right" id="tdmont_rec_total"><strong id="mont_rec_total">0.00</strong></td>
+                                                <td class="text-right" id="tdmont_pag_total"><strong id="mont_pag_total">0.00</strong></td>
+                                                <td class="text-right" id="tdmont_diff_total"><strong id="mont_diff_total">0.00</strong></td>
+                                                <td id="tdporciento_total"><strong id="porciento_total"></strong></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div id="button-actions-screen">
+                    <div class="btn-group" role="group" aria-label="...">
+                        <button id="cancelar-autorizacion-btn" type="button" class="btn btn-danger" onclick="$('#button-actions-screen').hide();$('#button-cancelar-screen').show();$('#motivo-cancelacion-input').val('').focus()">Cancelar Autorizacion</button>
+                        <button id="imprimir-btn" class="btn btn-default" onclick="printpage()">Imprimir</button>
+                    </div>
+                </div>
+                <div id="button-cancelar-screen" style="display: none">
+                    <div class="input-group" style="width: 80%; float: right;">
+                        <span class="input-group-btn">
+                            <button id="confirmar-cancelacion-btn" type="button" class="btn btn-danger" onclick="cancelarReclamacion()">Confirmar</button>
+                        </span>
+                        <input id="motivo-cancelacion-input" type="text" class="form-control" placeholder="Comentario" maxlength="150">
+                        <span class="input-group-btn">
+                            <button id="volver" type="button" class="btn btn-default" onclick="$('#button-actions-screen').show();$('#button-cancelar-screen').hide();$('#motivo-cancelacion-input').val('').focus()">Volver</button>
+                        </span>
+                        <span class="input-group-btn">
+                            <button id="imprimir-btn" class="btn btn-default" onclick="printpage()">Imprimir</button>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="container shadow" style="background-color:white; margin-top:40px;margin-bottom:30px;display:none" id="divDetalles">
+
+    </div>
+</div>
+
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/bootstrap-daterangepicker/daterangepicker.js"></script>
+<script src="~/scripts/datatables/jquery.dataTables.min.js"></script>
+<script src="~/scripts/datatables/dataTables.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/dataTables.buttons.min.js"></script>
+<script src="~/scripts/datatables/buttons.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/buttons.flash.min.js"></script>
+<script src="~/scripts/datatables/buttons.html5.min.js"></script>
+<script src="~/scripts/datatables/buttons.print.min.js"></script>
+<script src="~/scripts/datatables/dataTables.responsive.min.js"></script>
+<script src="~/scripts/datatables/responsive.bootstrap.js"></script>
+<script src="~/Scripts/parsley-es.js"></script>
+
+<script src="~/Scripts/autorizacionesJS/ConsultaSegTelefonico.js?v=100"></script>
+
+<style>
+    .my_class {
+        width: 50px !important;
+    }
+</style>
+
+
+
+

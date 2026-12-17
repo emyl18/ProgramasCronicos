@@ -1,0 +1,1514 @@
+﻿
+@{
+    ViewBag.Title = "Consulta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    [data-id="ddlDiagnosticos"] {
+        background-color: #133461 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        background-color: #133461 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        font-size: 11px;
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+    /*table.trigth tr,td {
+        text-align: right;
+    }*/
+
+    #header-values label, span {
+        display: inline;
+        font-size: 11px;
+    }
+
+    #header-values .col-md-12 {
+        line-height: 1.2;
+        margin-top: 10px;
+    }
+
+    #table-values {
+        /*overflow-x : scroll;*/
+    }
+
+    .profile_title {
+        margin-top: 10px;
+    }
+
+    .has-error-custom {
+        color: red;
+        border-color: red;
+    }
+
+    .ocultar {
+        visibility: hidden;
+    }
+
+    .ind_telemedicina {
+        visibility: hidden;
+    }
+
+    .derecha {
+        text-align: right !important;
+    }
+
+    #tbPluri_filter {
+        width: 900px !important;
+        text-align: right !important;
+    }
+</style>
+
+<link href="~/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+
+<script src="~/Scripts/accounting.min.js"></script>
+<link href="~/Content/tile.css" rel="stylesheet" />
+<link href="~/Content/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+
+<div id="consultaView">
+    <h1 style="text-align :center;color:white;">
+        Consulta Autorizaciones
+        <input type="hidden" id="session" value="@Session["ROL"]">
+        <input type="hidden" id="msg" value="@TempData["Mensaje"]">
+        <input type="hidden" id="msgErr" value="@TempData["ErrorMensaje"]">
+    </h1>
+    <div class="row shadow" style="background-color:white; margin-top: 50px;">
+        <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname">Fecha Desde  :</label>
+                        @Html.TextBox("fechadesde", DateTime.Now, new { @class = "form-control has-feedback-left", autocomplete = "off" })
+                        <span class="fa fa-calendar-o form-control-feedback left" aria-hidden="true"></span>
+                        <span id="inputSuccess2Status" class="sr-only">(success)</span>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname">Fecha Hasta  :</label>
+                        @Html.TextBox("fechahasta", DateTime.Now, new { @class = "form-control has-feedback-left", autocomplete = "off" })
+                        <span class="fa fa-calendar-o form-control-feedback left" aria-hidden="true"></span>
+                        <span id="inputSuccess3Status" class="sr-only">(success)</span>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group">
+                        <label for="fullname">Usuario  :</label>
+                        @Html.DropDownList("ddlUsuarios", TempData["ltUsuarios"] as List<SelectListItem>, new { @class = "form-control selectpicker show-tick", @data_live_search = "true" })
+                        @* @Html.DropDownListFor(m => Model.CodigoPrestador, Model.ListaPrestadores, new { @class = "form-control selectpicker show-tick" })*@
+                        @*@Html.TextBox("prestadorid", "1486",new { @class = "form-control", required = "required" })*@
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname"></label>
+                        <Button ID="btsubmit" class="btn btn-success" Text="Submit" onclick="return cargar();">Buscar</Button>
+                        <Button ID="btnSinPluri" class="btn btn-success " Text="Submit" onclick="return cargarPersonasSinPluri();">Con cobertura</Button>
+                        <a href="@Url.Action("Index","Home")" class="btn btn-default">Atrás</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row shadow" style="background-color:white; margin-top: 20px; ">
+        <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+
+                    <table id="datatable-fixed-header" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%; margin-bottom:10px; margin-top:10px">
+                        <thead>
+                            <tr>
+                                <th>Afiliado</th>
+                                <th style="width: 230px">Nombre</th>
+                                <th>No. Autorización</th>
+                                <th>Programa</th>
+                                <th>Tipo Consulta</th>
+                                <th>Fecha</th>
+                                <th>Monto Autorizado</th>
+                                <th>Estatus</th>
+                                <th>Usuario</th>
+                                <th>Usuario Act</th>
+                                <th></th>
+
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div>
+    @RenderPage("~/Views/Autorizaciones/DentagramaDetalle.cshtml")
+</div>
+
+<div id="detallesModal" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title"><strong>Detalles Consulta</strong></h4>
+            </div>
+            <div class="modal-body">
+                <div id="modal-loading-view" style="text-align:center; padding: 100px;">
+                    <h1>
+                        <i class="fa fa-spinner fa-spin" style="font-size:70px;color:black"></i>
+                    </h1>
+                </div>
+                <div id="modal-content-view" class="row" style="padding: 10px">
+                    <div class="col-md-3 col-xs-12 col-lg-3">
+                        <div id="header-values" class="row">
+                            <div class="col-md-12">
+                                <div style="text-align:center;">
+                                    <img id="consulta-img" src="~/assets/img/default-avatar.png" alt="..." class="img-thumbnail">
+                                </div>
+                            </div>
+                            <span id="txt_ind_capitado"></span>
+                            <span id="txt_ind_pluri"></span>
+                            <div class="col-md-12" style="margin-top:2px">
+                                <h4 id="txt_nom_ase" style="margin-top:2px"></h4>
+                            </div>
+                            <div class="col-md-12" style="margin-top:2px">
+                                <hr style="margin-top:1px; margin-bottom:2px" />
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> No. Afiliado: </label> <span id="txt_afiliado"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label> Edad: </label><span id="txt_edad"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label> Sexo: </label><span id="txt_sexo"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Tipo Afiliado: </label><span id="txt_tip_afi"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-calendar"></i> <label> Fecha: </label><span id="txt_fec_img"></span>
+                                </div>*@
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Cedula: </label><span id="txt_ced_act"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Parentesco: </label><span id="txt_parentezco"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Tipo Reclamo: </label><span id="txt_tip_rec"></span>
+                                </div>*@
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Remitente: </label><span id="txt_proveedor_remitente"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Nombre Remitente: </label><span id="txt_nombre_prov_remitente"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Diagnostico: </label> <span id="txt_diagnostico"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-money"></i><label> Monto Recibido: </label><span id="txt_monto_rec"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-money"></i><label> Monto Pagado: </label><span id="txt_monto_pag"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-money"></i><label> Monto Diferencia: </label><span id="txt_monto_diferencia"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label id="txt_session"></label>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Estatus: </label><span id="txt_desc_estatus"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Tipo Plan: </label><span id="txt_tip_pla_afi"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label id="txt_comentario"></label>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-phone"></i><label> Tel. Casa: </label><span id="txt_tel_casa"></span>
+                                </div>*@
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Celular: </label><span id="txt_tel_cel"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-phone"></i><label> Tel. Otros: </label><span id="txt_tel_otro"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-calendar"></i> <label id="txt_fecha_reclamo"></label>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Usuario Creacion: </label></i> <span id="txt_usu_crea"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Usuario Modificacion: </label><span id="txt_usu_mod"></span>
+                                </div>*@
+
+
+                        </div>
+                    </div>
+                    <div class="col-md-9 col-xs-12 col-lg-9">
+                        <div class="row">
+                            <div class="col-md-12 profile_title">
+                                <h4 style="padding-left:10px"><i class="fa fa-align-justify"></i> Detalle</h4>
+                            </div>
+                            <div class="col-md-12">
+                                <div id="table-values" class="form-group label-floating">
+                                    <table id="datatable-fixed-header" class="table table-striped datatable-buttons compact" style="width:100%; margin-top:30px">
+                                        <thead>
+                                            <tr style="border-bottom-style:hidden">
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th class="text-center" colspan="2" scope="col" style="padding:inherit">Montos</th>
+                                                <th></th>
+                                                <th></th>
+                                            </tr>
+                                            <tr>
+                                                <th scope="col">Cobertura</th>
+                                                <th scope="col">Descripción</th>
+                                                <th class="text-right" scope="col">Frecuencia</th>
+                                                <th class="text-right" scope="col" id="tdReclamado">Reclamado</th>
+                                                <th class="text-right" scope="col">Pagado</th>
+                                                <th class="text-right" scope="col" id="tdDiferencia">Diferencia</th>
+                                                <th scope="col" id="tdPorcentaje">%</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="detalles-values"></tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td><strong id="totalr"></strong></td>
+                                                <td><strong id="totalr"></strong></td>
+                                                <td><strong id="totalr"></strong></td>
+                                                <td class="text-right" id="tdmont_rec_total"><strong id="mont_rec_total">0.00</strong></td>
+                                                <td class="text-right" id="tdmont_pag_total"><strong id="mont_pag_total">0.00</strong></td>
+                                                <td class="text-right" id="tdmont_diff_total"><strong id="mont_diff_total">0.00</strong></td>
+                                                <td id="tdporciento_total"><strong id="porciento_total"></strong></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-12  ocultar" id="divTelemedicina">
+                                <h4 style="padding-left:10px" id="txtTelemedicina"><i class="fa fa-align-justify"></i> Detalle</h4>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div id="button-actions-screen">
+                    <div class="btn-group" role="group" aria-label="...">
+                        <button id="cancelar-autorizacion-btn" type="button" class="btn btn-danger" onclick="$('#button-actions-screen').hide();$('#button-cancelar-screen').show();$('#motivo-cancelacion-input').val('').focus()">Cancelar Autorizacion</button>
+                        <button id="imprimir-btn" class="btn btn-default" onclick="printpage()">Imprimir</button>
+                    </div>
+                </div>
+                <div id="button-cancelar-screen" style="display: none">
+                    <div class="input-group" style="width: 80%; float: right;">
+                        <span class="input-group-btn">
+                            <button id="confirmar-cancelacion-btn" type="button" class="btn btn-danger" onclick="MostrarAlerta()">Confirmar</button>
+                        </span>
+                        <input id="motivo-cancelacion-input" type="text" class="form-control" placeholder="Comentario" maxlength="150">
+                        <span class="input-group-btn">
+                            <button id="volver" type="button" class="btn btn-default" onclick="$('#button-actions-screen').show();$('#button-cancelar-screen').hide();$('#motivo-cancelacion-input').val('').focus()">Volver</button>
+                        </span>
+                        <span class="input-group-btn">
+                            <button id="imprimir-btn" class="btn btn-default" onclick="printpage()">Imprimir</button>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container shadow" style="background-color:white; margin-top:40px;margin-bottom:30px;display:none" id="divDetalles">
+
+</div>
+
+<div class="modal fade" id="ModalCobertura" tabindex="-1" role="dialog" aria-labelledby="ModalDetalleTitle" style="margin-right: 45.5px !important; overflow-x: auto;" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="margin-right: 45% !important;" role="document">
+        <div class="modal-content" style="width:1020px">
+            <div class="modal-header">
+                @*<h4 class="modal-title" id="ModalfotoTitleLong"><strong>Información</strong></h4>*@
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">x</button>
+                <h4><label class="text-info" id="lblPersonasPluri"></label> </h4>
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedArchivo" style="border:0;">
+                    <div class="x_content">
+                        <form>
+                            @*<div class="form-group">
+
+
+                                </div>*@
+                            <div class="container">
+
+
+                                <div class="row">
+
+                                    @*<div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">*@
+
+                                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                        <table id="tbPluri" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%">
+                                            <thead>
+                                                <tr>
+                                                    @*<th style="width:150px">Acción</th>*@
+                                                    <th>Afiliado</th>
+                                                    <th>CDperson</th>
+                                                    <th>Nombre</th>
+                                                    <th>autorizacion</th>
+                                                    <th>Cobertura</th>
+                                                    <th>Monto</th>
+                                                    <th>Tipo Consulta</th>
+                                                    <th>Estatus</th>
+                                                    <th>Fecha</th>
+                                                    <th>Usuario</th>
+
+
+                                                </tr>
+                                            </thead>
+                                            @* <tbody></tbody>*@
+                                        </table>
+                                    </div>
+                                    @*</div>*@
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                @*  <button type="submit" class="btn btn-next btn-fill btn-success btn-wd" onclick="MoverImagen($('#lblNUCT4').text());$('#ModalDetalle').modal('hide')">Guardar </button>*@
+                <a class="btn btn-primary" onclick="$('#ModalCobertura').modal('hide')">Cerrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="ModalAlerta" tabindex="-1" role="dialog" aria-labelledby="ModalDetalleTitle" style="margin-right: 45.5px !important; overflow-x: auto;" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="margin-right: 45% !important;" role="document">
+        <div class="modal-content" style="width:800px">
+            <div class="modal-header">
+                @*<h4 class="modal-title" id="ModalfotoTitleLong"><strong>Información</strong></h4>*@
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">x</button>
+                <h3> <strong>Confirmación</strong> </h3>
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedArchivo" style="border:0;">
+                    <div class="x_content">
+                        <form>
+                            @*<div class="form-group">
+
+
+                                </div>*@
+                            <div class="container">
+
+
+                                <div class="row">
+
+                                    @*<div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">*@
+
+                                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                        <h3>¿Está seguro que desea cancelar la autorización?</h3>
+                                   
+                                    </div>
+                                    @*</div>*@
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a  class="btn btn-primary" onclick="cancelarReclamacion(); $('#ModalAlerta').modal('hide');$('#detallesModal').modal('hide') ">Si </a>
+                <a class="btn btn-default" onclick="$('#ModalAlerta').modal('hide')">No</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/bootstrap-daterangepicker/daterangepicker.js"></script>
+<script src="~/scripts/datatables/jquery.dataTables.min.js"></script>
+<script src="~/scripts/datatables/dataTables.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/dataTables.buttons.min.js"></script>
+<script src="~/scripts/datatables/buttons.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/buttons.flash.min.js"></script>
+<script src="~/scripts/datatables/buttons.html5.min.js"></script>
+<script src="~/scripts/datatables/buttons.print.min.js"></script>
+<script src="~/scripts/datatables/dataTables.responsive.min.js"></script>
+<script src="~/scripts/datatables/responsive.bootstrap.js"></script>
+
+<script src="~/Scripts/autorizacionesJS/Consulta.js?v=101"></script>
+<!--<script>
+
+        $('#motivo-cancelacion-input').focus(function () {
+            if ($(this).data("requerido")) {
+                $(this).removeClass("has-error-custom").val("").data("requerido", null);;
+            }
+        });
+
+        function printpage() {
+
+            var ua = navigator.userAgent, tem,
+                M = ua.match(/(opera|chrome|safari|firefox|msie|trident(?=\/))\/?\s*(\d+)/i) || [];
+            if (/trident/i.test(M[1])) {
+                tem = /\brv[ :]+(\d+)/g.exec(ua) || [];
+
+                new PNotify({
+                    title: 'Aviso',
+                    text: '¡Favor utilizar el navegardor Chrome u otro navegardor distinto al "Explorer" para la impresión!',
+                    type: 'warning'
+                });
+                return;
+            }
+            //if (M[1] === 'Chrome') {
+            //    tem = ua.match(/\b(OPR|Edge)\/(\d+)/);
+            //    if (tem != null) return tem.slice(1).join(' ').replace('OPR', 'Opera');
+            //}
+            //M = M[2] ? [M[1], M[2]] : [navigator.appName, navigator.appVersion, '-?'];
+            //if ((tem = ua.match(/version\/(\d+)/i)) != null) M.splice(1, 1, tem[1]);
+
+
+
+            if ($("#txt_ind_pluri").text() == 'S') {
+                 $("<iframe>")                             // create a new iframe element
+                .hide()                               // make it invisible
+                .attr("src", "@Url.Action("printfactPluri", "Autorizaciones")")
+                .appendTo("body");
+
+            }
+            else {
+                if ($("#txt_ind_capitado").text() == 'S') {
+                    $("<iframe>")                             // create a new iframe element
+                        .hide()                               // make it invisible
+                        .attr("src", "@Url.Action("printfactCapitado", "Autorizaciones")")
+                        .appendTo("body");
+
+                }
+                else {
+
+                $("<iframe>")                             // create a new iframe element
+                .hide()                               // make it invisible
+                .attr("src", "@Url.Action("printfact", "Autorizaciones")")
+                .appendTo("body");
+                }
+
+
+            }
+
+                               // add iframe to the DOM to cause it to load the page
+        }
+
+        function hexToBase64(str) {
+            return btoa(String.fromCharCode.apply(null, str.replace(/\r|\n/g, "").replace(/([\da-fA-F]{2}) ?/g, "0x$1 ").replace(/ +$/, "").split(" ")));
+        }
+
+
+        function cancelarReclamacion() {
+            var input = $('#motivo-cancelacion-input');
+
+
+            if (input.data("requerido") || input.val().length == 0) {
+                input.addClass("has-error-custom").val("Requerido.").data("requerido", true);
+                return;
+
+            }
+
+            var obj = $('#detallesModal').data("modal-data");
+            var reclamacion = $("#header-values").data("autorizacion");
+            var reclamante = $("#header-values").data("reclamante");
+            var comentario = $('#motivo-cancelacion-input').val();
+            console.warn(reclamacion);
+
+          //  alert($("#txt_ind_capitado").text());
+            if ($("#txt_ind_capitado").text() == 'S') {
+
+                  $.ajax({
+                url: '@Url.Action("Actualizar_PreReclamacion")',
+                method: "POST",
+                data: {
+
+                    reclamacion: reclamacion,
+                    estatus: "CANCELADO",
+                    comentario: comentario
+
+                },
+                      success: function () {
+
+                    new PNotify({
+                        title: 'Aviso',
+                        text: '¡Proceso de cancelación realizado exitosamente!',
+                        type: 'success'
+                    });
+                    $('#button-actions-screen').hide();
+                    $('#button-cancelar-screen').show();
+                    $('#button-cancelar-screen #confirmar-cancelacion-btn, #imprimir-btn, #volver').prop("disabled", true);
+                    $('#motivo-cancelacion-input').val(responseHeader.comentario).prop("disabled", true);
+                    cargar();
+                },
+                error: function (err) {
+                    new PNotify({
+                        title: 'Aviso',
+                        text: 'Error al momento de cancelar la autorización.',
+                        type: 'error'
+                    });
+                }
+                });
+
+            }
+            else {
+  $.ajax({
+                url: '@Url.Action("cancelar_reclamacion")',
+                method: "POST",
+                data: {
+                    afiliado: reclamante,
+                    reclamacion: reclamacion.split("-")[2],
+                    numSession: obj.session,
+                    comentario: comentario
+                },
+                success: function () {
+                    new PNotify({
+                        title: 'Aviso',
+                        text: '¡Proceso de cancelación realizado exitosamente!',
+                        type: 'success'
+                    });
+                    $('#button-actions-screen').hide();
+                    $('#button-cancelar-screen').show();
+                    $('#button-cancelar-screen #confirmar-cancelacion-btn, #imprimir-btn, #volver').prop("disabled", true);
+                    $('#motivo-cancelacion-input').val(responseHeader.comentario).prop("disabled", true);
+                    cargar();
+                },
+                error: function (err) {
+                    new PNotify({
+                        title: 'Aviso',
+                        text: 'Error al momento de cancelar la autorización.',
+                        type: 'error'
+                    });
+                }
+            });
+            }
+
+
+
+        }
+
+        function cargar() {
+            $("#btsubmit").prop("disabled", true);
+            DisplayProgressMessage();
+            $('#datatable-fixed-header').DataTable().ajax.url("@Url.Action("ListaReclamaciones", "Autorizaciones")?fechaDesde=" + $("#fechadesde").val() + "&fechaHasta=" + $("#fechahasta").val() + "&usuario=" + $("#ddlUsuarios").val()).load(
+                function () {
+                //      console.log($('#datatable-fixed-header').DataTable().data().count());
+
+                    if ($('#datatable-fixed-header').DataTable().data().count() == 0) {
+                        new PNotify({
+                            title: '¡Alerta!',
+                            text: 'No existen datos con los filtros seleccionados.',
+                            type: 'error'
+                        });
+                    }
+
+                    //new PNotify({
+                    //    title: 'Alerta!',
+                    //    text: errormsg,
+                    //    type: 'error'
+                    //});
+                    $("#btsubmit").prop("disabled", false);
+                    RemoveProgressMessage();
+                }
+                );
+
+
+            return false;
+    }
+
+    function cargarPersonasSinPluri() {
+        DisplayProgressMessage();
+        $('#tbPluri').DataTable().clear().draw();
+
+        $('#ModalCobertura').css("margin-right", $(window).height() / 2 - $('.modal-content').height() / 2);
+         $("#ModalCobertura").modal("show");
+        $("#lblPersonasPluri").text("Autorizaciones con Cobertura");-->
+@*$('#tbPluri').DataTable().ajax.url("@Url.Action("ListaPresonasSinPluri", "Autorizaciones")").load(
+    function () {
+    //      console.log($('#datatable-fixed-header').DataTable().data().count());
+
+        if ($('#tbPluri').DataTable().data().count() == 0) {
+            new PNotify({
+                title: '¡Alerta!',
+                text: 'No existen datos con los filtros seleccionados.',
+                type: 'error'
+            });
+        }
+
+
+    }
+    );*@
+<!--var today = new Date();
+  var tables11 = $('#tbPluri').DataTable({
+        dom: "<'toolbar'>Bfrtip",
+        "pageLength":10,
+      fixedHeader: true,
+      destroy: true,
+        order: [[2, "asc"]],
+        buttons: [
+          {
+              text: "<i class='fa fa-copy'></i> Copy",
+              extend: "copy",
+              className: "btn-sm"
+          },
+          {
+              text: "<i class='fa fa-file-excel-o'></i> Excel",
+              extend: "csv",
+              title: 'RegistrosSinPluripatologico',
+              className: "btn-sm"
+          },
+          {
+              text: "<i class='fa fa-file-excel-o'></i> Excel",
+              extend: "excel",
+              title: 'RegistrosSinPluripatologico' ,
+              className: "btn-sm"
+          },
+          {
+              text: "<i class='fa fa-file-pdf-o'></i> PDF",
+              extend: "pdfHtml5",
+              className: "btn-sm"
+          },
+          //{
+          //    text: "<i class='fa fa-print'></i> Print",
+          //    extend: "print",
+          //    title:"Consulta Reguistro de Encuentro",
+          //    className: "btn-sm"
+          //},-->
+@*{
+        text: "<i class='fa fa-plus'></i> Volver",
+        className: "btn-sm",
+        action: function (e, dt, node, config) {
+            window.location.href = "@Url.Action("Index","Home")"
+             SelectAll();
+        }
+    }*@
+<!--],
+            "language": {
+                "sProcessing": "Procesando...",
+                "sLengthMenu": "Mostrar _MENU_ registros",
+                "sZeroRecords": "No se encontraron resultados",
+                "sEmptyTable": "Ningún dato disponible en esta tabla",
+                "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                "sInfoPostFix": "",
+                "sSearch": "Buscar:",
+                "sUrl": "",
+                "sInfoThousands": ",",
+                "sLoadingRecords": "Cargando...",
+                "oPaginate": {
+                    "sFirst": "Primero",
+                    "sLast": "Último",
+                    "sNext": "Siguiente",
+                    "sPrevious": "Anterior"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                }
+            },
+            select: true,
+            initComplete: function () {
+
+                RemoveProgressMessage();
+            },
+            columns: [
+
+                { data: 'afiliado' },
+                { data: 'cdperson' },
+                { data: 'Nombre' },
+                { data: 'autorizacion' },
+                { data: 'cobertura' },
+                { data: 'monto' },
+                { data: 'Telemedicina' },
+                { data: 'descripcion_estatus' },
+                { data: 'fecha' },
+                { data: 'UserCrea' }
+                ],
+            "ajax": {
+                "url": "@Url.Action("ListaReclamacionesCobertura", "Autorizaciones")?fechaDesde=" + $("#fechadesde").val() + " &fechaHasta=" + $("#fechahasta").val() + " & usuario=" + $("#ddlUsuarios").val(),
+            "type": "GET",
+            "dataSrc": '',
+            error: function () {
+              RemoveProgressMessage();
+               // alert('Error');
+            }
+            }
+        });
+    RemoveProgressMessage();
+
+        return false;
+}
+
+function cargarCobertura() {
+        $("#btsubmit").prop("disabled", true);
+        DisplayProgressMessage();
+        $('#datatable-fixed-header').DataTable().ajax.url("@Url.Action("ListaReclamacionesCobertura", "Autorizaciones")?fechaDesde=" + $("#fechadesde").val() + "&fechaHasta=" + $("#fechahasta").val() + "&usuario=" + $("#ddlUsuarios").val()).load(
+            function () {
+            //      console.log($('#datatable-fixed-header').DataTable().data().count());
+
+                if ($('#datatable-fixed-header').DataTable().data().count() == 0) {
+                    new PNotify({
+                        title: '¡Alerta!',
+                        text: 'No existen datos con los filtros seleccionados.',
+                        type: 'error'
+                    });
+                }
+
+                //new PNotify({
+                //    title: 'Alerta!',
+                //    text: errormsg,
+                //    type: 'error'
+                //});
+                $("#btsubmit").prop("disabled", false);
+                RemoveProgressMessage();
+            }
+            );
+
+
+        return false;
+    }
+
+    function Imprimir() {
+        var printUrl = "@Url.Action("printfact")" + "?reclamacion=" + $("#header-values").data("autorizacion");
+        $.ajax({
+            url: printUrl,
+            method: "POST",
+            success: function (response) {
+                new PNotify({
+                    title: 'Aviso',
+                    text: 'Proceso realizado exitosamente.',
+                    type: 'success'
+                });
+            },
+            error: function (err) {
+                new PNotify({
+                    title: 'Aviso',
+                    text: 'Hubo un error durante el procso de impresión.',
+                    type: 'error'
+                });
+            },
+        });
+    }
+
+
+
+    $(document).ready(function () {
+
+        var msg = '@TempData["Mensaje"]';
+        var errormsg = '@TempData["ErrorMensaje"]';
+
+        if (msg != '') {
+            new PNotify({
+                title: '¡Perfecto!',
+                text: msg,
+                type: 'success'
+            });
+        }
+
+        if (errormsg != '') {
+            new PNotify({
+                title: '¡Mensaje!',
+                text: errormsg,
+                type: 'error'
+            });
+        }
+
+        $('#fechadesde').daterangepicker({
+            singleDatePicker: true,
+            singleClasses: "picker_1"
+        }, function (start, end, label) {
+            console.log(start.toISOString(), end.toISOString(), label);
+        });
+
+        $('#fechahasta').daterangepicker({
+            singleDatePicker: true,
+            singleClasses: "picker_1"
+        }, function (start, end, label) {
+            console.log(start.toISOString(), end.toISOString(), label);
+        });-->
+@*
+    DisplayProgressMessage();*@
+
+<!--var tables1 = $('#datatable-fixed-header').DataTable({
+    dom: "<'toolbar'>Bfrtip",
+    "pageLength":10,
+    fixedHeader: true,
+   // order: [[1, "desc"]],
+    buttons: [
+      {
+          text: "<i class='fa fa-copy'></i> Copy",
+          extend: "copy",
+          className: "btn-sm"
+      },
+      {
+          text: "<i class='fa fa-file-excel-o'></i> Excel",
+          extend: "csv",
+          className: "btn-sm"
+      },
+      {
+          text: "<i class='fa fa-file-excel-o'></i> Excel",
+          extend: "excel",
+          className: "btn-sm"
+      },
+      {
+          text: "<i class='fa fa-file-pdf-o'></i> PDF",
+          extend: "pdfHtml5",
+          className: "btn-sm"
+      },
+      {
+          text: "<i class='fa fa-print'></i> Print",
+          extend: "print",
+          className: "btn-sm"
+      },-->
+@*{
+        text: "<i class='fa fa-plus'></i> Volver",
+        className: "btn-sm",
+        action: function (e, dt, node, config) {
+            window.location.href = "@Url.Action("Index","Home")"
+             SelectAll();
+        }
+    }*@
+<!--],
+                "language": {
+                    "sProcessing": "Procesando...",
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                select: true,
+                initComplete: function () {
+
+                    //RemoveProgressMessage();
+                },
+                columns: [
+
+                    { data: 'afiliado' },
+                    { data: 'Nombre' },
+                    { data: 'autorizacion' },
+                    { data: 'Programa' },
+                    { data: 'Telemedicina' },
+                  { data: 'fecha' },
+                  {
+                      data: 'monto_autorizado',
+                      "className": "text-right",
+                  },
+                  { data: 'descripcion_estatus' },
+                    { data: 'UserCrea' }
+
+
+                ],
+                createdRow: function (row, data, index) {
+
+                    var rowJq = $(row);
+
+                    rowJq.attr("data-toggle", "tooltip").attr("data-placement", "top").attr("title", "Doble click para desplegar detalles.").tooltip();
+
+                    rowJq.dblclick(function () {
+                        //$('#detallesModal').modal('show')
+                        //return;
+
+                        $("#modal-loading-view").show();
+                        $("#modal-content-view").hide();
+                        $("#button-actions-screen").hide();
+                        $('#detallesModal').modal('show');
+
+                        //console.warn(data);
+
+                        if (data.ind_telemedicina == "0") {
+                            $("#txtTelemedicina").text("");
+                            $("#divTelemedicina").addClass("ocultar");
+                        }
+                        else {
+
+                            $("#txtTelemedicina").text("CONSULTA TELEMEDICINA");
+                            $("#divTelemedicina").removeClass("ocultar");
+                        }
+
+                        if(data.ind_capitado == "N")
+                        {
+                        $.post("@Url.Action("consulta_detalles_reclamacion")" + "?autorizacion=" + data.autorizacion + "&reclamante=" + data.afiliado + "&anio=" + data.anio + "&ramo=" + data.ramo + "&reclamo=" + data.secuencial + "&tipo=" + 'T' + "&usuario=" + data.nombreUser + "&afiliado=" + data.afiliado, function (response) {
+                            responseHeader = response.Header;
+                            responseHeader.detalles = response.Detail;
+                            $("#header-values").data("reclamante", data.afiliado).data("autorizacion", data.autorizacion);
+                            //console.log(response.programa);
+                            //console.warn(responseHeader);
+                            $("#modal-loading-view").hide();
+                            $("#modal-content-view").show();
+                            $("#button-actions-screen").show();
+
+                            $('#detallesModal').data("modal-data", responseHeader);
+
+                            var fecha = new Date(parseInt(responseHeader.fecha.replace(')/', '').replace('/Date(', ''))).toDateString();
+                            $("#txt_ind_pluri").text(responseHeader.Ind_PluriPatologico).prop("hidden", true);
+                            $("#txt_ind_capitado").text(responseHeader.ind_capitado).prop("hidden", true);
+                            $("#txt_nom_ase").text(responseHeader.nombre_afiliado).parent().prop("hidden", false);
+                            $("#txt_afiliado").text(responseHeader.afiliado).parent().prop("hidden", false);
+                            $("#txt_edad").text(responseHeader.edad).parent().prop("hidden", false);
+                            $("#txt_sexo").text(responseHeader.sexo).parent().prop("hidden", false);
+                            $("#txt_tip_afi").text(responseHeader.tipo_afiliado).parent().prop("hidden", false);
+                            $("#txt_fec_img").text(fecha).parent().prop("hidden", false);
+                            $("#txt_ced_act").text(responseHeader.cedula).parent().prop("hidden", false);
+                            $("#txt_parentezco").text(responseHeader.parentesco).parent().prop("hidden", false);
+                            $("#txt_tip_rec").text(responseHeader.tipo_reclamante).parent().prop("hidden", false);
+                            $("#txt_proveedor_remitente").text(responseHeader.remitente).parent().prop("hidden", false);
+                            $("#txt_nombre_prov_remitente").text(responseHeader.nombre_remitente).parent().prop("hidden", false);
+                            $("#txt_diagnostico").text(responseHeader.diagnostico + " - " + responseHeader.desc_diagnostico).parent().prop("hidden", false);
+                            //$("#txt_desc_diagnostico").text(responseHeader.desc_diagnostico).parent().prop("hidden", false);
+
+                            //$("#txt_monto_rec").text(responseHeader.monto_reclamado).parent().prop("hidden", false);
+                            //$("#txt_monto_pag").text(responseHeader.monto_pagado).parent().prop("hidden", false);
+                            //$("#txt_monto_diferencia").text(responseHeader.monto_diferencia).parent().prop("hidden", false);
+
+                            $("#mont_pag_total").text(accounting.formatNumber(responseHeader.monto_pagado, 2));
+
+                            $("#mont_rec_total").text(accounting.formatNumber(responseHeader.monto_reclamado, 2));
+                            $("#mont_diff_total").text(accounting.formatNumber(responseHeader.monto_diferencia, 2));
+
+                            if (response.programa > 0) {
+                                $("#mont_rec_total").hide();
+                                $("#mont_diff_total").hide();
+
+                                $("#tdmont_rec_total").hide();
+                                $("#tdmont_diff_total").hide();
+                                $("#tdporciento_total").hide();
+                                $("#tdReclamado").hide();
+                                $("#tdDiferencia").hide();
+                                $("#porciento_total").hide();
+                                $("#tdPorcentaje").hide();
+                            }
+                            else {
+                                $("#tdmont_rec_total").show();
+                                $("#tdmont_diff_total").show();
+                                $("#tdporciento_total").show();
+                                $("#mont_rec_total").show();
+                                $("#mont_diff_total").show();
+                                $("#tdReclamado").show();
+                                $("#tdDiferencia").show();
+                                $("#porciento_total").show();
+                                $("#tdPorcentaje").show();
+                            }
+
+                            $("#txt_session").text(responseHeader.session).parent().prop("hidden", false);
+                            $("#txt_desc_estatus").text(responseHeader.estatus).parent().prop("hidden", false);
+                            $("#txt_tip_pla_afi").text(responseHeader.tipo_plan).parent().prop("hidden", false);
+                            //$("#txt_comentario").text(responseHeader.comentario).parent().prop("hidden", false);
+                            $("#txt_tel_casa").text(responseHeader.telefono_casa).parent().prop("hidden", false);
+                            $("#txt_tel_cel").text(responseHeader.telefono_celular).parent().prop("hidden", false);
+                            $("#txt_tel_otro").text(responseHeader.telefono_otros).parent().prop("hidden", false);
+                            //$("#txt_fecha_reclamo").text(responseHeader.fecha).parent().prop("hidden", false);
+                            $("#txt_usu_crea").text(responseHeader.UserCrea).parent().prop("hidden", false);
+                            $("#txt_usu_mod").text(responseHeader.UserModif).parent().prop("hidden", false);
+
+
+                            if ((responseHeader.nombre_afiliado || "").length == 0) $("#txt_nom_ase").parent().prop("hidden", true);
+                            if (responseHeader.afiliado.length == 0) $("#txt_afiliado").parent().prop("hidden", true);
+                            if (responseHeader.edad.length == 0) $("#txt_edad").parent().prop("hidden", true);
+                            if (responseHeader.sexo.length == 0) $("#txt_sexo").parent().prop("hidden", true);
+                            if (responseHeader.tipo_afiliado.length == 0) $("#txt_tip_afi").parent().prop("hidden", true);
+                            if (responseHeader.fecha_ser.length == 0) $("#txt_fec_img").parent().prop("hidden", true);
+                            if (responseHeader.cedula.length == 0) $("#txt_ced_act").parent().prop("hidden", true);
+                            if (responseHeader.parentesco.length == 0) $("#txt_parentezco").parent().prop("hidden", true);
+                            if (responseHeader.tipo_reclamante.length == 0) $("#txt_tip_rec").parent().prop("hidden", true);
+                            if (responseHeader.remitente.length == 0) $("#txt_proveedor_remitente").parent().prop("hidden", true);
+                            if (responseHeader.nombre_remitente.length == 0) $("#txt_nombre_prov_remitente").parent().prop("hidden", true);
+                            if (responseHeader.diagnostico.length == 0) $("#txt_diagnostico").parent().prop("hidden", true);
+
+                            //if (responseHeader.monto_reclamado.length == 0) $("#txt_monto_rec").parent().prop("hidden", true);
+                            //if (responseHeader.monto_pagado.length == 0) $("#txt_monto_pag.").parent().prop("hidden", true);
+                            //if (responseHeader.monto_diferencia.length == 0) $("#txt_monto_diferencia").parent().prop("hidden", true);
+
+                            if (responseHeader.session.length == 0) $("#txt_session").parent().prop("hidden", true);
+                            if (responseHeader.estatus.length == 0) $("#txt_desc_estatus").parent().prop("hidden", true);
+                            if (responseHeader.tipo_plan.length == 0) $("#txt_tip_pla_afi").parent().prop("hidden", true);
+
+                            if (responseHeader.telefono_casa.length == 0) $("#txt_tel_casa").parent().prop("hidden", true);
+                            if (responseHeader.telefono_celular.length == 0) $("#txt_tel_cel").parent().prop("hidden", true);
+                            if (responseHeader.telefono_otros.length == 0) $("#txt_tel_otro").parent().prop("hidden", true);
+
+                            if (responseHeader.UserCrea.length == 0) $("#txt_usu_crea").parent().prop("hidden", true);
+                            if (responseHeader.UserModif.length == 0) $("#txt_usu_mod").parent().prop("hidden", true);
+
+                            if (responseHeader.foto && responseHeader.foto.length > 0) {
+                                try {
+                                    //$("#consulta-img").attr("src", "data:image/jpeg;base64," + hexToBase64(responseHeader.foto));
+                                    //$("#consulta-img").attr("src", "data:image/jpeg;base64," + hexToBase64(responseHeader.foto));
+                                    $("#consulta-img").attr("src", "data:image/jpeg;base64," + responseHeader.foto);
+                                    $("#consulta-img").attr("src", "data:image/jpeg;base64," + responseHeader.foto);
+                                }
+                                catch (err) {
+                                    $("#consulta-img").attr("src", "/assets/img/default-avatar.png");
+                                    $("#consulta-img").attr("src", "/assets/img/default-avatar.png");
+                                }
+                            }
+                            debugger
+                            if (responseHeader.estatus != 'APERTURADA' && responseHeader.estatus != "PENDIENTE DOCUMENTO O REGISTRO" && responseHeader.estatus !="PENDIENTE") {
+                                $('#button-actions-screen').hide();
+                                $('#button-cancelar-screen').show();
+                                debugger
+                               $('#button-cancelar-screen #confirmar-cancelacion-btn, #imprimir-btn, #volver').prop("disabled", true);
+                                $('#motivo-cancelacion-input').val(responseHeader.comentario).prop("disabled", true);
+                            }
+
+                            //headerHtml.find('div[data-toggle="tooltip"]').remove();
+
+                            //for (var item in responseHeader) {
+                            //    if (item != "detalles" && responseHeader[item] && responseHeader[item].length > 0) {
+                            //        var div = $('<div style="cursor:pointer;" class="col-md-12 col-xs-12" data-toggle="tooltip" data-placement="left" title="' + item + '"></div>');
+
+
+                            //        var elem = null;
+
+                            //        if (item == "nom_ase")
+                            //            elem = $('<h4 class="' + item + '">' + responseHeader[item] + '</h4>');
+
+                            //        else if (item == "fec_img" || item == "fecha_reclamo")
+                            //            elem = $('<span><i class="fa fa-calendar" aria-hidden="true"></i> <span class="' + item + '"> ' + responseHeader[item] + '</span></span>');
+
+                            //        else if (item == "monto_rec" || item == "monto_pag" || item == "monto_diferencia")
+                            //            elem = $('<span><i class="fa fa-money" aria-hidden="true"></i> <span class="' + item + '"> ' + responseHeader[item] + '</span></span>');
+
+                            //        else if (item == "tel_casa" || item == "tel_cel" || item == "tel_otro")
+                            //            elem = $('<span><i class="fa fa-phone" aria-hidden="true"></i> <span class="' + item + '"> ' + responseHeader[item] + '</span></span>');
+
+                            //        else
+                            //            elem = $('<span><span class="' + item + '"><i class="fa fa-user-circle user-profile-icon"></i> ' + responseHeader[item] + '</span></span>');
+
+                            //        div.css({
+                            //            paddingTop: 5
+                            //        });
+
+                            //        div.append(elem);
+                            //        headerHtml.append(div);
+                            //    }
+                            //}
+
+                            var detallesHtml = $(".detalles-values");
+
+                            detallesHtml.children().remove();
+
+                            for (var item in responseHeader.detalles) {
+                                var tr = $("<tr></tr>");
+
+                                var row = responseHeader.detalles[item];
+                                var x = 0;
+                                //console.log(responseHeader);
+
+                                for (var col in row) {
+
+                                    if (x >= 3 && x < 6) {
+
+                                        if (response.programa > 0) {
+                                            if (x == 4) {
+                                                if (responseHeader.Medicamento == "S") {
+                                                    var column = $('<td class="' + col + '  text-right"></td>')
+                                                    tr.append(column);
+                                                }
+                                                else {
+                                                    var column = $('<td class="' + col + '  text-right">' + accounting.formatNumber(row[col], 2) + '</td>')
+                                                    tr.append(column);
+                                                }
+
+                                            }
+                                        }
+                                        else {
+                                            var column = $('<td class="' + col + '  text-right">' + accounting.formatNumber(row[col], 2) + '</td>')
+                                            tr.append(column);
+                                        }
+
+                                    }
+                                    else {
+                                        if (response.programa > 0) {
+                                            //if (x == 6) {
+                                            //    var column = $('<td class="' + col + '">' + row[col] + '</td>')
+                                            //    tr.append(column);
+                                            //}
+                                            //else
+                                            if (x < 6) {
+                                                if (col == 'descripcion' && row["ind_telemedicina"] == "1") {
+                                                    var column = $('<td class="' + col + '"> <i class="fa fa-phone"  style="font-size:18px;color:red"></i>'   + row[col] + '</td>')
+                                                    tr.append(column);
+                                                }
+                                                else {
+                                                    var column = $('<td class="' + col + '"> ' + row[col] + '</td>')
+                                                    tr.append(column);
+                                                }
+
+                                            }
+                                        }
+                                        else {
+                                            if (col == 'descripcion' && row["ind_telemedicina"] == "1") {
+                                                var column = $('<td class="' + col + '"> <i class="fa fa-phone"  style="font-size:18px;color:red"></i> ' + row[col] + '</td>')
+                                                tr.append(column);
+                                            }
+                                            else {
+                                                var column = $('<td class="' + col + '"> ' + row[col] + '</td>')
+                                                tr.append(column);
+                                            }
+                                        }
+                                    }
+                                    x++;
+                                    //console.log(row[col]);
+                                }
+                                detallesHtml.append(tr);
+                            }
+
+
+                            $('[data-toggle="tooltip"]').tooltip();
+
+                        });
+
+                        }
+                        else
+                        {
+                            $.post("@Url.Action("consulta_detalles_PreReclamacion")" + "?autorizacion=" + data.autorizacion + "&reclamante=" + data.afiliado + "&anio=" + data.anio + "&ramo=" + data.ramo + "&reclamo=" + data.secuencial + "&tipo=" + 'T' + "&usuario=" + data.nombreUser + "&afiliado=" + data.afiliado, function (response) {
+                            responseHeader = response.Header;
+                            responseHeader.detalles = response.Detail;
+                            $("#header-values").data("reclamante", data.afiliado).data("autorizacion", data.autorizacion);
+                            //console.log(response.programa);
+                            //console.warn(responseHeader);
+                            $("#modal-loading-view").hide();
+                            $("#modal-content-view").show();
+                            $("#button-actions-screen").show();
+
+                            $('#detallesModal').data("modal-data", responseHeader);
+
+                            var fecha = new Date(parseInt(responseHeader.fecha.replace(')/', '').replace('/Date(', ''))).toDateString();
+                            $("#txt_ind_pluri").text(responseHeader.Ind_PluriPatologico).prop("hidden", true);
+                            $("#txt_ind_capitado").text(responseHeader.ind_capitado).prop("hidden", true);
+                            $("#txt_nom_ase").text(responseHeader.nombre_afiliado).parent().prop("hidden", false);
+                            $("#txt_afiliado").text(responseHeader.afiliado).parent().prop("hidden", false);
+                            $("#txt_edad").text(responseHeader.edad).parent().prop("hidden", false);
+                            $("#txt_sexo").text(responseHeader.sexo).parent().prop("hidden", false);
+                            $("#txt_tip_afi").text(responseHeader.tipo_afiliado).parent().prop("hidden", false);
+                            $("#txt_fec_img").text(fecha).parent().prop("hidden", false);
+                            $("#txt_ced_act").text(responseHeader.cedula).parent().prop("hidden", false);
+                            $("#txt_parentezco").text(responseHeader.parentesco).parent().prop("hidden", false);
+                            $("#txt_tip_rec").text(responseHeader.tipo_reclamante).parent().prop("hidden", false);
+                            $("#txt_proveedor_remitente").text(responseHeader.remitente).parent().prop("hidden", false);
+                            $("#txt_nombre_prov_remitente").text(responseHeader.nombre_remitente).parent().prop("hidden", false);
+                            $("#txt_diagnostico").text(responseHeader.diagnostico + " - " + responseHeader.desc_diagnostico).parent().prop("hidden", false);
+                            //$("#txt_desc_diagnostico").text(responseHeader.desc_diagnostico).parent().prop("hidden", false);
+
+                            //$("#txt_monto_rec").text(responseHeader.monto_reclamado).parent().prop("hidden", false);
+                            //$("#txt_monto_pag").text(responseHeader.monto_pagado).parent().prop("hidden", false);
+                            //$("#txt_monto_diferencia").text(responseHeader.monto_diferencia).parent().prop("hidden", false);
+
+                            $("#mont_pag_total").text(accounting.formatNumber(responseHeader.monto_pagado, 2));
+
+                            $("#mont_rec_total").text(accounting.formatNumber(responseHeader.monto_reclamado, 2));
+                            $("#mont_diff_total").text(accounting.formatNumber(responseHeader.monto_diferencia, 2));
+
+                            if (response.programa > 0) {
+                                $("#mont_rec_total").hide();
+                                $("#mont_diff_total").hide();
+
+                                $("#tdmont_rec_total").hide();
+                                $("#tdmont_diff_total").hide();
+                                $("#tdporciento_total").hide();
+                                $("#tdReclamado").hide();
+                                $("#tdDiferencia").hide();
+                                $("#porciento_total").hide();
+                                $("#tdPorcentaje").hide();
+                            }
+                            else {
+                                $("#tdmont_rec_total").show();
+                                $("#tdmont_diff_total").show();
+                                $("#tdporciento_total").show();
+                                $("#mont_rec_total").show();
+                                $("#mont_diff_total").show();
+                                $("#tdReclamado").show();
+                                $("#tdDiferencia").show();
+                                $("#porciento_total").show();
+                                $("#tdPorcentaje").show();
+                            }
+
+                            $("#txt_session").text(responseHeader.session).parent().prop("hidden", false);
+                            $("#txt_desc_estatus").text(responseHeader.estatus).parent().prop("hidden", false);
+                            $("#txt_tip_pla_afi").text(responseHeader.tipo_plan).parent().prop("hidden", false);
+                            //$("#txt_comentario").text(responseHeader.comentario).parent().prop("hidden", false);
+                            $("#txt_tel_casa").text(responseHeader.telefono_casa).parent().prop("hidden", false);
+                            $("#txt_tel_cel").text(responseHeader.telefono_celular).parent().prop("hidden", false);
+                            $("#txt_tel_otro").text(responseHeader.telefono_otros).parent().prop("hidden", false);
+                            //$("#txt_fecha_reclamo").text(responseHeader.fecha).parent().prop("hidden", false);
+                            $("#txt_usu_crea").text(responseHeader.UserCrea).parent().prop("hidden", false);
+                            $("#txt_usu_mod").text(responseHeader.UserModif).parent().prop("hidden", false);
+
+
+                            if ((responseHeader.nombre_afiliado || "").length == 0) $("#txt_nom_ase").parent().prop("hidden", true);
+                            if (responseHeader.afiliado.length == 0) $("#txt_afiliado").parent().prop("hidden", true);
+                            if (responseHeader.edad.length == 0) $("#txt_edad").parent().prop("hidden", true);
+                            if (responseHeader.sexo.length == 0) $("#txt_sexo").parent().prop("hidden", true);
+                            if (responseHeader.tipo_afiliado.length == 0) $("#txt_tip_afi").parent().prop("hidden", true);
+                            if (responseHeader.fecha_ser.length == 0) $("#txt_fec_img").parent().prop("hidden", true);
+                            if (responseHeader.cedula.length == 0) $("#txt_ced_act").parent().prop("hidden", true);
+                            if (responseHeader.parentesco.length == 0) $("#txt_parentezco").parent().prop("hidden", true);
+                            if (responseHeader.tipo_reclamante.length == 0) $("#txt_tip_rec").parent().prop("hidden", true);
+                            if (responseHeader.remitente.length == 0) $("#txt_proveedor_remitente").parent().prop("hidden", true);
+                            if (responseHeader.nombre_remitente.length == 0) $("#txt_nombre_prov_remitente").parent().prop("hidden", true);
+                            if (responseHeader.diagnostico.length == 0) $("#txt_diagnostico").parent().prop("hidden", true);
+
+                            //if (responseHeader.monto_reclamado.length == 0) $("#txt_monto_rec").parent().prop("hidden", true);
+                            //if (responseHeader.monto_pagado.length == 0) $("#txt_monto_pag.").parent().prop("hidden", true);
+                            //if (responseHeader.monto_diferencia.length == 0) $("#txt_monto_diferencia").parent().prop("hidden", true);
+
+                            if (responseHeader.session.length == 0) $("#txt_session").parent().prop("hidden", true);
+                            if (responseHeader.estatus.length == 0) $("#txt_desc_estatus").parent().prop("hidden", true);
+                            if (responseHeader.tipo_plan.length == 0) $("#txt_tip_pla_afi").parent().prop("hidden", true);
+
+                            if (responseHeader.telefono_casa.length == 0) $("#txt_tel_casa").parent().prop("hidden", true);
+                            if (responseHeader.telefono_celular.length == 0) $("#txt_tel_cel").parent().prop("hidden", true);
+                            if (responseHeader.telefono_otros.length == 0) $("#txt_tel_otro").parent().prop("hidden", true);
+
+                            if (responseHeader.UserCrea.length == 0) $("#txt_usu_crea").parent().prop("hidden", true);
+                            if (responseHeader.UserModif.length == 0) $("#txt_usu_mod").parent().prop("hidden", true);
+
+                            if (responseHeader.foto && responseHeader.foto.length > 0) {
+                                try {
+                                    //$("#consulta-img").attr("src", "data:image/jpeg;base64," + hexToBase64(responseHeader.foto));
+                                    //$("#consulta-img").attr("src", "data:image/jpeg;base64," + hexToBase64(responseHeader.foto));
+                                    $("#consulta-img").attr("src", "data:image/jpeg;base64," + responseHeader.foto);
+                                    $("#consulta-img").attr("src", "data:image/jpeg;base64," + responseHeader.foto);
+                                }
+                                catch (err) {
+                                    $("#consulta-img").attr("src", "/assets/img/default-avatar.png");
+                                    $("#consulta-img").attr("src", "/assets/img/default-avatar.png");
+                                }
+                            }
+
+                                if (responseHeader.estatus != 'APERTURADA' && responseHeader.estatus != "PENDIENTE DOCUMENTO O REGISTRO" && responseHeader.estatus !="PENDIENTE") {
+                                $('#button-actions-screen').hide();
+                                $('#button-cancelar-screen').show();
+                               $('#button-cancelar-screen #confirmar-cancelacion-btn, #imprimir-btn, #volver').prop("disabled", true);
+                                $('#motivo-cancelacion-input').val(responseHeader.comentario).prop("disabled", true);
+                            }
+
+                            //headerHtml.find('div[data-toggle="tooltip"]').remove();
+
+                            //for (var item in responseHeader) {
+                            //    if (item != "detalles" && responseHeader[item] && responseHeader[item].length > 0) {
+                            //        var div = $('<div style="cursor:pointer;" class="col-md-12 col-xs-12" data-toggle="tooltip" data-placement="left" title="' + item + '"></div>');
+
+
+                            //        var elem = null;
+
+                            //        if (item == "nom_ase")
+                            //            elem = $('<h4 class="' + item + '">' + responseHeader[item] + '</h4>');
+
+                            //        else if (item == "fec_img" || item == "fecha_reclamo")
+                            //            elem = $('<span><i class="fa fa-calendar" aria-hidden="true"></i> <span class="' + item + '"> ' + responseHeader[item] + '</span></span>');
+
+                            //        else if (item == "monto_rec" || item == "monto_pag" || item == "monto_diferencia")
+                            //            elem = $('<span><i class="fa fa-money" aria-hidden="true"></i> <span class="' + item + '"> ' + responseHeader[item] + '</span></span>');
+
+                            //        else if (item == "tel_casa" || item == "tel_cel" || item == "tel_otro")
+                            //            elem = $('<span><i class="fa fa-phone" aria-hidden="true"></i> <span class="' + item + '"> ' + responseHeader[item] + '</span></span>');
+
+                            //        else
+                            //            elem = $('<span><span class="' + item + '"><i class="fa fa-user-circle user-profile-icon"></i> ' + responseHeader[item] + '</span></span>');
+
+                            //        div.css({
+                            //            paddingTop: 5
+                            //        });
+
+                            //        div.append(elem);
+                            //        headerHtml.append(div);
+                            //    }
+                            //}
+
+                            var detallesHtml = $(".detalles-values");
+
+                            detallesHtml.children().remove();
+
+                            for (var item in responseHeader.detalles) {
+                                var tr = $("<tr></tr>");
+
+                                var row = responseHeader.detalles[item];
+                                var x = 0;
+                                //console.log(responseHeader);
+                                for (var col in row) {
+
+                                    if (x >= 3 && x < 6) {
+
+                                        if (response.programa > 0) {
+                                            if (x == 4) {
+                                                if (responseHeader.Medicamento == "S") {
+                                                    var column = $('<td class="' + col + '  text-right"></td>')
+                                                    tr.append(column);
+                                                }
+                                                else {
+                                                    var column = $('<td class="' + col + '  text-right">' + accounting.formatNumber(row[col], 2) + '</td>')
+                                                    tr.append(column);
+                                                }
+
+                                            }
+                                        }
+                                        else {
+                                            var column = $('<td class="' + col + '  text-right">' + accounting.formatNumber(row[col], 2) + '</td>')
+                                            tr.append(column);
+                                        }
+
+                                    }
+                                    else {
+                                        if (response.programa > 0) {
+                                            //if (x == 6) {
+                                            //    var column = $('<td class="' + col + '">' + row[col] + '</td>')
+                                            //    tr.append(column);
+                                            //}
+                                            //else
+                                            if (x < 6) {
+                                                if (col == 'descripcion' && row["ind_telemedicina"] == "1") {
+                                                    var column = $('<td class="' + col + '"> <i class="fa fa-phone"  style="font-size:18px;color:red"></i>' + row[col] + '</td>')
+                                                    tr.append(column);
+                                                }
+                                                else {
+                                                    var column = $('<td class="' + col + '"> ' + row[col] + '</td>')
+                                                    tr.append(column);
+                                                }
+                                            }
+                                        }
+                                        else {
+                                            if (col == 'descripcion' && row["ind_telemedicina"] == "1") {
+                                                var column = $('<td class="' + col + '"> <i class="fa fa-phone"  style="font-size:18px;color:red"></i>' + row[col] + '</td>')
+                                                tr.append(column);
+                                            }
+                                            else {
+                                                var column = $('<td class="' + col + '"> ' + row[col] + '</td>')
+                                                tr.append(column);
+                                            }
+                                        }
+                                    }
+                                    x++;
+                                    //console.log(row[col]);
+                                }
+                                detallesHtml.append(tr);
+                            }
+
+
+                            $('[data-toggle="tooltip"]').tooltip();
+
+                        });
+
+                        }
+                        //$("#consultaView").hide("slow");
+                        //$("#divDetalles").show("slow");
+
+
+                    });
+                },
+                "ajax": {
+                    "url": "@Url.Action("ListaReclamaciones", "Autorizaciones")",
+                "type": "GET",
+                "dataSrc": '',
+                error: function () {
+               //     RemoveProgressMessage();
+                    alert('Error');
+                }
+                }
+            });
+
+            $('#detallesModal').on('hidden.bs.modal', function (e) {
+                $('#button-actions-screen').show();
+                $('#button-cancelar-screen').hide();
+                $('#button-cancelar-screen #confirmar-cancelacion-btn, #imprimir-btn').prop("disabled", false);
+                $('#button-cancelar-screen #volver').prop("disabled", false);
+                $('#motivo-cancelacion-input').val("").prop("disabled", false);
+            });
+
+            $('#datatable-fixed-header tbody').on('click', 'tr', function () {
+                var data = tables1.row(this).data();
+                // window.location.href = "@Url.Action("UsuarioEdit","Configuracion")/" + data.codigo;
+            });
+    });
+
+</script>-->

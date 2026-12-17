@@ -1,0 +1,332 @@
+﻿@model ProgramasCronicos.Areas.ActividadesEducativas.Models.Prestadores
+@{
+    ViewBag.Title = "Report Actividad Educativa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    [data-id="ddlDiagnosticos"] {
+        background-color: #133461 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        background-color: #133461 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        font-size: 11px;
+        font-family:Calibri;/*"Roboto", "Helvetica", "Arial", "sans-serif";
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+    /*table.trigth tr,td {
+        text-align: right;
+    }*/
+
+    #header-values label, span {
+        display: inline;
+        font-size: 11px;
+    }
+
+    #header-values .col-md-12 {
+        line-height: 1.2;
+        margin-top: 10px;
+    }
+
+    #table-values {
+        /*overflow-x : scroll;*/
+    }
+
+    .profile_title {
+        margin-top: 10px;
+    }
+
+    .has-error-custom {
+        color: red;
+        border-color: red;
+    }
+
+    .ocultar {
+        visibility: hidden;
+    }
+
+    .ind_telemedicina {
+        visibility: hidden;
+    }
+
+    .derecha {
+        text-align: right !important;
+    }
+
+    #tbPluri_filter {
+        width: 900px !important;
+        text-align: right !important;
+    }
+</style>
+
+<link href="~/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+
+<script src="~/Scripts/accounting.min.js"></script>
+<link href="~/Content/tile.css" rel="stylesheet" />
+<link href="~/Content/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+
+<div id="consultaView" style="width:115%">
+    <h1 style="text-align :center;color:white;">
+        Consulta Actividades Educativas
+    </h1>
+    <div class="row shadow" style="background-color:white; margin-top: 50px;">
+        <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname">Fecha Desde  :</label>
+                        @Html.TextBox("fechadesde", DateTime.Now, new { @class = "form-control has-feedback-left", autocomplete = "off" })
+                        <span class="fa fa-calendar-o form-control-feedback left" aria-hidden="true"></span>
+                        <span id="inputSuccess2Status" class="sr-only">(success)</span>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname">Fecha Hasta  :</label>
+                        @Html.TextBox("fechahasta", DateTime.Now, new { @class = "form-control has-feedback-left", autocomplete = "off" })
+                        <span class="fa fa-calendar-o form-control-feedback left" aria-hidden="true"></span>
+                        <span id="inputSuccess3Status" class="sr-only">(success)</span>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group">
+                        @*  <label for="fullname">Usuario  :</label>
+        @Html.DropDownList("ddlUsuarios", TempData["ltUsuarios"] as List<SelectListItem>, new { @class = "form-control selectpicker show-tick", @data_live_search = "true" })
+                        *@
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname"></label>
+                        <Button ID="btsubmit" class="btn btn-success" Text="Submit" onclick="return cargar();">Buscar</Button>
+                        @*<Button ID="btnSinPluri" class="btn btn-success " Text="Submit" onclick="return cargarPersonasSinPluri();">Con cobertura</Button>*@
+                        <a href="/" class="btn btn-default">Atrás</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row shadow" style="background-color:white; margin-top: 20px; ">
+        <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+
+                    <table id="datatable-fixed-header" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%; margin-bottom:10px; margin-top:10px">
+                        <thead>
+                            <tr>
+                                @*<th>Charla ID</th>*@
+
+                                <th>Modulo</th>
+                                <th>Tema</th>
+                                <th>Facilitador</th>
+                                <th>Programa</th>
+                                <th>No.Afiliado</th>
+                                <th>Identificacion</th>
+                                <th>Afiliado</th>
+                                <th>Reclamacion</th>
+                                <th>Estatus Reclamacion</th>
+                                <th>Monto</th>
+                                <th>Fecha Actividad</th>
+
+                                <th>Modalidad</th>
+                                <th>Estatus</th>
+
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        // var handleDataTableButtons = function () {
+        //  cargaMenu();
+        $("#busqueda").focus();
+        var msg = '@TempData["Mensaje"]';
+        var errormsg = '@TempData["ErrorMensaje"]';
+
+        if (msg != '') {
+            new PNotify({
+                title: 'Perfecto!',
+                text: msg,
+                type: 'success'
+            });
+        }
+
+        if (errormsg != '') {
+            new PNotify({
+                title: 'Oh No!',
+                text: errormsg,
+                type: 'error'
+            });
+        }
+
+        $('#fechadesde').daterangepicker({
+            singleDatePicker: true,
+            singleClasses: "picker_1"
+        }, function (start, end, label) {
+            console.log(start.toISOString(), end.toISOString(), label);
+        });
+
+        $('#fechahasta').daterangepicker({
+            singleDatePicker: true,
+            singleClasses: "picker_1"
+        }, function (start, end, label) {
+            console.log(start.toISOString(), end.toISOString(), label);
+        });
+
+        var tables1 = $('#datatable-fixed-header').DataTable({
+            dom: "Bfrtip",
+            select: true,
+            deferRender: true,
+            "pageLength": 50,
+            buttons: [
+             {
+                 text: "<i class='fa fa-copy'></i> Copy",
+                 extend: "copy",
+                 className: "btn-sm"
+             },
+                   {
+                       text: "<i class='fa fa-file-excel-o'></i> Excel",
+                       extend: "csv",
+                       className: "btn-sm",
+                       title: 'Reporte actividad educativa'
+                   },
+                   {
+                       text: "<i class='fa fa-file-excel-o'></i> Excel",
+                       extend: "excel",
+                       className: "btn-sm",
+                       title: 'Reporte actividad educativa'
+                   },
+                   {
+                       text: "<i class='fa fa-file-pdf-o'></i> PDF",
+                       extend: "pdfHtml5",
+                       className: "btn-sm",
+                       title: 'Reporte actividad educativa'
+                   },
+                   {
+                       text: "<i class='fa fa-print'></i> Print",
+                       extend: "print",
+                       className: "btn-sm",
+                       title: 'Reporte actividad educativa'
+                   }
+            ],
+            columns: [
+            /*  { data: 'NUMEROCHARLA' },*/
+              
+              { data: 'CHARLA' },
+              { data: 'TEMA' },
+                { data: 'FACILITADOR' },
+                { data: 'PROGRAMA' },
+                { data: 'NUM_PLA' },
+                //{ data: 'IDENTIFICACION' },
+                {
+                    data: 'IDENTIFICACION', render: function (d) {
+                        return "'"+d;
+                    }
+                },
+              { data: 'AFILIADO' },
+                { data: 'NUMEROAUTORIZACION' },
+                { data: 'ESTATUS_RECLAMACION' },
+                { data: 'VALOR' },
+                {
+                    data: 'FECHAACTIVIDAD', render: function (d,type,row) {
+                        return moment(d).format("DD/MM/YYYY") + ' ' + row.HORARIO  ;
+                    }
+                },
+                
+                { data: 'MODALIDAD' },
+                { data: 'ESTATUS' },
+            ],
+            "ajax": {
+                "url": "@Url.Action("LoadDataReport", "Participantes")?fechaDesde=" + $("#fechadesde").val() + "&fechaHasta=" + $("#fechahasta").val(),
+                "type": "GET",
+                "dataSrc": ''
+            }
+        });
+    });
+
+    function cargar() {
+        $('#datatable-fixed-header').DataTable().ajax.url("@Url.Action("LoadDataReport", "Participantes")?fechaDesde=" + $("#fechadesde").val() + "&fechaHasta=" + $("#fechahasta").val()).load(
+            function () {
+
+                if ($('#datatable-fixed-header').DataTable().data().count() == 0) {
+                    new PNotify({
+                        title: 'Oh No!',
+                        text: 'No existen datos con los filtros asignados.',
+                        type: 'error'
+                    });
+                }
+
+                //new PNotify({
+                //    title: 'Oh No!',
+                //    text: errormsg,
+                //    type: 'error'
+                //});
+            }
+            )
+
+
+        return false;
+    }
+</script>

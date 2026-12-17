@@ -1,0 +1,1002 @@
+﻿
+@{
+    ViewBag.Title = "ConsultaPreFactura";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    [data-id="ddlDiagnosticos"] {
+        background-color: #133461 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        background-color: #133461 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        font-size: 11px;
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+    /*table.trigth tr,td {
+        text-align: right;
+    }*/
+
+    #header-values label, span {
+        display: inline;
+        font-size: 11px;
+    }
+
+    #header-values .col-md-12 {
+        line-height: 1.2;
+        margin-top: 10px;
+    }
+
+    #table-values {
+        /*overflow-x : scroll;*/
+    }
+
+    .profile_title {
+        margin-top: 10px;
+    }
+
+    .has-error-custom {
+        color: red;
+        border-color: red;
+    }
+</style>
+
+<link href="~/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+
+<script src="~/Scripts/accounting.min.js"></script>
+<link href="~/Content/tile.css" rel="stylesheet" />
+<link href="~/Content/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+
+<div id="consultaView">
+    <h1 style="text-align :center;color:white;">
+        Consulta Pre Facturas
+        <input type="hidden" id="empresa" value="@Session["EmpresaCodigo"]">
+        <input type="hidden" id="msg" value="@TempData["Mensaje"]">
+        <input type="hidden" id="msgErr" value="@TempData["ErrorMensaje"]">
+    </h1>
+    <div class="row shadow" style="background-color:white; margin-top: 50px;">
+        <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <p></p>
+                        <label for="fullname">Periodos:</label>
+                        @*@Html.TextBox("fechadesde", DateTime.Now, new { @class = "form-control has-feedback-left", autocomplete = "off" })
+        <span class="fa fa-calendar-o form-control-feedback left" aria-hidden="true"></span>
+        <span id="inputSuccess2Status" class="sr-only">(success)</span>*@
+                        @Html.DropDownList("ddlPeriodo", TempData["ltPeriodos"] as List<SelectListItem>, new { @class = "form-control selectpicker show-tick" })
+
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        @*<label for="fullname">Fecha Hasta  :</label>
+                        @Html.TextBox("fechahasta", DateTime.Now, new { @class = "form-control has-feedback-left", autocomplete = "off" })
+                        <span class="fa fa-calendar-o form-control-feedback left" aria-hidden="true"></span>
+                        <span id="inputSuccess3Status" class="sr-only">(success)</span>*@
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group">
+                        @*<label for="fullname">Usuario  :</label>
+                        @Html.DropDownList("ddlUsuarios", TempData["ltUsuarios"] as List<SelectListItem>, new { @class = "form-control selectpicker show-tick" })*@
+                     
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname"></label>
+                        <Button ID="btsubmit" class="btn btn-success" Text="Submit" onclick="return cargar();">Imprimir</Button>
+                       
+                        <div style="text-align:right; padding-top :5px;">
+                            <a href="@Url.Action("Index","Home")" class="btn btn-default">Atrás</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+</div>
+<div class="modal fade" id="ModalPluri" tabindex="-1" role="dialog" aria-labelledby="ModalDetalleTitle" style="margin-right: 45.5px !important;" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="margin-right: 25% !important;" role="document">
+        <div class="modal-content" style="width:auto">
+            <div class="modal-header">
+                @*<h4 class="modal-title" id="ModalfotoTitleLong"><strong>Información</strong></h4>*@
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">x</button>
+                <h4><label class="text-info" id="lblPersonasPluri"></label> </h4>
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedArchivo" style="border:0;">
+                    <div class="x_content">
+                        <form>
+                            @*<div class="form-group">
+
+
+                                </div>*@
+                            <div class="container">
+
+
+                                <div class="row">
+
+                                    @*<div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">*@
+
+                                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                        <table id="tbPluri" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%">
+                                            <thead>
+                                                <tr>
+                                                    @*<th style="width:150px">Acción</th>*@
+                                                    <th>Inicio de programa</th>
+                                                    <th>Cedula</th>
+                                                    <th>Nombre</th>
+                                                    <th>Fecha último registro</th>
+
+
+                                                </tr>
+                                            </thead>
+                                            @* <tbody></tbody>*@
+                                        </table>
+                                    </div>
+                                    @*</div>*@
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                @*  <button type="submit" class="btn btn-next btn-fill btn-success btn-wd" onclick="MoverImagen($('#lblNUCT4').text());$('#ModalDetalle').modal('hide')">Guardar </button>*@
+                <a class="btn btn-primary" onclick="$('#ModalPluri').modal('hide')">Cerrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="ModalPendiente" tabindex="-1" role="dialog" aria-labelledby="ModalDetalleTitle" style="margin-right: 45.5px !important;" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="margin-right: 25% !important;" role="document">
+        <div class="modal-content" style="width:700px">
+            <div class="modal-header">
+                @*<h4 class="modal-title" id="ModalfotoTitleLong"><strong>Información</strong></h4>*@
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">x</button>
+                @*<h4><strong><label>Personas con autorizaciones pendientes</label></strong> </h4>*@
+                <h4><strong><label class="text-info">Personas con autorizaciones pendientes</label></strong> </h4>
+
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedArchivo" style="border:0;">
+                    <div class="x_content">
+                        <form>
+                            @*<div class="form-group">
+
+                                    <h4><strong><label >Personas con autorizaciones pendientes</label></strong> </h4>
+                                </div>*@
+                            <div class="container">
+
+
+                                <div class="row">
+
+                                    @*<div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">*@
+
+                                    <div class="col-md-7 col-sm-7 col-xs-12 form-group has-feedback">
+                                        <table id="tbpendiente" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%; font-size:7px !important;">
+                                            <thead>
+                                                <tr>
+                                                    @*<th style="width:150px">Acción</th>*@
+                                                    <th>Plastico</th>
+                                                    <th style="width: 100px !important;">Afiliado</th>
+                                                    <th>Cobertura</th>
+                                                    <th>Autorización</th>
+                                                    <th>Fecha</th>
+
+
+                                                </tr>
+                                            </thead>
+                                            @* <tbody></tbody>*@
+                                        </table>
+                                    </div>
+                                    @*</div>*@
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                @*  <button type="submit" class="btn btn-next btn-fill btn-success btn-wd" onclick="MoverImagen($('#lblNUCT4').text());$('#ModalDetalle').modal('hide')">Guardar </button>*@
+                <a class="btn btn-primary" onclick="$('#ModalPendiente').modal('hide')">Cerrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="detallesModal" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title"><strong>Detalles Consulta</strong></h4>
+            </div>
+            <div class="modal-body">
+                <div id="modal-loading-view" style="text-align:center; padding: 100px;">
+                    <h1>
+                        <i class="fa fa-spinner fa-spin" style="font-size:70px;color:black"></i>
+                    </h1>
+                </div>
+                <div id="modal-content-view" class="row" style="padding: 10px">
+                    <div class="col-md-3 col-xs-12 col-lg-3">
+                        <div id="header-values" class="row">
+                            <div class="col-md-12">
+                                <div style="text-align:center;">
+                                    <img id="consulta-img" src="~/assets/img/default-avatar.png" alt="..." class="img-thumbnail">
+                                </div>
+                            </div>
+                            <span id="txt_ind_pluri"></span>
+                            <div class="col-md-12" style="margin-top:2px">
+                                <h4 id="txt_nom_ase" style="margin-top:2px"></h4>
+                            </div>
+                            <div class="col-md-12" style="margin-top:2px">
+                                <hr style="margin-top:1px; margin-bottom:2px" />
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> No. Afiliado: </label> <span id="txt_afiliado"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label> Edad: </label><span id="txt_edad"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label> Sexo: </label><span id="txt_sexo"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Tipo Afiliado: </label><span id="txt_tip_afi"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-calendar"></i> <label> Fecha: </label><span id="txt_fec_img"></span>
+                                </div>*@
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Cedula: </label><span id="txt_ced_act"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Parentesco: </label><span id="txt_parentezco"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Tipo Reclamo: </label><span id="txt_tip_rec"></span>
+                                </div>*@
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Remitente: </label><span id="txt_proveedor_remitente"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Nombre Remitente: </label><span id="txt_nombre_prov_remitente"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Diagnostico: </label> <span id="txt_diagnostico"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-money"></i><label> Monto Recibido: </label><span id="txt_monto_rec"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-money"></i><label> Monto Pagado: </label><span id="txt_monto_pag"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-money"></i><label> Monto Diferencia: </label><span id="txt_monto_diferencia"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label id="txt_session"></label>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Estatus: </label><span id="txt_desc_estatus"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Tipo Plan: </label><span id="txt_tip_pla_afi"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label id="txt_comentario"></label>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-phone"></i><label> Tel. Casa: </label><span id="txt_tel_casa"></span>
+                                </div>*@
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Celular: </label><span id="txt_tel_cel"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-phone"></i><label> Tel. Otros: </label><span id="txt_tel_otro"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-calendar"></i> <label id="txt_fecha_reclamo"></label>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Usuario Creacion: </label></i> <span id="txt_usu_crea"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Usuario Modificacion: </label><span id="txt_usu_mod"></span>
+                                </div>*@
+
+
+                        </div>
+                    </div>
+                    <div class="col-md-9 col-xs-12 col-lg-9">
+                        <div class="row">
+                            <div class="col-md-12 profile_title">
+                                <h4 style="padding-left:10px"><i class="fa fa-align-justify"></i> Detalle</h4>
+                            </div>
+                            <div class="col-md-12">
+                                <div id="table-values" class="form-group label-floating">
+                                    <table id="datatable-fixed-header" class="table table-striped datatable-buttons compact" style="width:100%; margin-top:30px">
+                                        <thead>
+                                            <tr style="border-bottom-style:hidden">
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th class="text-center" colspan="2" scope="col" style="padding:inherit">Montos</th>
+                                                <th></th>
+                                                <th></th>
+                                            </tr>
+                                            <tr>
+                                                <th scope="col">Cobertura</th>
+                                                <th scope="col">Descripción</th>
+                                                <th class="text-right" scope="col">Frecuencia</th>
+                                                <th class="text-right" scope="col" id="tdReclamado">Reclamado</th>
+                                                <th class="text-right" scope="col">Pagado</th>
+                                                <th class="text-right" scope="col" id="tdDiferencia">Diferencia</th>
+                                                <th scope="col" id="tdPorcentaje">%</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="detalles-values"></tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td><strong id="totalr"></strong></td>
+                                                <td><strong id="totalr"></strong></td>
+                                                <td><strong id="totalr"></strong></td>
+                                                <td class="text-right" id="tdmont_rec_total"><strong id="mont_rec_total">0.00</strong></td>
+                                                <td class="text-right" id="tdmont_pag_total"><strong id="mont_pag_total">0.00</strong></td>
+                                                <td class="text-right" id="tdmont_diff_total"><strong id="mont_diff_total">0.00</strong></td>
+                                                <td id="tdporciento_total"><strong id="porciento_total"></strong></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div id="button-actions-screen">
+                    <div class="btn-group" role="group" aria-label="...">
+                        <button id="cancelar-autorizacion-btn" type="button" class="btn btn-danger" onclick="$('#button-actions-screen').hide();$('#button-cancelar-screen').show();$('#motivo-cancelacion-input').val('').focus()">Cancelar Autorizacion</button>
+                        <button id="imprimir-btn" class="btn btn-default" onclick="printpage()">Imprimir</button>
+                    </div>
+                </div>
+                <div id="button-cancelar-screen" style="display: none">
+                    <div class="input-group" style="width: 80%; float: right;">
+                        <span class="input-group-btn">
+                            <button id="confirmar-cancelacion-btn" type="button" class="btn btn-danger" onclick="cancelarReclamacion()">Confirmar</button>
+                        </span>
+                        <input id="motivo-cancelacion-input" type="text" class="form-control" placeholder="Comentario" maxlength="150">
+                        <span class="input-group-btn">
+                            <button id="volver" type="button" class="btn btn-default" onclick="$('#button-actions-screen').show();$('#button-cancelar-screen').hide();$('#motivo-cancelacion-input').val('').focus()">Volver</button>
+                        </span>
+                        <span class="input-group-btn">
+                            <button id="imprimir-btn" class="btn btn-default" onclick="printpage()">Imprimir</button>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="container shadow" style="background-color:white; margin-top:40px;margin-bottom:30px;display:none" id="divDetalles">
+
+    </div>
+</div>
+
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/bootstrap-daterangepicker/daterangepicker.js"></script>
+<script src="~/scripts/datatables/jquery.dataTables.min.js"></script>
+<script src="~/scripts/datatables/dataTables.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/dataTables.buttons.min.js"></script>
+<script src="~/scripts/datatables/buttons.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/buttons.flash.min.js"></script>
+<script src="~/scripts/datatables/buttons.html5.min.js"></script>
+<script src="~/scripts/datatables/buttons.print.min.js"></script>
+<script src="~/scripts/datatables/dataTables.responsive.min.js"></script>
+<script src="~/scripts/datatables/responsive.bootstrap.js"></script>
+<script src="~/Scripts/parsley-es.js"></script>
+<script src="~/Scripts/autorizacionesJS/ConsultaPreFactura.js?v=100"></script>
+<!--<script>
+
+        $('#motivo-cancelacion-input').focus(function () {
+            if ($(this).data("requerido")) {
+                $(this).removeClass("has-error-custom").val("").data("requerido", null);;
+            }
+        });
+
+        function printpage() {
+
+            var ua = navigator.userAgent, tem,
+                M = ua.match(/(opera|chrome|safari|firefox|msie|trident(?=\/))\/?\s*(\d+)/i) || [];
+            if (/trident/i.test(M[1])) {
+                tem = /\brv[ :]+(\d+)/g.exec(ua) || [];
+
+                new PNotify({
+                    title: 'Aviso',
+                    text: '¡Favor utilizar el navegardor Chrome u otro navegardor distinto al "Explorer" para la impresión!',
+                    type: 'warning'
+                });
+                return;
+            }
+            //if (M[1] === 'Chrome') {
+            //    tem = ua.match(/\b(OPR|Edge)\/(\d+)/);
+            //    if (tem != null) return tem.slice(1).join(' ').replace('OPR', 'Opera');
+            //}
+            //M = M[2] ? [M[1], M[2]] : [navigator.appName, navigator.appVersion, '-?'];
+            //if ((tem = ua.match(/version\/(\d+)/i)) != null) M.splice(1, 1, tem[1]);
+
+
+
+            if ($("#txt_ind_pluri").text() == 'S') {
+                 $("<iframe>")                             // create a new iframe element
+                .hide()                               // make it invisible
+                .attr("src", "@Url.Action("printfactPluri", "Autorizaciones")")
+                .appendTo("body");
+
+            }
+            else { $("<iframe>")                             // create a new iframe element
+                .hide()                               // make it invisible
+                .attr("src", "@Url.Action("printfact", "Autorizaciones")")
+                .appendTo("body");
+
+            }
+
+                               // add iframe to the DOM to cause it to load the page
+        }
+
+        function hexToBase64(str) {
+            return btoa(String.fromCharCode.apply(null, str.replace(/\r|\n/g, "").replace(/([\da-fA-F]{2}) ?/g, "0x$1 ").replace(/ +$/, "").split(" ")));
+        }
+
+
+        function cancelarReclamacion() {
+            var input = $('#motivo-cancelacion-input');
+
+
+            if (input.data("requerido") || input.val().length == 0) {
+                input.addClass("has-error-custom").val("Requerido.").data("requerido", true);
+                return;
+
+            }
+
+            var obj = $('#detallesModal').data("modal-data");
+            var reclamacion = $("#header-values").data("autorizacion");
+            var reclamante = $("#header-values").data("reclamante");
+            var comentario = $('#motivo-cancelacion-input').val();
+           // console.warn(reclamacion);
+            $.ajax({
+                url: '@Url.Action("cancelar_reclamacion")',
+                method: "POST",
+                data: {
+                    afiliado: reclamante,
+                    reclamacion: reclamacion.split("-")[2],
+                    numSession: obj.session,
+                    comentario: comentario
+                },
+                success: function () {
+                    new PNotify({
+                        title: 'Aviso',
+                        text: '¡Proceso de cancelación realizado exitosamente!',
+                        type: 'success'
+                    });
+                    $('#button-actions-screen').hide();
+                    $('#button-cancelar-screen').show();
+                    $('#button-cancelar-screen #confirmar-cancelacion-btn, #imprimir-btn, #volver').prop("disabled", true);
+                    $('#motivo-cancelacion-input').val(responseHeader.comentario).prop("disabled", true);
+                    cargar();
+                },
+                error: function (err) {
+                    new PNotify({
+                        title: 'Aviso',
+                        text: 'Error al momento de cancelar la autorización.',
+                        type: 'error'
+                    });
+                }
+            });
+    }
+
+    function cargarPersonasSinPluri() {
+        $('#tbPluri').DataTable().clear().draw();
+
+        $('#ModalPluri').css("margin-right", $(window).height() / 2 - $('.modal-content').height() / 2);
+        $("#ModalPluri").modal("show");
+        $("#lblPersonasPluri").text("Personas Sin Registro de encuentro");
+           
+        var today = new Date();
+          var tables11 = $('#tbPluri').DataTable({
+                dom: "<'toolbar'>Bfrtip",
+                "pageLength":10,
+              fixedHeader: true,
+              destroy: true,
+                order: [[2, "asc"]],
+                buttons: [
+                  {
+                      text: "<i class='fa fa-copy'></i> Copy",
+                      extend: "copy",
+                      className: "btn-sm"
+                  },
+                  {
+                      text: "<i class='fa fa-file-excel-o'></i> Excel",
+                      extend: "csv",
+                      title: 'RegistrosSinPluripatologico',
+                      className: "btn-sm"
+                  },
+                  {
+                      text: "<i class='fa fa-file-excel-o'></i> Excel",
+                      extend: "excel",
+                      title: 'RegistrosSinPluripatologico' ,
+                      className: "btn-sm"
+                  },
+                  {
+                      text: "<i class='fa fa-file-pdf-o'></i> PDF",
+                      extend: "pdfHtml5",
+                      className: "btn-sm"
+                  },
+                  //{
+                  //    text: "<i class='fa fa-print'></i> Print",
+                  //    extend: "print",
+                  //    title:"Consulta Reguistro de Encuentro",
+                  //    className: "btn-sm"
+                  //},
+                
+                ],
+                "language": {
+                    "sProcessing": "Procesando...",
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                select: true,
+                initComplete: function () {
+
+                    //RemoveProgressMessage();
+                },
+                columns: [
+
+                  { data: 'Fecha' },
+                  { data: 'Cedula' },
+                    { data: 'Nombre' },
+                    { data: 'Fecha_ultimo_registro' }
+                    ],
+                "ajax": {
+                    "url": "@Url.Action("ListaPresonasSinPluri", "Autorizaciones")",
+                "type": "GET",
+                "dataSrc": '',
+                error: function () {
+               //     RemoveProgressMessage();
+                   // alert('Error');
+                }
+                }
+            });
+
+
+            return false;
+    }
+
+     function cargarPersonasPendiente() {
+        $('#tbpendiente').DataTable().clear().draw();
+
+        $('#ModalPendiente').css("margin-right", $(window).height() / 2 - $('.modal-content').height() / 2);
+        $("#ModalPendiente").modal("show");
+
+        var today = new Date();
+          var tables11 = $('#tbpendiente').DataTable({
+                dom: "<'toolbar'>Bfrtip",
+                "pageLength":10,
+              fixedHeader: true,
+              destroy: true,
+              columnDefs: [
+                  { className: "my_class", "targets": 4 }
+              ],
+                order: [[4, "des"]],
+                buttons: [
+                  {
+                      text: "<i class='fa fa-copy'></i> Copy",
+                      extend: "copy",
+                      className: "btn-sm"
+                  },
+                  {
+                      text: "<i class='fa fa-file-excel-o'></i> Excel",
+                      extend: "csv",
+                      title: 'RegistrosSinPluripatologico',
+                      className: "btn-sm"
+                  },
+                  {
+                      text: "<i class='fa fa-file-excel-o'></i> Excel",
+                      extend: "excel",
+                      title: 'RegistrosSinPluripatologico' ,
+                      className: "btn-sm"
+                  },
+                  {
+                      text: "<i class='fa fa-file-pdf-o'></i> PDF",
+                      extend: "pdfHtml5",
+                      className: "btn-sm"
+                  },
+                  //{
+                  //    text: "<i class='fa fa-print'></i> Print",
+                  //    extend: "print",
+                  //    title:"Consulta Reguistro de Encuentro",
+                  //    className: "btn-sm"
+                  //},-->
+                  @*{
+                      text: "<i class='fa fa-plus'></i> Volver",
+                      className: "btn-sm",
+                      action: function (e, dt, node, config) {
+                          window.location.href = "@Url.Action("Index","Home")"
+                           SelectAll();
+                      }
+                  }*@
+                <!--],
+                "language": {
+                    "sProcessing": "Procesando...",
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                select: true,
+                initComplete: function () {
+
+                    //RemoveProgressMessage();
+              },
+
+                columns: [
+
+                  { data: 'Plastico' },
+                  { data: 'Nombre' },
+                    { data: 'Cobertura' },
+                    { data: 'Autorizacion' },
+                    { data: 'Fecha' }
+                    ],
+                "ajax": {
+                    "url": "@Url.Action("ListaPresonasPendientes", "Autorizaciones")",
+                "type": "GET",
+                "dataSrc": '',
+                error: function () {
+               //     RemoveProgressMessage();
+                   // alert('Error');
+                }
+                }
+            });
+
+
+            return false;
+    }
+
+
+    function cargarPersonasPluri() {
+        debugger
+        $('#ModalPluri').css("margin-right", $(window).height() / 2 - $('.modal-content').height() / 2);
+        $("#ModalPluri").modal("show");
+        var today = new Date();
+        $("#lblPersonasPluri").text("Personas Con Registro de encuentro");
+        
+
+          var tables11 = $('#tbPluri').DataTable({
+                dom: "<'toolbar'>Bfrtip",
+                "pageLength":10,
+              fixedHeader: true,
+              responsive: true,
+              destroy: true,
+                order: [[2, "asc"]],
+              buttons: [
+                  {
+                      text: "<i class='fa fa-file-pdf-o'></i> PDF",
+                      className: "btn-sm",
+                      extend: 'pdfHtml5',
+                      customize: function (doc) {
+                          doc.content.splice(1, 0, {
+                              margin: [0, 0, 0, 12],
+                              alignment: 'center',
+                              image: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAIAAAD/gAIDAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA9lpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wUmlnaHRzPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvcmlnaHRzLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcFJpZ2h0czpNYXJrZWQ9IkZhbHNlIiB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDoxN2FlYzk4Yy0zMjgzLTExZGEtYTIzOC1lM2UyZmFmNmU5NjkiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6QUYzODU5RTYxNDNCMTFFNTlBNjVCOTY4NjAwQzY5QkQiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6QUYzODU5RTUxNDNCMTFFNTlBNjVCOTY4NjAwQzY5QkQiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNSBNYWNpbnRvc2giPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDowODgwMTE3NDA3MjA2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'
+                          });
+                      }
+                  },
+                  {
+                      text: "<i class='fa fa-copy'></i> Copy",
+                      extend: "copy",
+                      className: "btn-sm"
+                  },
+                  {
+                      text: "<i class='fa fa-file-excel-o'></i> Excel",
+                      extend: "csv",
+                      title: 'RegistrosConPluripatologico',
+                      className: "btn-sm"
+                  },
+                  {
+                      text: "<i class='fa fa-file-excel-o'></i> Excel",
+                      extend: "excel",
+                      title: 'RegistrosConPluripatologico',
+                      className: "btn-sm"
+                  },
+                  {
+                      text: "<i class='fa fa-file-pdf-o'></i> PDF",
+                      extend: "pdfHtml5",
+                      className: "btn-sm"
+                  },
+                  //{
+                  //    text: "<i class='fa fa-print'></i> Print",
+                  //    extend: "print",
+                  //    title:"Consulta Reguistro de Encuentro",
+                  //    className: "btn-sm"
+                  //},
+            
+                ],
+                "language": {
+                    "sProcessing": "Procesando...",
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                select: true,
+                initComplete: function () {
+
+                    //RemoveProgressMessage();
+                },
+                columns: [
+
+                  { data: 'Fecha' },
+                  { data: 'Cedula' },
+                    { data: 'Nombre' },
+                    { data: 'Fecha_ultimo_registro' }
+                    ],
+                "ajax": {
+                    "url": "@Url.Action("ListaPresonasPluri", "Autorizaciones")",
+                "type": "GET",
+                "dataSrc": '',
+                error: function () {
+               //     RemoveProgressMessage();
+                   // alert('Error');
+                }
+                }
+            });
+            return false;
+        }
+
+    function cargar() {
+        if ($('#ddlPeriodo :selected').text() != "Seleccione periodo.") {
+            window.open("@Url.Action("printprefact","Autorizaciones")?periodo=" + $('#ddlPeriodo :selected').text(), "_blank");
+
+        }
+        else {
+            new PNotify({
+                title: '¡Alerta!',
+                text: 'No existen datos con los filtros seleccionados.',
+                type: 'error'
+            });
+        }
+
+
+       
+
+            return false;
+        }
+
+            function Imprimir() {
+
+            var printUrl = "@Url.Action("printfact")" + "?reclamacion=" + $("#header-values").data("autorizacion");
+            $.ajax({
+                url: printUrl,
+                method: "POST",
+                success: function (response) {
+                    new PNotify({
+                        title: 'Aviso',
+                        text: 'Proceso realizado exitosamente.',
+                        type: 'success'
+                    });
+                },
+                error: function (err) {
+                    new PNotify({
+                        title: 'Aviso',
+                        text: 'Hubo un error durante el procso de impresión.',
+                        type: 'error'
+                    });
+                },
+            });
+        }
+
+
+
+    $(document).ready(function () {
+        var empresa = '@Session["EmpresaCodigo"]';
+        $("#btnSinPluri").removeClass("modal");
+        $("#btnPluri").removeClass("modal");
+        //if (empresa == '8273981') {
+        //    $("#btnSinPluri").removeClass("modal");
+        //    $("#btnPluri").removeClass("modal");
+        //    //ocultando hasta nuevo aviso 2019- oct-24
+        //    //$("#btnSinPluri").addClass("modal");
+        //    //$("#btnPluri").addClass("modal");
+
+
+        //}
+        //else {
+        //    //$("#btnSinPluri").addClass("modal");
+        //    //$("#btnPluri").addClass("modal");
+        //      $("#btnSinPluri").removeClass("modal");
+        //    $("#btnPluri").removeClass("modal");
+
+        //}
+
+            var msg = '@TempData["Mensaje"]';
+            var errormsg = '@TempData["ErrorMensaje"]';
+
+            if (msg != '') {
+                new PNotify({
+                    title: '¡Perfecto!',
+                    text: msg,
+                    type: 'success'
+                });
+            }
+
+            if (errormsg != '') {
+                new PNotify({
+                    title: '¡Mensaje!',
+                    text: errormsg,
+                    type: 'error'
+                });
+            }
+
+            $('#fechadesde').daterangepicker({
+                singleDatePicker: true,
+                singleClasses: "picker_1"
+            }, function (start, end, label) {
+             //   console.log(start.toISOString(), end.toISOString(), label);
+            });
+
+            $('#fechahasta').daterangepicker({
+                singleDatePicker: true,
+                singleClasses: "picker_1"
+            }, function (start, end, label) {
+             //   console.log(start.toISOString(), end.toISOString(), label);
+            });
+           
+
+           
+
+
+
+            $('#detallesModal').on('hidden.bs.modal', function (e) {
+                $('#button-actions-screen').show();
+                $('#button-cancelar-screen').hide();
+                $('#button-cancelar-screen #confirmar-cancelacion-btn, #imprimir-btn').prop("disabled", false);
+                $('#button-cancelar-screen #volver').prop("disabled", false);
+                $('#motivo-cancelacion-input').val("").prop("disabled", false);
+            });
+
+            $('#datatable-fixed-header tbody').on('click', 'tr', function () {
+                var data = tables1.row(this).data();
+                // window.location.href = "@Url.Action("UsuarioEdit","Configuracion")/" + data.codigo;
+            });
+    });
+
+</script>-->
+
+<style>
+    .my_class {
+        width: 50px !important;
+    }
+</style>
+
+
+
+

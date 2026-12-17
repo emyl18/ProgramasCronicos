@@ -1,0 +1,925 @@
+﻿
+@{
+    ViewBag.Title = "ConsultaReceta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    [data-id="ddlDiagnosticos"] {
+        background-color: #133461 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        background-color: #133461 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        font-size: 11px;
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+    /*table.trigth tr,td {
+        text-align: right;
+    }*/
+
+    #header-values label, span {
+        display: inline;
+        font-size: 15px;
+    }
+
+    #header-values .col-md-12 {
+        line-height: 1.2;
+        margin-top: 10px;
+    }
+
+    #table-values {
+        /*overflow-x : scroll;*/
+    }
+
+    .profile_title {
+        margin-top: 10px;
+    }
+
+    .has-error-custom {
+        color: red;
+        border-color: red;
+    }
+
+    .ocultar {
+        display: none !important;
+    }
+</style>
+
+@*<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" />*@
+
+<link href="~/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+
+<script src="~/Scripts/accounting.min.js"></script>
+<link href="~/Content/tile.css" rel="stylesheet" />
+<link href="~/Content/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+
+<div id="consultaView">
+    <h1 style="color:white;">
+        Consulta  de Recetas
+    </h1>
+        <input type="hidden" id="session" value="@Session["ROL"]">
+        <input type="hidden" id="msg" value="@TempData["Mensaje"]">
+        <input type="hidden" id="msgErr" value="@TempData["ErrorMensaje"]">
+    <div class="row shadow" style="background-color:white; margin-top: 50px;">
+        <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname">Fecha Desde  :</label>
+                        @Html.TextBox("fechadesde", DateTime.Now.AddMonths(-3).ToString("dd/MM/yyyy"), new { @class = "form-control has-feedback-left", autocomplete = "off" })
+                        <span class="fa fa-calendar-o form-control-feedback left" aria-hidden="true"></span>
+                        <span id="inputSuccess2Status" class="sr-only">(success)</span>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname">Fecha Hasta  :</label>
+                        @Html.TextBox("fechahasta", DateTime.Now.ToString("dd/MM/yyyy"), new { @class = "form-control has-feedback-left", autocomplete = "off" })
+                        <span class="fa fa-calendar-o form-control-feedback left" aria-hidden="true"></span>
+                        <span id="inputSuccess3Status" class="sr-only">(success)</span>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group">
+                        <label for="fullname">Usuario  :</label>
+                        @Html.DropDownList("ddlUsuarios", TempData["ltUsuarios"] as List<SelectListItem>, new { @class = "form-control selectpicker show-tick" })
+                        @* @Html.DropDownListFor(m => Model.CodigoPrestador, Model.ListaPrestadores, new { @class = "form-control selectpicker show-tick" })*@
+                        @*@Html.TextBox("prestadorid", "1486",new { @class = "form-control", required = "required" })*@
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                        <label for="fullname"></label>
+                        <Button ID="btsubmit" class="btn btn-success" Text="Submit" onclick="return cargar();">Buscar</Button>
+                        <a href="@Url.Action("Index","Home")" class="btn btn-default">Atrás</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row shadow" style="background-color:white; margin-top: 20px; ">
+        <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+
+                    <table id="datatable-fixed-header" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%; margin-bottom:10px; margin-top:10px">
+                        <thead>
+                            <tr>
+                                <th>Afiliado</th>
+                                <th>Nombre</th>
+                                <th>No. Receta</th>
+                                <th>Fecha Inicio</th>
+                                <th>Fecha Fin</th>
+                                @*<th>Programa</th>
+                                    <th>CAP/Centro</th>*@
+                                <th>Estatus</th>
+                                <th>Fecha Creacion</th>
+                                <th>Usuario</th>
+                                <th>Usuario Actualiza</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div id="detallesModal" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" style="font-size:20px">&times;</span></button>
+                <h4 class="modal-title"><strong>Detalles Consulta</strong></h4>
+            </div>
+            <div class="modal-body">
+                @*<div id="modal-loading-view" style="text-align:center; padding: 100px;">
+                        <h1>
+                            <i class="fa fa-spinner fa-spin" style="font-size:70px;color:black"></i>
+                        </h1>
+                    </div>*@
+                <div id="modal-content-view" class="row" style="padding: 10px">
+                    <div class="col-md-3 col-xs-12 col-lg-3">
+                        <div id="header-values" class="row">
+                            <div class="col-md-12">
+                                <div style="text-align:center;">
+                                    <img id="consulta-img" src="~/assets/img/default-avatar.png" alt="..." class="img-thumbnail">
+                                </div>
+                            </div>
+                            <span id="txt_ind_pluri"></span>
+                            <div class="col-md-12" style="margin-top:2px">
+                                <h4 id="txt_nom_ase" style="margin-top:2px"></h4>
+                            </div>
+                            <div class="col-md-12" style="margin-top:2px">
+                                <hr style="margin-top:1px; margin-bottom:2px" />
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> No. Afiliado: </label> <span id="txt_afiliado"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label> Edad: </label><span id="txt_edad"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i> <label> Sexo: </label><span id="txt_sexo"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Tipo Afiliado: </label><span id="txt_tip_afi"></span>
+                                </div>
+                                <div class="col-md-12">
+                                    <i class="fa fa-calendar"></i> <label> Fecha: </label><span id="txt_fec_img"></span>
+                                </div>*@
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Cedula: </label><span id="txt_ced_act"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Parentesco: </label><span id="txt_parentezco"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-user-circle user-profile-icon"></i><label> Tipo Reclamo: </label><span id="txt_tip_rec"></span>
+                                </div>*@
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Remitente: </label><span id="txt_proveedor_remitente"></span>
+                                </div>*@
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Nombre Remitente: </label><span id="txt_nombre_prov_remitente"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Diagnostico: </label> <span id="txt_diagnostico"></span>
+                            </div>
+
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Farmacia: </label> <span id="txt_prestador"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Fecha Entregada: </label> <span id="txt_fechacreacion"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Usuario: </label> <span id="txt_usuariofarmacia"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Periodo: </label> <span id="txt_periodo"></span>
+                            </div>
+                            @*<div class="col-md-12">
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <label> Celular: </label><span id="txt_tel_cel"></span>
+                                </div>*@
+
+
+                        </div>
+                    </div>
+                    <div class="col-md-9 col-xs-12 col-lg-9">
+                        <div class="row">
+                            <div class="col-md-12 profile_title">
+                                <h4 style="padding-left:10px"><i class="fa fa-align-justify"></i> Detalle</h4>
+                            </div>
+                            <div class="col-md-12">
+                                <div id="table-values" class="form-group label-floating">
+                                    <table id="datatable-fixed-header2" class="table table-striped datatable-buttons compact" style="width:100%; margin-top:30px">
+                                        <thead>
+                                            @*<tr style="border-bottom-style:hidden">
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th class="text-center" colspan="2" scope="col" style="padding:inherit">Montos</th>
+                                                    <th></th>
+                                                    <th></th>
+                                                </tr>*@
+                                            <tr>
+                                                @*<th scope="col">Cobertura</th>*@
+                                                <th scope="col">Medicamento</th>
+                                                <th class="text-left" scope="col">Frecuencia</th>
+                                                <th class="text-left" scope="col">Dias</th>
+                                                <th class="text-left" scope="col">Dosis</th>
+                                                <th class="text-left" scope="col">Uso Continuo</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody class="detalles-values"></tbody>
+
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div id="button-actions-screen">
+                    <div class="btn-group" role="group" aria-label="...">
+                        @*onclick="cancelarReclamacion()"*@
+                        <button id="cancelar-autorizacion-btn" type="button" class="btn btn-danger" onclick="$('#button-actions-screen').hide();$('#button-cancelar-screen').show();$('#motivo-cancelacion-input').val('').focus()">Cancelar Receta</button>
+                        <button id="imprimir-btn" class="btn btn-default" onclick="printpage()">Imprimir</button>
+                    </div>
+                </div>
+                <div id="button-cancelar-screen" style="display: none">
+                    <div class="input-group" style="width: 80%; float: right;">
+                        <span class="input-group-btn">
+                            <button id="confirmar-cancelacion-btn" type="button" class="btn btn-danger" onclick="MostrarAlerta()">Confirmar</button>
+                        </span>
+                        <input id="motivo-cancelacion-input" type="text" class="form-control" placeholder="Comentario" maxlength="150">
+                        <span class="input-group-btn">
+                            <button id="volver" type="button" class="btn btn-default" onclick="$('#button-actions-screen').show();$('#button-cancelar-screen').hide();$('#motivo-cancelacion-input').val('').focus()">Volver</button>
+                        </span>
+                        <span class="input-group-btn">
+                            <button id="imprimir-btn" class="btn btn-default" onclick="printpage()">Imprimir</button>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="ModalAlerta" tabindex="-1" role="dialog" aria-labelledby="ModalDetalleTitle" style="margin-right: 45.5px !important; overflow-x: auto;" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="margin-right: 45% !important;" role="document">
+        <div class="modal-content" style="width:800px">
+            <div class="modal-header">
+                @*<h4 class="modal-title" id="ModalfotoTitleLong"><strong>Información</strong></h4>*@
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">x</button>
+                <h3> <strong>Confirmación</strong> </h3>
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedArchivo" style="border:0;">
+                    <div class="x_content">
+                        <form>
+                            @*<div class="form-group">
+
+
+                                </div>*@
+                            <div class="container">
+
+
+                                <div class="row">
+
+                                    @*<div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">*@
+
+                                    <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                        <h3>¿Está seguro que desea cancelar la receta?</h3>
+
+                                    </div>
+                                    @*</div>*@
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-primary" onclick="cancelarReclamacion(); $('#ModalAlerta').modal('hide');$('#detallesModal').modal('hide') ">Si </a>
+                <a class="btn btn-default" onclick="$('#ModalAlerta').modal('hide')">No</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="container shadow" style="background-color:white; margin-top:40px;margin-bottom:30px;display:none" id="divDetalles">
+
+</div>
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/bootstrap-daterangepicker/daterangepicker.js"></script>
+<script src="~/scripts/datatables/jquery.dataTables.min.js"></script>
+<script src="~/scripts/datatables/dataTables.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/dataTables.buttons.min.js"></script>
+<script src="~/scripts/datatables/buttons.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/buttons.flash.min.js"></script>
+<script src="~/scripts/datatables/buttons.html5.min.js"></script>
+<script src="~/scripts/datatables/buttons.print.min.js"></script>
+<script src="~/scripts/datatables/dataTables.responsive.min.js"></script>
+<script src="~/scripts/datatables/responsive.bootstrap.js"></script>
+
+<script src="~/Scripts/autorizacionesJS/ConsultaReceta.js?v=102"></script>
+@*<script>
+
+            $('#motivo-cancelacion-input').focus(function () {
+                if ($(this).data("requerido")) {
+                    $(this).removeClass("has-error-custom").val("").data("requerido", null);;
+                }
+            });
+
+            function printpage() {
+               // debugger
+                var ua = navigator.userAgent, tem,
+                    M = ua.match(/(opera|chrome|safari|firefox|msie|trident(?=\/))\/?\s*(\d+)/i) || [];
+                if (/trident/i.test(M[1])) {
+                    tem = /\brv[ :]+(\d+)/g.exec(ua) || [];
+
+                    new PNotify({
+                        title: 'Aviso',
+                        text: '¡Favor utilizar el navegardor Chrome u otro navegardor distinto al "Explorer" para la impresión!',
+                        type: 'warning'
+                    });
+                    return;
+                }
+
+                var obj = $('#detallesModal').data("modal-data");
+                 // window.open("@Url.Action("printReceta", "Programas")?ID=" + ID, '_blank');
+                if (obj != null) {
+                    $("<iframe>")                             // create a new iframe element
+                     .hide()                               // make it invisible
+                     .attr("src", "@Url.Action("printReceta", "Programas")?ID="+ obj.Receta.ID)
+                    .appendTo("body");
+
+                }
+
+
+            }
+
+            function hexToBase64(str) {
+                return btoa(String.fromCharCode.apply(null, str.replace(/\r|\n/g, "").replace(/([\da-fA-F]{2}) ?/g, "0x$1 ").replace(/ +$/, "").split(" ")));
+            }
+
+
+            function cancelarReclamacion() {
+                var input = $('#motivo-cancelacion-input');
+
+
+
+
+                var obj = $('#detallesModal').data("modal-data");
+               // var reclamacion = $("#header-values").data("autorizacion");
+                var reclamante = $("#header-values").data("reclamante");
+                var comentario = $('#motivo-cancelacion-input').val();
+               // console.warn(reclamacion);
+                $.ajax({
+                    url: '@Url.Action("CancelarReceta")',
+                    method: "POST",
+                    data: {
+                        ID: obj.Receta.ID,
+
+                    },
+                    success: function () {
+                        new PNotify({
+                            title: 'Aviso',
+                            text: '¡Proceso de cancelación realizado exitosamente!',
+                            type: 'success'
+                        });
+
+
+                        //$('#button-cancelar-screen').show();
+                        //$('#button-cancelar-screen #confirmar-cancelacion-btn, #imprimir-btn, #volver').prop("disabled", true);
+                        //$('#motivo-cancelacion-input').val(responseHeader.comentario).prop("disabled", true);
+                        cargar();
+                        $(".close").trigger("click");
+                    },
+                    error: function (err) {
+                        new PNotify({
+                            title: 'Aviso',
+                            text: 'Error al momento de cancelar la receta.',
+                            type: 'error'
+                        });
+                    }
+                });
+            }
+
+            function cargar() {
+                $("#btsubmit").prop("disabled", true);
+                DisplayProgressMessage();
+                $('#datatable-fixed-header').DataTable().ajax.url("@Url.Action("ListaRecetas", "Autorizaciones")?fechaDesde=" + $('#fechadesde').data('daterangepicker').startDate.format("MM/DD/YYYY")+ "&fechaHasta=" + $('#fechahasta').data('daterangepicker').startDate.format("MM/DD/YYYY")).load(
+                    function () {
+                    //      console.log($('#datatable-fixed-header').DataTable().data().count());
+                        RemoveProgressMessage();
+                        if ($('#datatable-fixed-header').DataTable().data().count() == 0) {
+                            new PNotify({
+                                title: '¡Alerta!',
+                                text: 'No existen datos con los filtros seleccionados.',
+                                type: 'error'
+                            });
+                        }
+
+
+                        $("#btsubmit").prop("disabled", false);
+                    }
+                    );
+
+
+                return false;
+            }
+
+                function Imprimir() {
+
+                var printUrl = "@Url.Action("printfact")" + "?reclamacion=" + $("#header-values").data("autorizacion");
+                $.ajax({
+                    url: printUrl,
+                    method: "POST",
+                    success: function (response) {
+                        new PNotify({
+                            title: 'Aviso',
+                            text: 'Proceso realizado exitosamente.',
+                            type: 'success'
+                        });
+                    },
+                    error: function (err) {
+                        new PNotify({
+                            title: 'Aviso',
+                            text: 'Hubo un error durante el procso de impresión.',
+                            type: 'error'
+                        });
+                    },
+                });
+            }
+
+
+
+            $(document).ready(function () {
+
+                var msg = '@TempData["Mensaje"]';
+                var errormsg = '@TempData["ErrorMensaje"]';
+
+                if (msg != '') {
+                    new PNotify({
+                        title: '¡Perfecto!',
+                        text: msg,
+                        type: 'success'
+                    });
+                }
+
+                if (errormsg != '') {
+                    new PNotify({
+                        title: '¡Mensaje!',
+                        text: errormsg,
+                        type: 'error'
+                    });
+                }
+
+                $('#fechadesde').daterangepicker({
+                    singleDatePicker: true,
+                    singleClasses: "picker_1",
+                    locale: {
+                         format: 'DD/MM/YYYY'
+                        }
+                }, function (start, end, label) {
+                   // console.log(start.toISOString(), end.toISOString(), label);
+                });
+
+                $('#fechahasta').daterangepicker({
+                    singleDatePicker: true,
+                    singleClasses: "picker_1",
+                    locale: {
+                         format: 'DD/MM/YYYY'
+                        }
+                }, function (start, end, label) {
+                    //console.log(start.toISOString(), end.toISOString(), label);
+                });
+
+
+                var tables1 = $('#datatable-fixed-header').DataTable({
+                    dom: "<'toolbar'>Bfrtip",
+                    "pageLength":10,
+                    fixedHeader: true,
+                   // order: [[1, "desc"]],
+                    buttons: [
+                      {
+                          text: "<i class='fa fa-copy'></i> Copy",
+                          extend: "copy",
+                          className: "btn-sm"
+                      },
+                      {
+                          text: "<i class='fa fa-file-excel-o'></i> Excel",
+                          extend: "csv",
+                          className: "btn-sm"
+                      },
+                      {
+                          text: "<i class='fa fa-file-excel-o'></i> Excel",
+                          extend: "excel",
+                          className: "btn-sm"
+                      },
+                      {
+                          text: "<i class='fa fa-file-pdf-o'></i> PDF",
+                          extend: "pdfHtml5",
+                          className: "btn-sm"
+                      },
+                      {
+                          text: "<i class='fa fa-print'></i> Print",
+                          extend: "print",
+                          title:"Consulta de Receta",
+                          className: "btn-sm"
+                      },
+
+                    ],
+                    "language": {
+                        "sProcessing": "Procesando...",
+                        "sLengthMenu": "Mostrar _MENU_ registros",
+                        "sZeroRecords": "No se encontraron resultados",
+                        "sEmptyTable": "Ningún dato disponible en esta tabla",
+                        "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                        "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                        "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                        "sInfoPostFix": "",
+                        "sSearch": "Buscar:",
+                        "sUrl": "",
+                        "sInfoThousands": ",",
+                        "sLoadingRecords": "Cargando...",
+                        "oPaginate": {
+                            "sFirst": "Primero",
+                            "sLast": "Último",
+                            "sNext": "Siguiente",
+                            "sPrevious": "Anterior"
+                        },
+                        "oAria": {
+                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                        }
+                    },
+                    select: true,
+                    initComplete: function () {
+
+                        var session = '@Session["ROL"]';
+                        debugger
+                        if (session ==  "AdministradorPalic") {
+                            $("#divEditar").removeClass("ocultar");
+                            $(".del").removeClass("ocultar");
+                }
+                else {
+                            $("#divEditar").addClass("ocultar");
+                            $(".del").addClass("ocultar");
+                }
+                        //RemoveProgressMessage();
+                    },
+                    fnRowCallback: function (nRow, aData, iDisplayIndex, iDisplayIndexFull) {
+                       // console.log(aData.Estatus);
+                        //console.log(nRow);
+                        if (aData.Estatus == "CANCELADO" || aData.Estatus == "VENCIDA" || aData.Estatus == "VENCIDO") {
+                            $('td', nRow).css('color', 'Red');
+                        }
+                        else if (aData.Estatus == "VIGENTE") {
+                            $('td', nRow).css('color', 'blue');
+                        }
+
+                    },
+                    columns: [
+
+                        { data: 'Plastico' },
+                        { data: 'Afiliado' },
+                        { data: 'ID' },
+                        { data: 'Fecha_inicio' },
+                        { data: 'Fecha_Fin' },
+                        //{ data: 'Programa' },
+                      //{
+                      //    data: 'monto_autorizado',
+                      //    "className": "text-right",
+                      //},
+                        //{ data: 'CAP' },
+                        { data: 'Estatus' },
+                        { data: 'Fecha' },
+                        { data: 'Usuario' },
+                        { data: 'Cedula', "visible": false },
+                             {
+            data: null, render: function (value, type, obj, settings) {
+                    var dt = "<div class='btn-group' id='divEditar' style=''>"
+                 var session = '@Session["ROL"]';
+
+                if (session == "AdministradorPalic") {
+                    dt += "<a class='del' href='javascript: void (0)' title='Editar' onclick='editar(" + obj.ID + "," + obj.Plastico + ")'><span class='glyphicon glyphicon-edit' aria-hidden='true'></span></button>";
+                }
+                            dt += "</div>";
+                            return dt;
+                        }
+                    }
+                        //{
+
+                        //        data: null,
+                        //    defaultContent: '<a class="del" href="javascript:void(0)"  title="Editar"><i class="fa fa-edit" style="font-size: x-large;"></i></a> '
+
+
+                        //}
+                    ],
+
+
+                    createdRow: function (row, data, index) {
+
+                        var rowJq = $(row);
+
+                        rowJq.attr("data-toggle", "tooltip").attr("data-placement", "top").attr("title", "Doble click para ir a la receta.").tooltip();
+
+                        rowJq.dblclick(function () {
+                            //$('#detallesModal').modal('show')
+                            //return;
+
+                             //  window.location.href = "@Url.Action("RECETAProgramas", "Programas")?plastico=" + data.Plastico +"&ID_Receta="+data.ID;
+
+
+                            //$("#modal-loading-view").show();
+                            DisplayProgressMessage();
+                            $("#modal-content-view").hide();
+                            $("#button-actions-screen").hide();
+
+
+                            //console.warn(data);
+                            $.post("@Url.Action("consulta_detalles_receta")" + "?plastico=" + data.Plastico + "&ID_Receta=" + data.ID, function (response) {
+                                responseHeader = response;
+                                responseHeader.detalles = response.Medicamentos;
+                                RemoveProgressMessage();
+                                debugger
+                              //  $("#header-values").data("reclamante", data.afiliado).data("autorizacion", data.autorizacion);
+
+                                //$("#modal-loading-view").hide();
+                                RemoveProgressMessage();
+                                if (responseHeader.CodigoRespuesta != "0") {
+                                    new PNotify({
+                                        title: 'Aviso',
+                                        text: responseHeader.DescripcionRespuesta,
+                                        type: 'warning'
+                                    });
+                                    return;
+                                }
+                                $('#detallesModal').modal('show');
+                                $("#modal-content-view").show();
+                                $("#button-actions-screen").show();
+
+                                if (data.Cod_estatus != 507) {
+                                    $('#cancelar-autorizacion-btn, #confirmar-cancelacion-btn, #imprimir-btn').prop("disabled", true);
+                                }
+                                else {
+                                    $('#cancelar-autorizacion-btn, #confirmar-cancelacion-btn, #imprimir-btn').prop("disabled", false);
+                                }
+                                var session = '@Session["ROL"]';
+                                if (session == "ConsultaReceta") {
+                                    $('#cancelar-autorizacion-btn, #confirmar-cancelacion-btn').prop("disabled", true);
+                                }
+
+
+                                $('#detallesModal').data("modal-data", responseHeader);
+
+                              //  var fecha = new Date(parseInt(responseHeader.fecha.replace(')/', '').replace('/Date(', ''))).toDateString();
+                                $("#txt_ind_pluri").text(responseHeader.Pluripatologico).prop("hidden", true);
+                                $("#txt_nom_ase").text(responseHeader.PrimerNombre + ' ' + responseHeader.PrimerApellido).parent().prop("hidden", false);
+                                $("#txt_afiliado").text(responseHeader.NumeroPlastico).parent().prop("hidden", false);
+                                $("#txt_edad").text(responseHeader.Edad).parent().prop("hidden", false);
+                                $("#txt_Sexo").text(responseHeader.Sexo).parent().prop("hidden", false);
+                                //$("#txt_tip_afi").text(responseHeader.tipo_afiliado).parent().prop("hidden", false);
+
+                                $("#txt_ced_act").text(responseHeader.Receta.Cedula).parent().prop("hidden", false);
+                                $("#txt_nombre_prov_remitente").text(responseHeader.Receta.CAP).parent().prop("hidden", false);
+                                $("#txt_diagnostico").text(responseHeader.Receta.CodigoPrograma + " - " + responseHeader.Receta.Programa).parent().prop("hidden", false);
+                              //  console.log(responseHeader);
+                                $("#txt_prestador").text(responseHeader.Receta.Prestador).parent().prop("hidden", false);
+                                $("#txt_fechacreacion").text(responseHeader.Receta.Fecha_creacion).parent().prop("hidden", false);
+                                $("#txt_usuariofarmacia").text(responseHeader.Receta.Usuario_Farmacia).parent().prop("hidden", false);
+
+                                if (responseHeader.Receta.Prestador.length == 0) $("#txt_prestador").parent().prop("hidden", true);
+                                if (responseHeader.Receta.Fecha_creacion.length == 0) $("#txt_fechacreacion").parent().prop("hidden", true);
+                                if (responseHeader.Receta.Usuario_Farmacia.length == 0) $("#txt_usuariofarmacia").parent().prop("hidden", true);
+                                //if (responseHeader.sexo.length == 0) $("#txt_sexo").parent().prop("hidden", true);
+                                //if (responseHeader.tipo_afiliado.length == 0) $("#txt_tip_afi").parent().prop("hidden", true);
+                                //if (responseHeader.fecha_ser.length == 0) $("#txt_fec_img").parent().prop("hidden", true);
+                                //if (responseHeader.cedula.length == 0) $("#txt_ced_act").parent().prop("hidden", true);
+                                //if (responseHeader.parentesco.length == 0) $("#txt_parentezco").parent().prop("hidden", true);
+                                //if (responseHeader.tipo_reclamante.length == 0) $("#txt_tip_rec").parent().prop("hidden", true);
+                                //if (responseHeader.remitente.length == 0) $("#txt_proveedor_remitente").parent().prop("hidden", true);
+                                //if (responseHeader.nombre_remitente.length == 0) $("#txt_nombre_prov_remitente").parent().prop("hidden", true);
+                                //if (responseHeader.diagnostico.length == 0) $("#txt_diagnostico").parent().prop("hidden", true);
+
+
+
+
+
+                                if (responseHeader.imagen && responseHeader.imagen.length > 0) {
+                                    try {
+
+                                        $("#consulta-img").attr("src", "data:image/jpeg;base64," + responseHeader.imagen);
+                                        $("#consulta-img").attr("src", "data:image/jpeg;base64," + responseHeader.imagen);
+                                    }
+                                    catch (err) {
+                                        $("#consulta-img").attr("src", "/assets/img/default-avatar.png");
+                                        $("#consulta-img").attr("src", "/assets/img/default-avatar.png");
+                                    }
+                                }
+                                else {
+                                     $("#consulta-img").attr("src", "/assets/img/default-avatar.png");
+                                        $("#consulta-img").attr("src", "/assets/img/default-avatar.png");
+                                }
+
+
+
+
+
+                                var detallesHtml = $(".detalles-values");
+
+                                detallesHtml.children().remove();
+
+                                for (var item in responseHeader.detalles) {
+                                    var tr = $("<tr></tr>");
+
+                                    var row = responseHeader.detalles[item];
+                                    var x = 0;
+                                    var td = $('<td class="frecuencia">' + row.MedicamentoNombre + '</td>')
+                                    tr.append(td);
+                                    var tdf = $('<td class="frecuencia">' + row.FrecuenciaDesc + '</td>')
+                                    tr.append(tdf);
+                                    var tdDi = $('<td class="dias">' + row.Dia + '</td>')
+                                    tr.append(tdDi);
+                                    var tdDosis = $('<td class="dosis">' + row.Dosis + '</td>')
+                                    tr.append(tdDosis);
+                                    var tdu = $('<td class="usoContinuo">' + row.UsoContinuoDesc + '</td>')
+                                    tr.append(tdu);
+                                    //console.log(responseHeader);
+                                    //for (var col in row) {
+                                    //    if (x >= 3 && x < 6) {
+
+                                    //        if (response.programa > 0) {
+                                    //            if (x == 4) {
+                                    //                if (responseHeader.Medicamento == "S")
+                                    //                {
+                                    //                    var column = $('<td class="' + col + '  text-right"></td>')
+                                    //                    tr.append(column);
+                                    //                }
+                                    //                else {
+                                    //                    var column = $('<td class="' + col + '  text-right">' + accounting.formatNumber(row[col], 2) + '</td>')
+                                    //                    tr.append(column);
+                                    //                }
+
+                                    //            }
+                                    //        }
+                                    //        else {
+                                    //            var column = $('<td class="' + col + '  text-right">' + accounting.formatNumber(row[col], 2) + '</td>')
+                                    //            tr.append(column);
+                                    //        }
+
+                                    //    }
+                                    //    else {
+                                    //        if (response.programa > 0) {
+
+                                    //            if (x < 6) {
+                                    //                var column = $('<td class="' + col + '">' + row[col] + '</td>')
+                                    //            tr.append(column);}
+                                    //        }
+                                    //        else {
+                                    //            var column = $('<td class="' + col + '">' + row[col] + '</td>')
+                                    //            tr.append(column);
+                                    //        }
+                                    //    }
+                                    //    x++;
+
+                                    //}
+
+
+
+                                    detallesHtml.append(tr);
+                                }
+
+
+                                $('[data-toggle="tooltip"]').tooltip();
+
+                            });
+
+
+                        });
+                    },
+                    "ajax": {
+                        "url": "@Url.Action("ListaRecetas", "Autorizaciones")?fechaDesde=" + $('#fechadesde').data('daterangepicker').startDate.format("MM/DD/YYYY") + "&fechaHasta=" + $('#fechahasta').data('daterangepicker').startDate.format("MM/DD/YYYY"),
+                    "type": "GET",
+                    "dataSrc": '',
+                    error: function () {
+                   //     RemoveProgressMessage();
+                       // alert('Error');
+                    }
+                    }
+                });
+
+                $('#detallesModal').on('hidden.bs.modal', function (e) {
+                    //$('#button-actions-screen').show();
+                    //$('#button-cancelar-screen').hide();
+                    //$('#button-cancelar-screen #confirmar-cancelacion-btn, #imprimir-btn').prop("disabled", false);
+                    //$('#button-cancelar-screen #volver').prop("disabled", false);
+                    //$('#motivo-cancelacion-input').val("").prop("disabled", false);
+                });
+
+                $('#datatable-fixed-header tbody').on('click', 'tr', function () {
+                    var data = tables1.row(this).data();
+                    // window.location.href = "@Url.Action("UsuarioEdit","Configuracion")/" + data.codigo;
+                });
+
+
+                var session = '@Session["ROL"]';
+                debugger
+                if (session == "AdministradorPalic") {
+                    $("#divEditar").removeClass("ocultar");
+                    $(".del").removeClass("ocultar");
+                }
+                else {
+                    $("#divEditar").addClass("ocultar");
+                    $(".del").addClass("ocultar");
+                }
+
+        });
+        $('#datatable-fixed-header').on('click', 'a', function () {
+            var data = table.row($(this).parents('tr')).data();
+            alert(data[0] + "'s salary is: " + data[2])
+        });
+        function editar(cobertura, plastico) {
+
+            window.location.href = "@Url.Action("RecetaProgramas","Programas")?plastico=" + plastico + "&v=8" + "&ID_Receta=" + cobertura;
+        }
+
+
+    </script>*@
+
+
+
+
+
+

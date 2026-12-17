@@ -1,0 +1,1071 @@
+﻿@{
+    Layout = null;
+}
+
+
+<style>
+    .profile_title_re {
+        color: white;
+        /*background: rgba(52,73,94,.94);*/
+        background: #D81E05;
+    }
+
+        .profile_title_re span {
+            margin-left: 5px;
+        }
+
+    .pretty {
+        margin-bottom: 10px;
+    }
+
+        .pretty .state label {
+            font-weight: bold;
+        }
+
+    .required-warning {
+        border: 1px solid red;
+        color: red;
+    }
+
+    .required-mark {
+        color: red;
+    }
+
+    .invalid-mark {
+        border: 1px solid red;
+        color: red;
+    }
+
+    [role='presentation'] a {
+        transition: background 0.5s;
+    }
+
+    .table-row-reg {
+        color: black;
+        font-size: 11px !important;
+    }
+
+    .nav-pills {
+        padding-bottom: 10px;
+    }
+
+    #divRegEncuentro .modal.modal-body {
+        padding-bottom: 40px;
+    }
+
+    /*@@media (max-width: 567px) {
+
+        .modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            width: auto;
+            margin: 0;
+        }
+
+            .modal.fade.in {
+                top: 20px;
+            }
+
+        .modal-body {
+            overflow: visible;
+            max-height: none;
+        }
+    }
+
+    @@media (max-width: 480px) {
+
+        .modal {
+            top: 10px;
+            left: 10px;
+            right: 10px;
+        }
+
+            .modal.fade.in {
+                top: 10px;
+            }
+    }*/
+
+    #divRegEncuentro .modal-dialog, .modal-content {
+        /* 80% of window height */
+        height: 95%;
+    }
+
+    #divRegEncuentro .modal-body {
+        /* 100% = dialog height, 120px = header + footer */
+        height: 100%;
+        max-height: calc(100vh - 210px);
+        overflow-y: auto;
+    }
+
+    .ocultar {
+        display: none !important
+    }
+</style>
+
+
+<div id="divRegEncuentro" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <input type="hidden" id="hdRestriccion" value="@Session["restriccion_rec_enc"].ToString()" />
+    <div class="modal-dialog modal-lg" role="document" style="height:auto">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Crear Registro de Encuentro: <span class="tipo-registro-encuentro"></span></h4>
+
+            </div>
+            <div class="modal-body">
+                @*<div class="reg-encuentro-loading" style="text-align:center; padding: 100px;">
+                        <h1>
+                            <i class="fa fa-spinner fa-spin" style="font-size:70px;color:black"></i>
+                            <i class="fa fa-spinner fa-spin" style="font-size:70px;color:black"></i>
+                        </h1>
+                    </div>*@
+                <div class="reg-encuentro-content">
+
+                    <!-- Nav tabs -->
+                    <ul id="tabsRegistroEncuentro" class="nav nav-pills" role="tablist">
+                        <li role="presentation" class="active"><a data-tab-id="0" data-toggle="tab" href="#informacion-1" aria-controls="informacion-1" role="tab">Paso 1</a></li>
+                        <li role="presentation"><a data-tab-id="1" href="#medicamentos-1" data-toggle="tab" aria-controls="medicamentos-1" role="tab">Paso 2</a></li>
+                        @*<li role="presentation"><a data-tab-id="2" href="#cons-generadas-esp-1" data-toggle="tab" aria-controls="cons-generadas-esp-1" role="tab">Pag. 3</a></li>*@
+                        <li role="presentation"><a data-tab-id="2" href="#settings" data-toggle="tab" aria-controls="settings" role="tab">Paso 3</a></li>
+                        <li role="presentation"><a data-tab-id="3" href="#settings2" data-toggle="tab" aria-controls="settings2" role="tab">Paso 4</a></li>
+                    </ul>
+
+                    <!-- Tab panes -->
+                    <div class="tab-content form-group-sm">
+
+                        <div role="tabpanel" class="tab-pane active" id="informacion-1">
+                            <div class="tab-pane-content" style="padding: 10px; ">
+                                <div class="profile_title_re profile_title">
+                                    <b>
+                                        <span> <i class="fa fa-align-justify"></i> Información General</span>
+                                    </b>
+                                </div>
+                                <div style="margin-top: 10px;" class="col-md-12 col-xs-12 col-lg-6">
+                                    <b>Tipo de Registro:</b><br />
+                                    <span class="tipo-registro-encuentro"></span><br />
+                                    <div data-tipo-field="Diabetes_Mellitus, Enfermedad_Renal, Hipertension_Arterial,Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis,Paliativo" style="margin-left:-15px; margin-top:10px;" class="col-md-12 col-xs-12 col-lg-12">
+                                        <b>Fecha de Servicio:</b><br />
+                                        <p class="fecha-servicio-lbl">@DateTime.Now.ToString("MM/dd/yyyy") -.- @DateTime.Now.ToShortTimeString()</p>
+                                    </div>
+                                </div>
+
+
+                                <div data-category="informacion" class="row" style="margin-top: 20px;">
+
+                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                        <div class="col-md-12 col-xs-12 col-lg-12" style="margin-top:-10px;">
+                                            <b>Afiliado:</b><br />
+                                            <input data-field="nombre" class="form-control afiliado-nombre" />
+                                        </div>
+
+                                        <div data-tipo-field="Hipertension_Arterial_Diabetes1" class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="col-md-12 col-xs-12 col-lg-12" style="padding:0">
+                                                <b>Fecha de Servicio</b><br />
+                                            </div>
+                                            <div class="col-md-12 col-xs-12 col-lg-12" style="padding:0">
+                                                <div class="col-md-6 col-xs-6 col-lg-6" style="padding:0">
+                                                    <span>Fecha</span><br />
+                                                    <input style="width: 98%" data-unique-tipo data-field="fecha_servicio" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                </div>
+                                                <div class="col-md-6 col-xs-6 col-lg-6" style="padding:0">
+                                                    <span>Hora</span><br />
+                                                    <input style="background-color: white;" data-unique-tipo data-field="tiempo_servicio" data-timepicker class="form-control" type="text" readonly />
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                        <div style="display:none" class="col-md-12 col-xs-12 col-lg-12">
+                                            <b>Vigencia de Condición</b><br />
+                                            <input data-unique-tipo data-field="vigencia_condicion" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12 ocultar">
+                                            <b><span class="required-mark">*</span> Tipo de Visita</b><br />
+                                            <select data-field="tipo_visita" class="tipo-consulta form-control">
+                                                <option value="">Seleccione...</option>
+                                                <option value="consulta_primera_vez">Consulta Primera Vez</option>
+                                                <option value="consulta_seguimiento">Consulta Seguimiento</option>
+                                            </select>
+                                        </div>
+
+                                        <div id="DivVigenciaCondicionDM" style="display:none" data-tipo-field="Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                            <b>Vigencia de Condicion DM</b><br />
+                                            <input data-unique-tipo data-field="vigencia_condicion_dm" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                        </div>
+                                        <div id="DivVigenciaCondicionHTA" style="display:none" data-tipo-field="Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                            <b>Vigencia de Condicion HTA</b><br />
+                                            <input data-unique-tipo data-field="vigencia_condicion_hta" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                        </div>
+
+                                    </div>
+                                    <div data-tipo-field="Enfermadad_Renal_en_Diálisis" class="col-md-12 col-xs-12 col-lg-12">
+
+                                        <div class="col-md-6 col-xs-12 col-lg-6">
+                                            <b><span class="required-mark">*</span> Via de Acceso Vascular</b><br />
+                                            <select data-field="Acceso_Vascular" id="Acceso_Vascular" class="Acceso_Vascular form-control">
+                                                <option value="">Ninguno</option>
+                                                <option value="Fistula_Arteriovenosa">Fistula Arteriovenosa</option>
+                                                <option value="Protesis_Vascular">Prótesis Vascular</option>
+                                                <option value="Cateter_Venoso_Central">Cateter Venoso Central</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6 col-xs-12 col-lg-6">
+                                            <b><span class="required-mark">*</span> Tiempo/Frecuencia Sesión de Diálisis</b><br />
+                                            <select data-field="Tiempo_Dialisis" id="Tiempo_Dialisis" class="Tiempo_Dialisis form-control">
+                                                <option value="">Ninguno</option>
+                                                <option value="5Hrs_3veces_Semana">5 Hrs, 3 Veces a la Semana</option>
+                                                <option value="4Hrs_3veces_Semana">4 Hrs, 3 Veces a la Semana</option>
+                                                <option value="3Hrs_3veces_Semana">3 Hrs, 3 Veces a la Semana</option>
+                                                <option value="2Hrs_3veces_Semana">2 Hrs, 3 Veces a la Semana</option>
+                                                <option value="5Hrs_2veces_Semana">5 Hrs, 2 Veces a la Semana</option>
+                                                <option value="4Hrs_2veces_Semana">4 Hrs, 2 Veces a la Semana</option>
+                                                <option value="3Hrs_2veces_Semana">3 Hrs, 2 Veces a la Semana</option>
+                                                <option value="2Hrs_2veces_Semana">2 Hrs, 2 Veces a la Semana</option>
+                                                <option value="Otro">Otro</option>
+
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                        <div class="col-md-12 col-xs-12 col-lg-12 ocultar" id="divEtapaCondicion">
+                                            <b><span class="required-mark">*</span> Etapa Condici&oacute;n</b><br />
+                                            <select data-field="etapa_condicion" class="form-control">
+                                                <option value="">Seleccione...</option>
+
+                                                <option data-reg-etapa="Hipertension_Arterial" value="Pre-Hipertensión">Pre-Hipertensión</option>
+                                                <option data-reg-etapa="Hipertension_Arterial" value="Grado_1_Hipertensión_(leve)">Grado 1 Hipertensión (leve)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial" value="Grado_2_Hipertensión_(moderada)">Grado 2 Hipertensión (moderada)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial" value="Grado_3_Hipertensión_(Severa)">Grado 3 Hipertensión (Severa)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial" value="Hipertensión_sistólica_aislada">Hipertensión sistólica aislada</option>
+                                                <option data-reg-etapa="Hipertension_Arterial" value="Crisis_Hipertensiva">Crisis Hipertensiva</option>
+
+                                                <option data-reg-etapa="Enfermedad_Renal" value="Estadío_1">Estadío 1</option>
+                                                <option data-reg-etapa="Enfermedad_Renal" value="Estadío_2">Estadío 2</option>
+                                                <option data-reg-etapa="Enfermedad_Renal" value="Estadío_3">Estadío 3</option>
+                                                <option data-reg-etapa="Enfermedad_Renal" value="Estadío_4">Estadío 4</option>
+                                                <option data-reg-etapa="Enfermedad_Renal" value="Estadío_5">Estadío 5</option>
+
+                                                <option data-reg-etapa="Diabetes_Mellitus" value="DM_Tipo_1">DM Tipo 1</option>
+                                                <option data-reg-etapa="Diabetes_Mellitus" value="DM_Tipo_2">DM Tipo 2</option>
+                                                <option data-reg-etapa="Diabetes_Mellitus" value="DM_Gestacional">DM Gestacional</option>
+
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Tipo_1_+_Grado_1_Hipertensión_(leve)">DM Tipo 1 + Grado 1 Hipertensión (leve)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Tipo_1_+_Grado_2_Hipertensión_(moderada)">DM Tipo 1 + Grado 2 Hipertensión (moderada)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Tipo_1_+_Grado_3_Hipertensión_(severa)">DM Tipo 1 + Grado 3 Hipertensión (severa)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Tipo_1_+_Hipertensión_sistólica_aislada">DM Tipo 1 + Hipertensión sistólica aislada</option>
+
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Tipo_2_+_Grado_1_Hipertensión_(leve)">DM Tipo 2 + Grado 1 Hipertensión (leve)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Tipo_2_+_Grado_2_Hipertensión_(moderada)">DM Tipo 2 + Grado 2 Hipertensión (moderada)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Tipo_2_+_Grado_3_Hipertensión_(severa)">DM Tipo 2 + Grado 3 Hipertensión (severa)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Tipo_2_+_Hipertensión_sistólica_aislada">DM Tipo 2 + Hipertensión sistólica aislada</option>
+
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Gestacional_+_Grado_1_Hipertensión_(leve)">DM Gestacional + Grado 1 Hipertensión (leve)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Gestacional_+_Grado_2_Hipertensión_(moderada)">DM Gestacional + Grado 2 Hipertensión (moderada)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Gestacional_+_Grado_3_Hipertensión_(severa)">DM Gestacional + Grado 3 Hipertensión (severa)</option>
+                                                <option data-reg-etapa="Hipertension_Arterial_Diabetes" value="DM_Gestacional_+_Hipertensión_sistólica_aislada">DM Gestacional + Hipertensión sistólica aislada</option>
+
+                                                <!--
+                                                <option data-reg-etapa="Insuficiencia_Cardiaca" value="Insuficiencia_Cardiaca_A">Insuficiencia Cardiaca A</option>
+                                                <option data-reg-etapa="Insuficiencia_Cardiaca" value="Insuficiencia_Cardiaca_B">Insuficiencia Cardiaca B</option>
+                                                <option data-reg-etapa="Insuficiencia_Cardiaca" value="Insuficiencia_Cardiaca_C">Insuficiencia Cardiaca C</option>
+                                                <option data-reg-etapa="Insuficiencia_Cardiaca" value="Insuficiencia_Cardiaca_D">Insuficiencia Cardiaca D</option>
+                                                <option data-reg-etapa="Insuficiencia_Cardiaca" value="Insuficiencia_Cardiaca_E">Insuficiencia Cardiaca E</option>
+
+
+                                                <option value="Etapa_I">Etapa I</option>
+                                                    <option value="Etapa_II">Etapa II</option>
+                                                    <option value="Etapa_III">Etapa III</option>
+                                                    <option value="Etapa_IV">Etapa IV</option>-->
+
+
+                                            </select>
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12 " id="DivFumadorActivo">
+                                            <div class="pretty p-default">
+                                                <input data-field="fumador_activo" type="checkbox" />
+                                                <div class="state p-primary">
+                                                    <label>Fumador Activo</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12" id="DivDiscapacidad">
+                                            <div class="pretty p-default">
+                                                <input data-field="discapacidad" type="checkbox" />
+                                                <div class="state p-primary">
+                                                    <label>Discapacidad</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12 ocultar" id="DivEmbarazo">
+                                            <div class="pretty p-default ocultar">
+                                                <input data-field="embarazo" type="checkbox" />
+                                                <div class="state p-primary">
+                                                    <label>Embarazo</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12 " id="DivFramingham">
+                                            <b>Framingham</b><br />
+                                            <input type="number" min="0" data-field="framingHam" class="form-control" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+                            <div role="tabpanel" class="tab-pane" id="medicamentos-1">
+                                <div class="tab-pane-content" style="padding: 10px;">
+                                    <div class="ocultar">
+                                        <div class="profile_title_re profile_title">
+                                            <b>
+                                                <span> <i class="fa fa-align-justify"></i> Medicamentos</span>
+                                            </b>
+                                        </div>
+                                        <div data-category="medicamentos" class="row" style="margin-top: 20px;">
+                                            <div class="col-md-6 col-xs-12 col-lg-6">
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="pretty p-default">
+                                                        <input data-field="farmacos_antidepresivos" class="farmacos-antidepresivos" type="checkbox" />
+                                                        <div class="state p-primary">
+                                                            <label>F&aacute;rmacos Antidepresivos</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Hipertension_Arterial_Diabetes,Enfermedad_Renal ,Enfermadad_Renal_en_Diálisis" class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="pretty p-default">
+                                                        <input data-field="anti_hipertensivos" class="farmacos_antihipertensivos" type="checkbox">
+                                                        <div class="state p-primary">
+                                                            <label>Fármacos Antihipertensivo</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="pretty p-default">
+                                                        <input data-field="anti_agregante_plaquetario" class="farmacos_antiagregante_plaquetarios" type="checkbox">
+                                                        <div class="state p-primary">
+                                                            <label>Fármacos Antiagregante Plaquetarios</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Diabetes_Mellitus, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="pretty p-default">
+                                                        <input data-field="antidiabetico" class="antidiabetico" type="checkbox" />
+                                                        <div class="state p-primary">
+                                                            <label>Antidiabético</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div data-tipo-field="Enfermedad_Renal" class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="pretty p-default">
+                                                        <input data-field="suplementos_calcio" class="farmacos_Suplementoscalcio" type="checkbox">
+                                                        <div class="state p-primary">
+                                                            <label>Suplementos de Calcio</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Enfermedad_Renal" class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="pretty p-default">
+                                                        <input data-field="eritropoyetina" class="farmacos_eritropoyetina" type="checkbox">
+                                                        <div class="state p-primary">
+                                                            <label>Eritropoyetina</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Enfermedad_Renal" class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="pretty p-default">
+                                                        <input data-field="vitaminad" class="farmacos_vitaminaD" type="checkbox" />
+                                                        <div class="state p-primary">
+                                                            <label>Vitamina D</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6 col-xs-12 col-lg-6">
+
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="pretty p-default">
+                                                        <input data-field="estatina" class="estatina" type="checkbox" />
+                                                        <div class="state p-primary">
+                                                            <label>Estatina</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <b>Nombre del Medicamento:</b><br />
+                                                    <textarea data-field="nom_medicamento" maxlength="1055" style="resize: none" class="nombre-del-medicamento form-control"></textarea>
+                                                </div>
+
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="profile_title_re profile_title">
+                                        <b>
+                                            <span> <i class="fa fa-align-justify"></i> Informaci&oacute;n de Diagn&oacute;stico</span>
+                                        </b>
+                                    </div>
+                                    <div class="row" style="margin-top: 20px;">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                                <br />
+                                                <div class="col-md-7 col-xs-12 col-lg-7">
+                                                    <b>Diagn&oacute;stico</b>
+                                                    <br />
+                                                    @Html.DropDownList("ddlDiagnosticosRegEncuentro", TempData["ltDiagnosticos"] as List<SelectListItem>, new { @class = "diagnostico-select form-control selectpicker", @data_live_search = "true", data_size = "10", data_dropup_auto = "false", title = "Seleccione..." })
+
+
+                                                </div>
+                                                <div class="col-md-3 col-xs-12 col-lg-3">
+                                                    <b>Fecha inicio condición</b>
+                                                    <input data-datepicker data-field="diagnostico-fecha-input" class="diagnostico-fecha-input form-control" type="text" placeholder="dd/MM/yyyy" />
+                                                </div>
+                                                <div class="col-md-2 col-xs-12 col-lg-2">
+                                                    <button class="agregar-diagnostico-btn btn btn-default form-control" style="margin-top: 20.7px"><span class="glyphicon glyphicon glyphicon-plus" aria-hidden="true"></span></button>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12 col-xs-12 col-lg-12" style=" overflow-y:auto">
+                                                    <table data-category-table="diagnosticos" class="diagnostico-table table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="10%">Codigo</th>
+                                                                <th width="70%">Descripcion</th>
+                                                                <th width="10%">Fecha</th>
+                                                                <th width="10%"></th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div role="tabpanel" class="tab-pane" id="settings">
+                                <div class="tab-pane-content" style="padding: 10px;">
+
+
+                                    <div class="profile_title_re profile_title">
+                                        <b>
+                                            <span> <i class="fa fa-align-justify"></i> Signos Vitales y Medidas Antropom&eacute;tricas</span>
+                                        </b>
+                                    </div>
+                                    <div data-category="signosVitalesYMedidasAntropometricas" class="row" style="margin-top: 20px;">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                              
+                                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b><span class="required-mark">*</span> Presión Sist&oacute;lica:</b><br />
+                                                            <input data-field="presion_sistolica" data-n-left="3" data-n-right="0" class="presion-sistolica form-control" data-parsley-required min="80" type="number" data-parsley-range="[80, 250]" data-parsley-pattern-message="Valor debe estar entre 80 y 250" data-parsley-required-message="Campo requerido" data-parsley-trigger="change" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b><span class="required-mark">*</span> Presión D&iacute;astolica:</b><br />
+                                                            <input data-field="presion_diastolica" data-n-left="3" data-n-right="0" class="presion-diastolica form-control" data-parsley-required min="40" type="number" data-parsley-range="[40, 200]" data-parsley-pattern-message="Valor debe estar entre 40 y 200" data-parsley-required-message="Campo requerido" data-parsley-trigger="change" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b><span class="required-mark">*</span> Peso (Libras):</b><br />
+                                                            <input data-parsley-type="number" min="20" max="1000" placeholder="Peso ejemplo: 70 lb" data-field="peso_kg" data-n-left="3" data-n-right="2" step="any" data-parsley-range="[40, 1000]" class="peso-number form-control" data-parsley-required pattern="^\w{1,4}$" data-parsley-required-message="Campo requerido" data-parsley-trigger="change" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b><span class="required-mark">*</span> Talla (Pies. Pulgadas):</b><br />
+                                                            <input data-field="pulgadas" data-content="Talla (Pies. Pulgadas)" placeholder="Talla ejemplo: 5.10" data-parsley-type="number" min="1" max="10" class="pulgadas-number form-control valida-resultados-RE" data-parsley-required data-parsley-required-message="Campo requerido" data-n-right="2" step="any" data-parsley-pattern-message="Valor debe ser un número decimal válido" data-parsley-trigger="change" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Talla (Metros):</b><br />
+
+                                                            <input class="metros-number form-control" data-field="talla_pies_pulgadas" readonly style="background-color: #f2f2f2" />
+                                                        </div>
+
+                                                        <div id="DivGlucosa" data-tipo-field="Hipertension_Arterial, Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Glucosa:</b><br />
+                                                            <input data-unique-tipo data-field="glucosa" type="number" min="0" data-n-left="3" data-n-right="0" class="oximetria form-control" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12 ocultar">
+                                                            <b> Oximetría (Porcentaje):</b><br />
+                                                            <input data-field="oximetria" type="number" min="0" max="110" data-content="Oximetría" data-n-left="3" data-n-right="0" class="oximetria form-control  valida-resultados-RE" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b> <span id="lblPabdominal" class="required-mark ocultar">*</span>Perímetro Abdominal (Centimetro):</b><br />
+                                                            <input data-field="perimetro_abdominal" type="number" data-parsley-required min="0" class="perimetro-abdominal form-control" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b> <span id="lblPCadera" class="required-mark ocultar">*</span> Perímetro de la Cadera (Centimetro):</b><br />
+                                                            <input data-field="perimetro_cadera" type="number" data-parsley-required min="0" class="perimetro-cadera form-control" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>ICC:</b><br />
+                                                            <input class="icc-number form-control" readonly style="background-color: #f2f2f2" />
+                                                        </div>
+
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>IMC:</b><br />
+                                                            <input class="imc-number form-control" readonly style="background-color: #f2f2f2" />
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div role="tabpanel" class="tab-pane" id="settings2">
+                                <div class="tab-pane-content" style="padding: 10px;">
+                                    <div data-category-container>
+                                        <div class="profile_title_re profile_title">
+                                            <b>
+                                                <span> <i class="fa fa-align-justify"></i> Perfil de L&iacute;pidos</span>
+                                            </b>
+                                        </div>
+                                        <div data-category="perfilLipidicos" class="row" style="margin-top: 20px;">
+                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                <div class="row">
+                                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Fecha Perfil Lipídico:</b><br />
+                                                            <input data-field="fecha_perfil_lipidico" data-datepicker class="fecha-perfil-lipidico form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Colesterol HDL:</b><br />
+                                                            <input data-field="colesterol_hdl" type="number" min="0" class="colesterol-hdl form-control" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Colesterol LDL:</b><br />
+                                                            <input data-field="colesterol_ldl" type="number" min="0" class="colesterol-ldl form-control" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Colesterol Total:</b><br />
+                                                            <input data-field="colesterol_total" type="number" step="any" data-n-right="2" min="0" class="colesterol-total form-control" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Triglic&eacute;ridos:</b><br />
+                                                            <input data-field="trigliceridos" type="number" min="0" class="trigliceridos-number form-control" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div data-category-container>
+                                        <div class="profile_title_re profile_title">
+                                            <b>
+                                                <span> <i class="fa fa-align-justify"></i> Control Metab&oacute;lico</span>
+                                            </b>
+                                        </div>
+                                        <div data-category="controlMetabolico" class="row" style="margin-top: 20px;">
+                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                <div class="row">
+                                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Fecha Control Metab&oacute;lico:</b><br />
+                                                            <input data-field="fecha_control_metabolico" data-datepicker class="fecha-control-metabolico form-control data-ignore-date-limite" type="text" placeholder="MM/dd/yyyy" />
+                                                        </div>
+
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Glicemia de Ayuno:</b><br />
+                                                            <input data-field="glicemia_de_ayuno" type="number" min="0" class="glicernia-de-ayuno form-control" />
+                                                        </div>
+
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Promedio Glicemias en Ayuna por Glucometr&iacute;a:</b><br />
+                                                            <input data-field="glicemia_prom_glucometrica" type="number" min="0" class="glicemia-pasiente-insulina form-control int" />
+                                                        </div>
+                                                        <div id="DivD3" data-tipo-field="Hipertension_Arterial, Hipertension_Arterial_Diabetes,Enfermedad_Renal" class="col-md-12 col-xs-12 col-lg-12 ocultar">
+                                                            <b>Vitamina D3</b><br />
+                                                            <input data-field="vitamina_d3" type="number" min="0" class="vitamina_d3 form-control" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Hemoglobina HbA1C:</b><br />
+                                                            <input data-field="hemoglobina_hba1c" type="number" min="0" data-content="Hemoglobina HbA1C" data-n-left="2" data-n-right="2" step="any" max="30" class="hemoglobina-hba1c form-control  valida-resultados-RE" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Glicemia Pos Prandial</b><br />
+                                                            <input data-field="glicemia_pos_prandial" type="number" min="0" class="glicernia-pos-prandial form-control" />
+                                                        </div>
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Promedio Glicemias Post Prandial por Glucometr&iacute;a:</b><br />
+                                                            <input data-field="glicemia_prom_prandial" type="number" min="0" class="glicemia-prandial form-control " />
+                                                        </div>
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div data-category-container>
+                                        <div class="profile_title_re profile_title">
+                                            <b>
+                                                <span> <i class="fa fa-align-justify"></i> Funci&oacute;n Renal</span>
+                                            </b>
+                                        </div>
+                                        <div data-category="funcionRenal" class="row" style="margin-top: 20px;">
+                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                <div class="row">
+                                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Fecha Funci&oacute;n Renal: </b><br />
+                                                            <input data-field="fecha_funcion_renal" data-datepicker class="fecha-funcion-renal form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-xs-12 col-lg-6 " id="DivAlbumina">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Alb&uacute;mina Serica </b><br />
+                                                            <input data-field="albumina_serica" type="number" min="0" data-n-left="2" class="albumina-serica form-control" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6 col-xs-12 col-lg-6 " id="DivFechaAlbumina">
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis" class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Fecha Alb&uacute;mina:</b><br />
+                                                            <input data-unique-tipo data-field="fecha_albumina" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes  , Enfermadad_Renal_en_Diálisis " class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Creatinina </b><br />
+                                                            <input data-unique-tipo data-field="creatinina" data-content="Creatinina" data-n-left="2" data-n-right="2" step="0.1" type="number" min="0" max="50" class="form-control  valida-resultados-RE" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-xs-12 col-lg-6 " id="DivBun">
+                                                        <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis" class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>BUN</b><br />
+                                                            <input data-unique-tipo data-field="bun" type="number" min="0" data-n-right="2" step="any" class="form-control" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-xs-12 col-lg-6 " id="DivAcidoUrico">
+                                                        <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis" class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Ácido Úrico</b><br />
+                                                            <input data-unique-tipo data-field="acido_urico" data-content="Ácido Úrico" data-n-left="2" data-n-right="2" step="any" type="number" min="0" max="50" class="form-control  valida-resultados-RE" />
+                                                        </div>
+                                                    </div>
+                                                    <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>TFG </b><br />
+                                                            <input data-field="tfg" type="number" disabled="disabled" min="0" class="tfg form-control" />
+                                                        </div>
+                                                    </div>
+                                                    <div data-tipo-field="Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Fosfatasa Alcalina </b><br />
+                                                            <input data-field="fosfatasa_alcalina" type="number" min="0" class="fosfatasa_alcalina form-control" />
+                                                        </div>
+                                                    </div>
+                                                    <div data-tipo-field="Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Proteina Totales </b><br />
+                                                            <input data-field="proteina_totales" type="number" min="0" class="proteina_totales form-control" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="ocultar">
+
+
+                                        <div data-category-container="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes,Enfermadad_Renal_en_Diálisis">
+                                            <div class="profile_title_re profile_title">
+                                                <b>
+                                                    <span> <i class="fa fa-align-justify"></i> Perfil Orina</span>
+                                                </b>
+                                            </div>
+                                            <div data-category="perfilOrina" class="row" style="margin-top: 20px;">
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="row">
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Fecha Análisis Orina</b><br />
+                                                                <input data-field="fecha_analisis_orina" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Proteinuria</b><br />
+                                                                <input data-field="proteinuria" type="number" min="0" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Albuminuria:</b><br />
+                                                                <input data-unique-tip type="number" min="0" data-field="albuminuria" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Creatinuria </b><br />
+                                                                <input data-unique-tipo data-field="creatinuria" type="number" min="0" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <div class="pretty p-default" style="margin-top: 20px;">
+                                                                    <input data-unique-tipo data-field="depuracion_creatinina" class="estatina" type="checkbox" />
+                                                                    <div class="state p-primary">
+                                                                        <label>Depuraci&oacute;n de Creatinina</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Citoquímico  de Orina </b><br />
+                                                                <input data-unique-tipo data-field="citroquimico_de_orina" type="number" min="0" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div data-category-container="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis">
+                                            <div class="profile_title_re profile_title">
+                                                <b>
+                                                    <span> <i class="fa fa-align-justify"></i> Funci&oacute;n Tiroide</span>
+                                                </b>
+                                            </div>
+                                            <div data-category="funcionTiroide" class="row" style="margin-top: 20px;">
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="row">
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Fecha Tiroidea</b><br />
+                                                                <input data-field="fecha_tiroidea" data-datepicker data-ignore-date-limite class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>TSH</b><br />
+                                                                <input data-field="tsh" type="number" min="0" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>T4 Libre </b><br />
+                                                                <input data-unique-tipo data-field="t4libre" type="number" min="0" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div data-category-container="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis">
+                                        <div class="profile_title_re profile_title">
+                                            <b>
+                                                <span> <i class="fa fa-align-justify"></i> Análisis de Hierro</span>
+                                            </b>
+                                        </div>
+                                        <div data-category="analisisDeHierro" class="row" style="margin-top: 20px;">
+                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                <div class="row">
+                                                    <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Fecha Ferrocin&eacute;tica</b><br />
+                                                            <input data-unique-tipo data-field="fecha_ferro_cinetica" data-ignore-date-limite data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                        </div>
+                                                    </div>
+                                                    <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                                            <b>Hemoglobina</b><br />
+                                                            <input data-unique-tipo data-field="hemoglobina" type="number" data-n-left="2" step="any" min="0" class="form-control" />
+                                                        </div>
+                                                    </div>
+                                                    <div data-tipo-field="Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6 ">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12 ">
+                                                            <b>Hierro sérico*</b><br />
+                                                            <input data-unique-tipo data-field="hierroserico" type="number" min="0" class="form-control" />
+                                                        </div>
+                                                    </div>
+                                                    <div data-tipo-field="Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6 ">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12 ">
+                                                            <b>Ferritina</b><br />
+                                                            <input data-unique-tipo data-field="ferritina" type="number" min="0" class="form-control" />
+                                                        </div>
+                                                    </div>
+                                                    <div data-tipo-field="Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6 ">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12 ">
+                                                            <b>Sat. Transferrida</b><br />
+                                                            <input data-unique-tipo data-field="sat_transferrida" type="number" min="0" class="form-control" />
+                                                        </div>
+                                                    </div>
+                                                    <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6 ">
+                                                        <div class="col-md-12 col-xs-12 col-lg-12 ocultar">
+                                                            <div class="pretty p-default">
+                                                                <input data-unique-tipo data-field="hemograma" class="estatina" type="checkbox" />
+                                                                <div class="state p-primary">
+                                                                    <label>Hemograma</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="" id="DivMineral">
+                                        <div data-category-container="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes, Hipertension_Arterial_Diabetes, Enfermadad_Renal_en_Diálisis">
+                                            <div class="profile_title_re profile_title">
+                                                <b>
+                                                    <span> <i class="fa fa-align-justify"></i> Metabolismo Mineral</span>
+                                                </b>
+                                            </div>
+                                            <div data-category="metabolismoMineral" class="row" style="margin-top: 20px;">
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="row">
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Fecha Metabolismo Mineral</b><br />
+                                                                <input data-unique-tipo data-field="fecha_metabolismo_mineral" data-ignore-date-limite data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                            </div>
+                                                        </div>
+
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Sodio</b><br />
+                                                                <input data-unique-tipo data-field="sodio" type="number" min="0" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes ,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Fecha Potasio</b><br />
+                                                                <input data-unique-tipo data-field="fechaPotasio" data-datepicker data-ignore-date-limite class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes ,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Potasio</b><br />
+                                                                <input data-unique-tipo data-field="potasio" type="number" min="0" data-n-right="2" step="any" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes ,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Fósforo</b><br />
+                                                                <input data-unique-tipo data-field="fosforo" type="number" min="0" data-n-right="2" step="any" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes ,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Calcio</b><br />
+                                                                <input data-unique-tipo data-field="calcio" type="number" min="0" data-n-right="2" step="any" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes ,Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Cloro</b><br />
+                                                                <input data-unique-tipo data-field="cloro" type="number" min="0" data-n-right="2" step="any" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Enfermedad_Renal, Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>PTH</b><br />
+                                                                <input data-unique-tipo data-field="pth" type="number" min="0" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Enfermedad_Renal, Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Magnesio</b><br />
+                                                                <input data-field="magnesio" type="number" min="0" data-n-right="2" step="any" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                        <div data-tipo-field="Enfermedad_Renal, Enfermadad_Renal_en_Diálisis" class="col-md-6 col-xs-12 col-lg-6">
+                                                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                <b>Aluminio</b><br />
+                                                                <input data-field="aluminio" type="number" min="0" class="form-control" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="ocultar">
+                                            <div data-category-container="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes">
+                                                <div class="profile_title_re profile_title">
+                                                    <b>
+                                                        <span> <i class="fa fa-align-justify"></i> Otros Estudios</span>
+                                                    </b>
+                                                </div>
+                                                <div data-category="otrosEstudios" class="row" style="margin-top: 20px;">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+
+                                                        <div class="row">
+
+                                                            <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                    <div class="pretty p-default">
+                                                                        <input data-unique-tipo="" data-field="ecocardiograma" class="estatina" type="checkbox">
+                                                                        <div class="state p-primary">
+                                                                            <label>Ecocardiograma</label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                    <div class="pretty p-default">
+                                                                        <input data-unique-tipo="" data-field="fondo_ojo" class="estatina" type="checkbox">
+                                                                        <div class="state p-primary">
+                                                                            <label>Fondo Ojo</label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                    <div class="pretty p-default">
+                                                                        <input data-unique-tipo="" data-field="electrocardiograma" class="estatina" type="checkbox">
+                                                                        <div class="state p-primary">
+                                                                            <label>Electrocardiograma</label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 col-xs-12 col-lg-12" data-tipo-field="Enfermedad_Renal">
+                                                                    <div class="pretty p-default">
+                                                                        <input data-unique-tipo="" data-field="ecografia_renal" class="estatina" type="checkbox">
+                                                                        <div class="state p-primary">
+                                                                            <label>Ecografia Renal</label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div data-tipo-field="Diabetes_Mellitus,Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+
+                                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                                    <div class="pretty p-default col-md-12 col-xs-12 col-lg-12">
+                                                                        <b>Otros estudios:</b><br>
+
+                                                                        <div class="form-group is-empty">
+                                                                            <textarea id="otrosestudios" data-field="otros_estudios" maxlength="2500" style="resize: none" class="form-control"></textarea>
+                                                                            <span class="material-input"></span>
+                                                                            <span class="material-input"></span>
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            @*<div class="profile_title_re profile_title">
+                    <b>
+                        <span> <i class="fa fa-align-justify"></i> Comentarios</span>
+                    </b>
+                </div>
+                <div class="row" style="margin-top: 20px;">
+                    <div class="col-md-12 col-xs-12 col-lg-12">
+                        <div class="row">
+                            <div class="col-md-12 col-xs-12 col-lg-12">
+                                <div class="form-group is-empty">
+                                    <textarea id="comentarios" data-field="otros_comentarios" maxlength="2500" style="resize: none" class="form-control"></textarea>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+                                        </div>
+                                    </div>
+                                    <div class="profile_title_re profile_title">
+                                        <b>
+                                            <span> <i class="fa fa-align-justify"></i> Comentarios</span>
+                                        </b>
+                                    </div>
+                                    <div class="row" style="margin-top: 20px;">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <div class="form-group is-empty">
+                                                        <textarea id="comentarios" data-field="otros_comentarios" maxlength="2500" style="resize: none" class="form-control"></textarea>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="divRegEncuentroCompletar" type="button" class="last-tab-buttons btn btn-primary" onclick="$('#divRegEncuentro').modal('hide')">Cerrar</button>
+                <button id="divRegEncuentroGuardar" type="button" class="last-tab-buttons btn btn-primary" onclick="formularios.divRegEncuentro.Guardar()">Guardar</button>
+                @*<button type="button" class="prev-tab btn btn-default" onclick="tabs.PrevTab()" disabled>Anterior</button>
+                    <button type="button" class="next-tab btn btn-default" onclick="tabs.NextTab()">Siguiente</button>*@
+
+                <div class="alert alert-danger required-alert" role="alert" style="display: none; margin-top:10px; margin-bottom: 10px; text-align:left">
+                    <strong>Oh No!</strong> Algunos campos requeridos se encuentran vacios, favor rellenarlos.
+                </div>
+                <div class="alert alert-danger common-alert" role="alert" style="display: none; margin-top:10px; margin-bottom: 10px; text-align:left">
+                    <strong>Oh No!</strong> <span class="error-message"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="myModal" class="modal fade bs-example-modal-lg alert  " tabindex="0" role="alert">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title"><b>Aviso</b></h3>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <h1 style="color:red; text-align:center">Asegúrese de completar los resultados de laboratorios.</h1>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cerrar</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<script src="~/Scripts/ProgramasJS/RegistroEncuentroJS/RegistroEncuentro.js?v=100"></script>
+

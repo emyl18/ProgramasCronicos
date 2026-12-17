@@ -1,0 +1,255 @@
+﻿
+@{
+    ViewBag.Title = "Usuarios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    [data-id="ddlDiagnosticos"] {
+        background-color: #133461 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        background-color: #133461 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        font-size: 11px;
+        font-family:Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri/*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+    /*table.trigth tr,td {
+        text-align: right;
+    }*/
+</style>
+
+<link href="~/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+
+<script src="~/Scripts/accounting.min.js"></script>
+<link href="~/Content/tile.css" rel="stylesheet" />
+<link href="~/Content/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+
+<div style="margin-top:8%">
+    <h1 style="text-align :center;color:white;">
+        Usuarios
+        <input type="hidden" id="msg" value="@TempData["Mensaje"]">
+        <input type="hidden" id="msgErr" value="@TempData["ErrorMensaje"]">
+    </h1>
+    <div class="row shadow" style="background-color:white; margin-top: 50px;">
+        <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+                    <table id="datatable-fixed-header" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%; margin-bottom:10px; margin-top:10px">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Nombre</th>
+                                <th>Rol</th>
+                                <th>Correo</th>
+                                <th>Impresora</th>
+                                <th>Sucursal</th>
+                                <th>Estatus</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/moment.min.js"></script>
+<script src="~/bootstrap-daterangepicker/daterangepicker.js"></script>
+<script src="~/scripts/datatables/jquery.dataTables.min.js"></script>
+<script src="~/scripts/datatables/dataTables.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/dataTables.buttons.min.js"></script>
+<script src="~/scripts/datatables/buttons.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/buttons.flash.min.js"></script>
+<script src="~/scripts/datatables/buttons.html5.min.js"></script>
+<script src="~/scripts/datatables/buttons.print.min.js"></script>
+<script src="~/scripts/datatables/dataTables.responsive.min.js"></script>
+<script src="~/scripts/datatables/responsive.bootstrap.js"></script>
+<script src="~/Scripts/parsley-es.js"></script>
+<script src="~/Scripts/ConfiguracionJS/Usuarios.js"></script>
+<!--<script>
+
+    $(document).ready(function () {
+        var msg = '@TempData["Mensaje"]';
+        var errormsg = '@TempData["ErrorMensaje"]';
+
+        if (msg != '') {
+            new PNotify({
+                title: '¡Perfecto!',
+                text: msg,
+                type: 'success'
+            });
+        }else if (errormsg != '') {
+            new PNotify({
+                title: '¡Mensaje!',
+                text: errormsg,
+                type: 'error'
+            });
+        }-->
+        @*
+        DisplayProgressMessage();*@
+
+        <!--var tables1 = $('#datatable-fixed-header').DataTable({
+            dom: "<'toolbar'>Bfrtip",
+            "pageLength":10,
+            fixedHeader: true,
+            order: [[1, "asc"]],
+            "language": {
+                "sProcessing": "Procesando...",
+                "sLengthMenu": "Mostrar _MENU_ registros",
+                "sZeroRecords": "No se encontraron resultados",
+                "sEmptyTable": "Ningún dato disponible en esta tabla",
+                "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                "sInfoPostFix": "",
+                "sSearch": "Buscar:",
+                "sUrl": "",
+                "sInfoThousands": ",",
+                "sLoadingRecords": "Cargando...",
+                "oPaginate": {
+                    "sFirst": "Primero",
+                    "sLast": "Último",
+                    "sNext": "Siguiente",
+                    "sPrevious": "Anterior"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                }
+            },
+            buttons: [
+                {
+                    text: "<i class='fa fa-plus'></i> Nuevo usuario",
+                    className: "btn-sm",
+                    action: function (e, dt, node, config) {
+                        window.location.href = "@Url.Action("UsuarioNew", "Configuracion")"
+                       // SelectAll();
+                    }
+                },
+              {
+                  text: "<i class='fa fa-copy'></i> Copiar",
+                  extend: "copy",
+                  className: "btn-sm"
+              },
+              {
+                  text: "<i class='fa fa-file-excel-o'></i> Excel",
+                  extend: "csv",
+                  className: "btn-sm"
+              },
+              {
+                  text: "<i class='fa fa-file-excel-o'></i> Excel",
+                  extend: "excel",
+                  className: "btn-sm"
+              },
+              {
+                  text: "<i class='fa fa-file-pdf-o'></i> PDF",
+                  extend: "pdfHtml5",
+                  className: "btn-sm"
+              },
+              {
+                  text: "<i class='fa fa-print'></i> Imprimir",
+                  extend: "print",
+                  className: "btn-sm"
+              },
+              {
+                  text: "<i class='fa fa-plus'></i> Volver",
+                  className: "btn-sm",
+                  action: function (e, dt, node, config) {
+                      window.location.href = "@Url.Action("Index","Configuracion")"
+                  }
+              }
+            ],
+            select: true,
+            initComplete: function () {
+
+                //RemoveProgressMessage();
+            },
+            columns: [
+
+              { data: 'usuarioID' },
+              { data: 'nombre' },
+              { data: 'rol' },
+              { data: 'impresora' },
+              { data: 'sucursal' },
+              { data: 'estatus' }
+            ],
+            "ajax": {
+                "url": "@Url.Action("ListaUsuarios", "Configuracion")",
+            "type": "GET",
+            "dataSrc": '',
+            error: function () {
+                alert('Error');
+            }
+        }
+        });
+
+        $('#datatable-fixed-header tbody').on('click', 'tr', function () {
+            var data = tables1.row(this).data();
+            window.location.href = "@Url.Action("UsuarioEdit","Configuracion")/" + data.codigo;
+        });
+    });
+
+</script>-->
+
+

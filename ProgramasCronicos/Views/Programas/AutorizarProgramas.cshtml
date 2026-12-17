@@ -1,0 +1,1143 @@
+﻿@model ProgramasCronicos.Models.Resultado
+@{
+    ViewBag.Title = "AutorizarProgramas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" />
+<!--     Fonts and icons     -->
+<link href="~/jquery-ui-1.12.1.custom/jquery-ui.css" rel="stylesheet" />
+<link href="~/jquery-ui-1.12.1.custom/jquery-ui.theme.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+@*<link href="~/bootstrap-select-1.12.4/dist/css/bootstrap-select.min.css" rel="stylesheet" />*@
+<link href="~/Content/alertifyjs/alertify.min.css" rel="stylesheet" />
+<link href="~/Content/alertifyjs/themes/semantic.css" rel="stylesheet" />
+<link href="~/assets/css/material-bootstrap-wizard.css" rel="stylesheet" />
+<script src="~/Scripts/accounting.min.js"></script>
+<script src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Scripts/alertify.min.js"></script>
+<link href="~/Content/tile.css" rel="stylesheet" />
+<link href="~/Content/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<style>
+    [data-id="ddlDiagnosticos"] {
+        background-color: #133461 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        background-color: #133461 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    .dataTables_filter {
+        text-align: left !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        vertical-align: middle !important;
+        font-size: 11px;
+        font-family: Calibri/*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family:Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+
+
+    /*.ui-autocomplete-input {
+      border: none;
+      font-size: 14px;
+
+      height: 24px;
+      margin-bottom: 5px;
+      padding-top: 2px;
+      border: 1px solid #DDD !important;
+      padding-top: 0px !important;
+      z-index: 1511;
+      position: relative;
+    }*/
+    .ui-menu .ui-menu-item a {
+        font-size: 12px;
+    }
+
+    .ui-autocomplete {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1510 !important;
+        float: left;
+        display: none;
+        min-width: 160px;
+        width: 160px;
+        padding: 4px 0;
+        margin: 2px 0 0 0;
+        list-style: none;
+        background-color: #ffffff;
+        border-color: #ccc;
+        border-color: rgba(0, 0, 0, 0.2);
+        border-style: solid;
+        border-width: 1px;
+        -webkit-border-radius: 2px;
+        -moz-border-radius: 2px;
+        border-radius: 2px;
+        -webkit-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -moz-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -webkit-background-clip: padding-box;
+        -moz-background-clip: padding;
+        background-clip: padding-box;
+        *border-right-width: 2px;
+        *border-bottom-width: 2px;
+    }
+
+    .ui-menu-item > a.ui-corner-all {
+        display: block;
+        padding: 3px 15px;
+        clear: both;
+        font-weight: normal;
+        line-height: 18px;
+        color: #555555;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .ui-state-hover, .ui-state-active {
+        color: #ffffff;
+        text-decoration: none;
+        background-color: #0088cc;
+        border-radius: 0px;
+        -webkit-border-radius: 0px;
+        -moz-border-radius: 0px;
+        background-image: none;
+    }
+
+    .ocultar {
+        display: none;
+    }
+
+    table.jambo_table thead {
+        background: #D81E05;
+        /*background: rgba(52,73,94,.94);*/
+        color: #ECF0F1;
+    }
+</style>
+<div>
+    <div class="container shadow" style="background-color:white;padding-top: 15px;height: 95vh;max-height: 83vh;overflow-y: auto;" id="divCoberturas">
+        <div class="row">
+            <input type="hidden" ID="hframo" name="hfsession" Value="@Model.ramo" />
+            <input type="hidden" ID="hfcdperson" name="hfsession" Value="@Model.CdPerson" />
+            <input type="hidden" ID="hfpaliativo" name="hfsession" Value="@Model.Paliativo" />
+            <input type="hidden" ID="hfprecio" name="hfsession" Value="@Model.cambia_precio" />
+            @if (Model.ProgramasAsignados != null && Model.ProgramasAsignados.Count > 0)
+            {
+                <input type="hidden" ID="hfprograma" name="hfsession" Value="@Model.ProgramasAsignados[0].CodigoPrograma" />
+            }
+            else
+            {
+                <input type="hidden" ID="hfprograma" name="hfsession" Value="" />
+            }
+            <input type="hidden" id="hfCapitado" value="@Model.ProgramasAsignados.Count(x => x.Capitado == "S")" />
+            <input type="hidden" id="hfPluri" value="@Model.ProgramasAsignados.Count(x => x.Pluripatologico == "S" || x.Pluripatologico == "D")" />
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2 class="wizard-title">Autorizaciones de Programas </h2>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        <div class="col-md-3 col-sm-3 col-xs-12 profile_left">
+                            <div class="profile_img">
+                                <div id="crop-avatar">
+                                    <!-- Current avatar -->
+                                    @if (Model.imagen != null && Model.imagen != "")
+                                    {
+                                        <img class="img-responsive avatar-view" src="data:image/jpeg;base64,@Model.imagen" alt="Avatar" id="Img2" title="Afiliado">
+                                    }
+                                    else
+                                    {
+                                        <img class="img-responsive avatar-view" src="/assets/img/default-avatar.png" alt="Avatar" id="Img2" title="Afiliado">
+                                    }
+                                </div>
+                            </div>
+                            <h5 id="txtnombre2"></h5>
+
+                            <ul class="list-unstyled user_data">
+                                <li>
+                                    <h4><strong>@Model.PrimerNombre @Model.PrimerApellido</strong></h4>
+                                </li>
+                                <li>
+                                    <hr style="margin-top:8px; border-color:#d0caca">
+                                </li>
+
+                                <li>
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Tipo Identificación </small><label id="txtcedula2">@Model.TipoIdentificacion</label>
+                                </li>
+                                <li>
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Identificación </small><label id="txtcedula2">@Model.Identificacion</label>
+                                </li>
+                                <li>
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Sexo </small><label id="txtsexo2">@Model.Sexo</label>
+                                </li>
+                                <li>
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Edad </small><label id="txttipo2">@Model.Edad</label>
+                                </li>
+                                <li>
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Plástico </small><label id="lbafiliado">@Model.NumeroPlastico</label>
+                                </li>
+                                <li>
+                                    <hr style="margin-top:8px; border-color:#d0caca">
+                                </li>
+                                <li>
+                                    <strong>Programas</strong>
+                                </li>
+                                @foreach (var p in Model.ProgramasAsignados)
+                                {
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>@p.DescripcionPrograma </small>
+                                    </li>
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Fecha Inicio </small><label>@p.FechaDesde</label>
+                                    </li>
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Periodo </small><label>@p.Periodo</label>
+                                    </li>
+                                    if (p.Sub_estatus.Trim() != "")
+                                    {
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i>
+                                        <small>Estado </small>
+                                        <label>@p.Sub_estatus</label>
+                                    }
+                                }
+                            </ul>
+
+                            <br>
+
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-12 profile_rigth">
+                            <div class="profile_title">
+                                <div class="col-md-7">
+                                    <h4><a class="fa fa-clipboard"></a> Coberturas</h4>
+                                    @*<button onclick="cotizar()">Click me</button>*@
+                                </div>
+                            </div>
+                            <!-- start of user-activity-graph -->
+                            <div class="row" style="margin-bottom:15px">
+                                <div id="sidebar" class="col-sm-10 col-sm-offset-1" style="width:100%; margin-left:auto;">
+                                    <div class="form-group label-floating">
+                                        <table id="datatable-fixed-cobertura" class="table table-striped datatable-buttons compact" style="width:100%; margin-top:30px; cursor:pointer">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col" width="40px">#</th>
+                                                    <th scope="col">Descripción</th>
+                                                    <th scope="col" class="ocultar"></th>
+                                                    <th scope="col" class="ocultar"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                    <a id="autorizar-btn" class="btn btn-success" onclick="return Cprocesar()">AUTORIZAR</a>
+                                    @*<a id="cotizar-btn" class="btn btn-success" onclick="cotizar()">COTIZAR</a>*@
+                                </div>
+                            </div>
+
+                            @*<a class="btn btn-success"><i class="fa fa-edit m-right-xs"></i>Edit Profile</a>*@
+                            <br>
+
+                        </div>
+                        <div class="col-md-9 col-sm-9 col-xs-12" style="width:57%">
+
+                            <div class="profile_title">
+                                <div class="col-md-7">
+                                    <h4><i class="fa fa-align-justify"></i> Detalle</h4>
+                                </div>
+                            </div>
+                            <!-- start of user-activity-graph -->
+                            <div class="row" style="margin-bottom:15px">
+                                <div class="col-sm-10 col-sm-offset-1" style="width:100%; margin-left:auto;">
+                                    <div class="form-group label-floating">
+                                        <table id="datatable-fixed-header" class="table table-striped jambo_table" style="width:100%; margin-top:30px">
+                                            <thead>
+                                                <tr class="headings">
+                                                    <th scope="col" class="column-title">Cobertura</th>
+                                                    <th scope="col">Descripción</th>
+                                                    <th scope="col">Cant.</th>
+                                                    <th scope="col" id="colPrecio" style="display:none">Precio Ud.</th>
+                                                    <th scope="col" style="display:none">Monto Reclamado</th>
+                                                    @if (@Model.ProgramasAsignados.Count(x => x.Capitado == "S") > 0)
+                                                    {
+                                                        <th scope="col" style="display:none">Monto Pagado</th>
+                                                    }
+                                                    else
+                                                    {
+                                                        <th scope="col">Monto Pagado</th>
+                                                    }
+
+
+                                                    <th scope="col" style="display:none">Dif.</th>
+                                                    <th scope="col" style="display:none">%</th>
+                                                    <th scope="col"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td><strong>Totales</strong></td>
+                                                    <td></td>
+                                                    <td><strong id="totalr" style="display:none">0.00</strong></td>
+                                                    <td><strong id="totalp">0.00</strong></td>
+                                                    <td><strong id="totald" style="display:none">0.00</strong></td>
+                                                    @*<td colspan="3"></td>*@
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="x_panel" id="formedit" style="border:0;">
+                        <div class="x_content">
+                            <form>
+                                <div class="animated flipInY ">
+                                    <div class="tile-stats">
+                                        <div class="icon"><i class="fa fa-check-square-o"></i></div>
+                                        <div class="count" id="numeroAutorizacion">0000-00-00000</div>
+                                        <h3>Número de autorización</h3>
+                                        <p>Proceso completado satisfactoriamente.</p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    @*<button class="form-control" onclick="$('#modalDentagrama').modal()">Dentagrama</button>*@
+                    @*<a class="btn btn-next btn-fill btn-success btn-wd" style="margin-bottom: 0px;" onclick="$('#modalDentagrama').modal()">Dentagrama</a>*@
+                    @*<a class="btn btn-next btn-fill btn-success btn-wd" style="margin-bottom: 0px;" onclick="cotizar()">Cotizar</a>*@
+                    <a class="btn btn-next btn-fill btn-success btn-wd" style="margin-bottom: 0px;" onclick="return printpage();">Imprimir</a>
+                    <a class="btn btn-default" onclick="window.location.href = '@Url.Action("Index","Home")'" style="margin-bottom: 0px;">Cerrar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="DiagnosticoModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    @if (@Model.ProgramasAsignados.Count(x => x.Pluripatologico == "S") > 0 || Model.Paliativo !=null)
+                    {
+                        <h4 class="info-text">Teléfono del Afiliado y Diagnósticos.</h4>
+                    }
+                    else
+                    {
+                        <h4 class="info-text">Teléfono del afiliado.</h4>
+                    }
+                </div>
+                <div class="modal-body">
+                    <div class="x_panel" id="formedit" style="border:0;">
+                        <div class="x_content">
+                            <div class="tab-pane" id="account">
+                                <div class="row">
+                                    <div class="col-sm-10 col-sm-offset-1">
+                                        <div class="input-group">
+                                            <span class="input-group-addon">
+                                                <i class="material-icons">phone</i>
+                                            </span>
+                                            <div class="form-group label-floating">
+                                                <label class="control-label">Teléfono<small>*</small></label>
+                                                <input name="txtTel" id="txtTel" type="tel" maxlength="14" max="10" data-format="(ddd) ddd-dddd" class="form-control bfh-phone">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @if (@Model.ProgramasAsignados.Count(x => x.Pluripatologico == "S" || x.Pluripatologico == "D") > 0  || Model.Paliativo != null)
+                                {
+                                    <div class="row">
+                                        <div class="col-sm-10 col-sm-offset-1">
+                                            @Html.DropDownList("ddlDiagnosticos2", TempData["ltDiagnosticos"] as List<SelectListItem>, new { @class = "form-control selectpicker show-tick", @data_live_search = "true", data_size = "10", data_dropup_auto = "false" })
+                                        </div>
+
+                                        <div class="col-sm-10 col-sm-offset-1">
+                                            <table id="tb_Dignosticos" class="table table-striped datatable-buttons compact" style="width:100%; margin-top:30px">
+                                                <thead>
+                                                    <tr><th>Diagnosticos</th><th>Principal</th></tr>
+
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-next btn-fill btn-success btn-wd" id="btnAutorizarD" onclick="Dprocesar(); ">Autorizar</a>
+                    <a class="btn btn-default" style="margin-bottom: 10px;" onclick="$('#DiagnosticoModalCenter').modal('hide')">Cerrar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="modal fade" id="telemedicinaModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <label id="txtvalor" class="ocultar"></label>
+            <label id="txttele" class="ocultar"></label>
+            <label id="txtrow" class="ocultar"></label>
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Tipo de consulta</h5>
+
+            </div>
+            <div class="modal-content">
+
+                <div class="row col-md-12">
+
+                    <div class="col-md-6" style="text-align:center">
+                        <button type="button" class=" btn btn-success" onclick="setValor('PRESENCIAL',$('#txtvalor').val())" data-dismiss="modal" id="btnPresencial">Presencial</button>
+                    </div>
+                    <div class="col-md-6" style="text-align:center;">
+                        <button type="button" class=" btn btn-success" data-dismiss="modal" onclick="setValor('TELEMEDICINA',$('#txtvalor').val())" id="btnTelemedicina">Telemedicina</button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                @* <button type="button" class="btn btn-secondary" data-dismiss="modal" id="btcloseimg">Close</button>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="CoberturaEdModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" style="width:auto;">
+            <label id="txtvalorCobertura" class="ocultar"></label>
+            <label id="txtAspecto" class="ocultar"></label>
+            <label id="lblTema" class="ocultar"></label>
+            <label id="txtrow2" class="ocultar"></label>
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Aspecto relacionado con la actividad</h5>
+
+            </div>
+            <div class="modal-content">
+                <div class="tab-pane" id="account">
+
+                    <div class="row col-md-12">
+                        <div class="col-md-10" style="text-align:left;">
+
+                            @Html.DropDownList("ddlAspectoActividad", TempData["ltAspectoActividad"] as List<SelectListItem>, new { @class = "form-control selectpicker", @data_live_search = "true", title = "Seleccione..." })
+                            <br />
+                        </div>
+
+
+                    </div>
+                    <div class="row col-md-12">
+                        <div class="col-md-10" style="text-align:left;">
+                            <b>Tema</b>
+                            <textarea id="txtTema" cols="20" style="width:690px; resize:none; height:100px;"></textarea>
+                        </div>
+                    </div>
+
+
+                    <div class="row col-md-12">
+
+
+                        <div class="col-md-6" style="text-align:center;">
+                            <button type="button" class=" btn btn-success" data-dismiss="modal" onclick="setAspecto($( '#ddlAspectoActividad option:selected' ).text(),$('#txtTema').val())" id="btnAspectoGuardar">Guardar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                @* <button type="button" class="btn btn-secondary" data-dismiss="modal" id="btcloseimg">Close</button>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/assets/js/jquery.bootstrap.js"></script>
+<script src="~/assets/js/material-bootstrap-wizard.js"></script>
+<script src="~/assets/js/jquery.validate.min.js"></script>
+<script src="~/assets/js/bootstrap-formhelpers-phone.js"></script>
+<script src="~/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+<script src="~/Scripts/fileinput.js"></script>
+
+<script src="~/scripts/datatables/jquery.dataTables.min.js"></script>
+<script src="~/scripts/datatables/dataTables.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/responsive.bootstrap.js"></script>
+
+<script src="~/Scripts/ProgramasJS/AutorizarProgramas.js?v=106"></script>
+@*<script>
+        var cont = 0;
+
+        function printpage() {
+            if ($("#hfPluri").val() != "0") {
+                $("<iframe>")                             // create a new iframe element
+                    .hide()                               // make it invisible
+                    .attr("src", "@Url.Action("printfactPluri", "Autorizaciones")?reclamacion=" + $("#numeroAutorizacion").html())
+                    .appendTo("body");
+
+            }
+            else {
+                if ($("#hfCapitado").val() != "0") {
+                    $("<iframe>")                             // create a new iframe element
+                        .hide()                               // make it invisible
+                        .attr("src", "@Url.Action("printfactCapitado", "Autorizaciones")?reclamacion=" + $("#numeroAutorizacion").html())
+                        .appendTo("body");
+
+                }
+                else {
+
+                    $("<iframe>")                             // create a new iframe element
+                        .hide()                               // make it invisible
+                        .attr("src", "@Url.Action("printfact", "Autorizaciones")?reclamacion=" + $("#numeroAutorizacion").html())
+                        .appendTo("body");                    // add iframe to the DOM to cause it to load the page
+                }
+            }
+        }
+
+      
+
+
+    function setValor(valor, cobertura) {
+        debugger
+        var tele = "";
+        $("#txttele").val(valor);
+        $('#datatable-fixed-header > tbody  > tr').each(function () {
+            var $tds = $(this).find('td');
+            if (tele == '') {
+                if (cobertura == $tds.eq(0).text()) {
+                    $tds.eq(9).text(valor);
+                    //alert($tds.eq(11).text());
+                }
+
+            }
+
+        });
+
+        $("#txtvalor").val("");
+    }
+
+    function setAspecto(Aspecto, Tema) {
+
+        $("#txtAspecto").val(Aspecto);
+        $('#lblTema').text(Tema);
+
+
+    }
+
+    function detallecoberturas(cobertura, descripcion, Es_Adicional,servicio) {
+            var stopp = false;
+            var salir = false;
+            var frecuencia = 1;
+            //  var cont = 0;
+            DisplayProgressMessage();
+            //console.log(update);
+
+        var mostrar = 0;
+        $('#datatable-fixed-header tbody tr').each(function () {
+            var $tds = $(this).find('td');
+            var v1 = $tds.eq(2).text();
+            var v4 = $tds.eq(3).text();
+            var v3 = $tds.eq(4).text();
+            var v4 = $tds.eq(5).text();
+            var v5 = $tds.eq(8).text();
+            var v6 = $tds.eq(7).text().trim();
+            debugger
+            if ($tds.eq(8).text().trim() != servicio) {
+                mostrar = mostrar + 1;
+
+                RemoveProgressMessage();
+
+                alertify.alert('MAPFRE SALUD ARS', "Debe crear otra autorización para esta cobertura" );
+
+
+                    salir = true;
+
+
+
+                return false;
+            }
+
+            if ($tds.eq(7).text().trim() != Es_Adicional) {
+                mostrar = mostrar + 1;
+
+                RemoveProgressMessage();
+                if (mostrar >= 1) {
+                    if (Es_Adicional == "S") {
+                        alertify.alert('MAPFRE SALUD ARS', "La cobertura adicional " + cobertura + " y las demás coberturas no pueden estar en la misma autorización");
+                    }
+                    else {
+                        alertify.alert('MAPFRE SALUD ARS', "Existen coberturas adicionales agregadas a la lista. La cobertura no adicional " + cobertura + " y las demás coberturas no pueden estar en la misma autorización");
+                    }
+
+                    salir = true;
+                    RemoveProgressMessage();
+                }
+
+                return false;
+            }
+
+        });
+
+            $('#datatable-fixed-header tbody tr').each(function () {
+                var $tds = $(this).find('td');
+
+                if ($tds.eq(0).text() == cobertura) {
+                    $("#" + this.id).effect("highlight", { color: "#f1e38e" }, 2000);
+                    salir = true;
+                    RemoveProgressMessage();
+                    $('div.dataTables_filter input').select();
+                    $('div.dataTables_filter input').focus();
+                    return false;
+                }
+                if (($tds.eq(0).text() == 9066418 || $tds.eq(0).text() == 9066435) && mostrar == 0) {
+
+                    mostrar = mostrar+1;
+                    RemoveProgressMessage();
+                    if (mostrar >= 1) {
+                        alertify.alert('MAPFRE SALUD ARS', "La cobertura 9066418 y la cobertura 9066435 no pueden estar en la misma autorización");
+                        salir = true;
+                        RemoveProgressMessage();
+                    }
+
+                    return false;
+                }
+            });
+
+       
+       
+
+            if (salir == false) {
+
+                return $.getJSON("@Url.Action("VALIDA_AFILIADO_COBERTURA", "programas")", {
+                    plastico: $("#lbafiliado").html(), programa: $("#hfprograma").val(), cobertura: cobertura, ind_capitado: $("#hfCapitado").val(), es_adicional: Es_Adicional
+                }
+                    , function (data) {
+                        debugger
+                   if (data.errCode != "0") {
+                       stopp = false;
+
+                       //if (update == "S") {
+                       //    element.value = $("#tr" + row + "cant").val();
+                       //}
+                       RemoveProgressMessage();
+                       alertify.alert('MAPFRE SALUD ARS', data.errMsg, function () {
+                           $('div.dataTables_filter input').select();
+                           $('div.dataTables_filter input').focus();
+                       });
+                       return false;
+                   }
+
+                   debugger
+                   if (data.ind_telemedicina == "S") {
+                       $("#txtvalor").val(cobertura);
+                       $("#txttele").val("");
+                       //Mostrar dialogo con valores de telemedicina
+                       $("#telemedicinaModal").modal("show");
+                   }
+
+                   if (cobertura == 9066418 || cobertura == 9066435) {
+
+
+                       $("#txtvalorCobertura").val(cobertura);
+                      // $("#txttele").val("");
+                       //Mostrar dialogo con valores de telemedicina
+                       $("#CoberturaEdModal").modal("show");
+
+                   }
+
+
+
+
+                   cont++;
+                   $("#txtrow").val(cont);
+                   $("#txtrow2").val(cont);
+                   var command = "onchange='return detallecoberturas(" + $.trim(cobertura) + ",\"" + $.trim(descripcion) + "\",\"S\"," + cont + ",this);'";
+                   command = $.trim(command);
+
+                   var dienteImg = '@Url.Content("~/Content/diente_icono.png")';
+                        var r = '';
+                        if ($("#hfCapitado").val() > 0 && Es_Adicional =="N") {
+                       r = '<tr id="tr' + cont + 'id" class="highlight"><td class="cobertura-cell" data-cobertura="' + cobertura + '">' + cobertura + '</td><td class="descripcion-cell">' + descripcion + '</td>' +
+                           '<td class="cantidad-cell"><input id="tr' + cont + 'cant" type="hidden" value="1" /><input id="tr' + cont + 'c" disabled="disabled" type="number" value="1" style="width:35px;"  ></td>' +
+                           '<td class="precio-und-cell tright"  style="display:none">' + accounting.formatNumber(data.tarifa.toFixed(2), 2) + '</td>' +
+                           '<td id="tr' + cont + 'tdr" class="tright treclamado"  style="display:none">' + accounting.formatNumber(data.tarifa.toFixed(2), 2) + '</td>' +
+                           '<td id="tr' + cont + 'tdp" class="tright tpagado ocultar">' + accounting.formatNumber(data.tarifa.toFixed(2), 2) + '</td>' +
+                           '<td id="tr' + cont + 'tdd" class="tright tdiferencia"  style="display:none">0.00</td>' +
+                           '<td class="porciento-cell"  style="display:none">' + Es_Adicional + '</td>' +
+                                '<td class="porciento-cell"  style="display:none">' + servicio + '</td>' 
+                            if (data.ind_telemedicina == "S") {
+                                r += '<td class="ocultar"></td>';
+                            }
+                            r +=  '<td><a class="del" href="javascript:void(0)" onclick="eliminar(' + cont + ')" title="Eliminar"><i class="fa fa-trash" style="font-size: x-large;"></i></a></td>';
+
+                      
+                       r += '</tr>';
+                   }
+                   else {
+                        r = '<tr id="tr' + cont + 'id" class="highlight"><td class="cobertura-cell" data-cobertura="' + cobertura + '">' + cobertura + '</td><td class="descripcion-cell">' + descripcion + '</td>' +
+                           '<td class="cantidad-cell"><input id="tr' + cont + 'cant" type="hidden" value="1" /><input id="tr' + cont + 'c" disabled="disabled" type="number" value="1" style="width:35px;"  ></td>' +
+                           '<td class="precio-und-cell tright"  style="display:none">' + accounting.formatNumber(data.tarifa.toFixed(2), 2) + '</td>' +
+                           '<td id="tr' + cont + 'tdr" class="tright treclamado"  style="display:none">' + accounting.formatNumber(data.tarifa.toFixed(2), 2) + '</td>' +
+                           '<td id="tr' + cont + 'tdp" class="tright tpagado">' + accounting.formatNumber(data.tarifa.toFixed(2), 2) + '</td>' +
+                                '<td id="tr' + cont + 'tdd" class="tright tdiferencia"  style="display:none">0.00</td>' +
+                            '<td class="porciento-cell"  style="display:none">' + Es_Adicional + ' </td > ' +
+                            '<td class="porciento-cell"  style="display:none">' + servicio + ' </td > ' 
+  if (data.ind_telemedicina == "S") {
+                                r += '<td class="ocultar"></td>';
+                            }
+
+                            r +=  '<td><a class="del" href="javascript:void(0)" onclick="eliminar(' + cont + ')" title="Eliminar"><i class="fa fa-trash" style="font-size: x-large;"></i></a></td>';
+
+
+                     
+
+                       r += '</tr>';
+                   }
+
+
+
+
+                   var rows = $(r);
+
+
+
+                   rows.hide();
+                   $("#datatable-fixed-header tbody").append(rows);
+                   rows.fadeIn("slow");
+                   rows.effect("highlight", {
+                       color: "#f1e38e"
+                   }, 2000);
+                   //}
+                   computat();
+
+                   stopp = false
+                   //$("html, body").animate({ scrollTop: $(document).height() - $(window).height() });
+                   $('div.dataTables_filter input').select();
+                   $('div.dataTables_filter input').focus();
+                   RemoveProgressMessage();
+
+                   return true;
+               });
+            }
+        }
+
+        function Cprocesar() {
+            //if ($("#hfPluri").val() != "0") {
+            //    $('#DiagnosticoModalCenter').modal();
+            //} else {
+            //    alertify.confirm('MAPFRE SALUD ARS', 'Está seguro de procesar la autorización ahora?', function () {
+            //        procesar();
+            //    }, null).set({
+            //        labels: { ok: 'Autorizar', cancel: 'Cancelar' },
+            //        buttonFocus: "ok"
+            //    });
+            //}
+            $('#DiagnosticoModalCenter').modal();
+        }
+
+    function Dprocesar() {
+            debugger
+            var Diagnostico = '';
+        if ($("#txtTel").val().length < 14) {
+            alertify.alert('MAPFRE SALUD ARS', "Indique el telefono del afiliado");
+            $("#txtTel").focus();
+            return false;
+        }
+
+        if ($("#hfPluri").val() != "0" || $("#hfpaliativo").val() != "") {
+
+           
+
+                $('#tb_Dignosticos > tbody  > tr').each(function () {
+                    if (Diagnostico == '') {
+                        Diagnostico = this.id;
+                    }
+                    else {
+                        Diagnostico += ';' + this.id;
+                    }
+                });
+
+                var DiagnosticoPrincipal = $('input[type=radio]:checked', '#tb_Dignosticos').val();
+                if (DiagnosticoPrincipal == null) {
+                    alertify.alert('MAPFRE SALUD ARS', "Debe seleccionar el diagnosticos principal.", function () {
+                        $('div.dataTables_filter input').select();
+                        $('div.dataTables_filter input').focus();
+                    });
+                }
+                else if (Diagnostico != '') {
+                    procesar($("#txtTel").val(), Diagnostico, DiagnosticoPrincipal);
+                    $('#DiagnosticoModalCenter').modal('hide');
+                }
+                else {
+                    alertify.alert('MAPFRE SALUD ARS', "Debe seleccionar los diagnosticos.", function () {
+                        $('div.dataTables_filter input').select();
+                        $('div.dataTables_filter input').focus();
+                    });
+                }
+            }
+           else {
+                procesar($("#txtTel").val());
+                $('#DiagnosticoModalCenter').modal('hide');
+           }
+        }
+
+
+    function procesar(Telefono, Diagnostico, DiagnosticoPrincipal) {
+        $("#autorizar-btn").prop("disabled", true);
+        $("btnAutorizarD").prop("disabled", true);
+
+        debugger
+
+            var coberturas = '';
+        var Frecuencias = '';
+        telemedicina = '';
+        var list = [];
+        var ind_pluri = $("#hfPluri").val();
+        var ind_capitado = $("#hfCapitado").val();
+            $('#datatable-fixed-header > tbody  > tr').each(function () {
+                var $tds = $(this).find('td');
+                if (coberturas == '') {
+                    coberturas = $tds.eq(0).text();
+                    Frecuencias = $tds.eq(2).find('input').val();
+                    telemedicina = $tds.eq(9).text();
+                }
+                else {
+                    coberturas += ';' + $tds.eq(0).text();
+                    Frecuencias += ';' + $tds.eq(2).find('input').val();
+                    telemedicina += ';' + $tds.eq(9).text();
+                }
+
+                list.push({
+                    cobertura: $tds.eq(0).text(),
+                    telemedicina: $tds.eq(9).text(),
+
+                });
+            });
+
+            if (coberturas != '') {
+                var diagnosticoVal = $('#diagnostico2').attr("data-diagnostico");
+
+                DisplayProgressMessage();
+                $.getJSON("@Url.Action("CREAR_RECLAMACION_PROG", "Programas")", {
+                    ListaCoberturas: coberturas,
+                    ListaFrecuencias: Frecuencias,
+                    ListaTelemedicinas: telemedicina,
+                    //Telemedicinaslist: list,
+                    DiagnosticoPrincipal: DiagnosticoPrincipal,
+                    Plastico: $("#lbafiliado").html(),
+                    Programa: $("#hfprograma").val(),
+                    Diagnostico: Diagnostico,
+                    Telefono: Telefono,
+                    ind_pluri: ind_pluri,
+                    ind_capitado: ind_capitado,
+                    tema: $("#lblTema").text(),
+                    aspecto: $("#txtAspecto").val(),
+                    coberturaEducativa: $("#txtvalorCobertura").val()
+                }
+                , function (data) {
+                    RemoveProgressMessage();
+                    $("#autorizar-btn").prop("disabled", false);
+                    $("btnAutorizarD").prop("disabled", false);
+                    console.log(data);
+                    if (data.errCode == "0") {
+                        $("#numeroAutorizacion").html(data.codigo_autorizacion);
+
+                        //CREAR_RECLAMACION_PROG(string nIn_Plastico, string nIn_Programa, string rIn_Coberturas, string rIn_Frecuencias)
+                        //if (window.GuardarDentagramas)
+                        //    window.GuardarDentagramas(data.codigo_autorizacion);
+
+                        $('#exampleModalCenter').modal('show', {
+                            backdrop: 'static',
+                            keyboard: false
+                        });
+                        //$("#dgo").html(wait4.replace("token", data.codigo_autorizacion));
+                    }
+                    else {
+                        alertify.alert('MAPFRE SALUD ARS', data.errMsg, function () {
+                            $('div.dataTables_filter input').select();
+                            $('div.dataTables_filter input').focus();
+                        });
+                        //$("#dgo").html(wait2.replace("token", data.errMsg))
+                    }
+
+                });
+            }
+        }
+
+        function eliminar(cobertura) {
+            $("#tr" + cobertura + "id").hide('slow', function () {
+                var coberturaItem = $("#tr" + cobertura + "id");
+
+                var cob = coberturaItem.find(".cobertura-cell").text();
+
+                coberturaItem.remove();
+
+                if (window.DentagramaController) {
+
+                    var dentagramas = $('#modalDentagrama').data("dentagramas");
+
+                    if (dentagramas.splice) {
+                        for (var i in dentagramas) {
+                            if (dentagramas[i].cobertura == cob) {
+                                dentagramas.splice(i, 1);
+                                break;
+                            }
+                        }
+                    }
+                }
+                computat();
+            });
+
+            $('div.dataTables_filter input').select();
+            $('div.dataTables_filter input').focus();
+        }
+
+        function computat() {
+            var rowc = 0;
+            var rec = 0;
+            var pag = 0;
+            var dif = 0;
+
+            $(".treclamado").each(function () {
+                rec += accounting.parse($(this).text());
+            });
+            $(".tpagado").each(function () {
+                pag += accounting.parse($(this).text());
+            });
+            $(".tdiferencia").each(function () {
+                dif += accounting.parse($(this).text());
+            });
+
+            // $('#totalc').text(rowc);
+            $('#totalr').text(accounting.formatNumber(rec.toFixed(2), 2));
+            $('#totalp').text(accounting.formatNumber(pag.toFixed(2), 2));
+            $('#totald').text(accounting.formatNumber(dif.toFixed(2), 2))
+        }
+
+        function deleteRow(id) {
+            $("table#tb_Dignosticos tr#" + id).remove();
+        }
+
+    $(document).ready(function () {
+
+        //$('#datatable-fixed-cobertura').DataTable({
+        //    "columnDefs": [
+        //        {
+        //            "targets": [2],
+        //            "visible": false
+        //        },
+        //        {
+        //            "targets": [3],
+        //            "visible": false
+        //        }
+        //    ]
+        //});
+
+
+
+            $("select[name='ddlDiagnosticos2']").change(function (e) {
+
+                return $.getJSON("@Url.Action("VALIDA_AFILIADO_DIAGNOSTICO", "programas")", {
+                    plastico: $("#lbafiliado").html(), diagnostico: $('#ddlDiagnosticos2').val()
+                }
+               , function (data) {
+                   if (data.errCode != "00") {
+                       alertify.alert('MAPFRE SALUD ARS', data.errMsg);
+                       return false;
+                   }
+                   else {
+                       var markup = "<tr id='" + $('#ddlDiagnosticos2').val() + "'><td  style='width: 95%;'>" + $('#ddlDiagnosticos2 option:selected').html() + "</td><td style='text-align:center;'><input type='radio' name='gender' id='rd" + $('#ddlDiagnosticos2').val() + "' value='" + $('#ddlDiagnosticos2').val() + "'></td><td  style='width:5%;'><a href='#' onclick='deleteRow(\"" + $('#ddlDiagnosticos2').val() + "\")'><span class='glyphicon glyphicon-remove' aria-hidden='true'></span></></td></tr>";
+                       $("#tb_Dignosticos").append(markup);
+                   }
+               });
+            });
+
+
+            $('#telemedicinaModal').on('hidden.bs.modal', function () {
+                debugger
+                if ($("#txttele").val() == "") {
+                    eliminar($("#txtrow").val());
+                    new PNotify({ title: 'Aviso', text: 'Debe selecconar el tipo de consulta.', type: 'warning' });
+
+
+
+
+                }
+                // do something…
+            });
+            $('#CoberturaEdModal').on('hidden.bs.modal', function () {
+                debugger
+                if ($("#txtTema").val() == "" || $('#ddlAspectoActividad option:selected').val() == "0") {
+                    var valor = $("#txtvalorCobertura").val();
+                    var dd = $('#ddlAspectoActividad option:selected').text();
+                    var tema = $("#txtTema").val();
+                    eliminar($("#txtrow2").val());
+                    new PNotify({ title: 'Aviso', text: 'Debe llenar todos los campos.', type: 'warning' });
+                    $("#txtvalorCobertura").val('');
+                    $("#lblTema").text('');
+                    $("#txtAspecto").val('');
+
+
+                }
+                // do something…
+            });
+
+
+            $("#tb_Dignosticos td delete").click(function () {
+                $(this).parent().parent().parent().fadeTo(400, 0, function () {
+                    $(this).remove();
+                });
+                return false;
+            });
+
+            var tables1 = $('#datatable-fixed-cobertura').DataTable({
+                dom: "frtip",
+                fixedHeader: true,
+                "scrollY": "200px",
+                "scrollCollapse": true,
+                "paging": false,
+                order: [[1, "asc"]],
+                "language": {
+                    "sProcessing": "Procesando...",
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "",
+                    "sInfoEmpty": "",
+                    "sInfoFiltered": "",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                //  select: true,
+                "columnDefs": [
+                    {
+                        "targets": [2],
+                        "visible": false
+                    },
+                    {
+                        "targets": [3],
+                        "visible": false
+                    }
+                    ],
+                columns: [
+                  { data: 'codigo' },
+                    { data: 'descripcion' },
+                    { data: 'Es_Adicional' },
+                    { data: 'servicio' }
+                ],
+                "ajax": {
+                    "url": "@Url.Action("ListaCobertura", "Programas")?ramo=" + $("#hframo").val() + "&programa=" + $("#hfprograma").val() + "&cdperson=" + $("#hfcdperson").val() + "&paliativo=" + $("#hfpaliativo").val(),
+                    "type": "GET",
+                    "dataSrc": '',
+                    error: function () {
+                        //     RemoveProgressMessage();
+                        //alertify.alert('Error');
+                    }
+                }
+            });
+
+            $('#datatable-fixed-cobertura tbody').on('click', 'tr', function () {
+                debugger
+                var rowindex = $('#datatable-fixed-cobertura').DataTable().row(this).index();
+                var cobertura = $('#datatable-fixed-cobertura').DataTable().rows(rowindex).data()[0].codigo;
+                // var tip_cob = $('#datatable-fixed-cobertura').DataTable().rows(rowindex).data()[0].tip_cob;
+                var descripcion = $('#datatable-fixed-cobertura').DataTable().rows(rowindex).data()[0].descripcion;
+                var esAdicional = $('#datatable-fixed-cobertura').DataTable().rows(rowindex).data()[0].Es_Adicional;
+                var servicio = $('#datatable-fixed-cobertura').DataTable().rows(rowindex).data()[0].servicio;
+                detallecoberturas(cobertura, descripcion,esAdicional,servicio);
+            });
+
+            $('div.dataTables_filter input').bind('keyup', function (e) {
+
+                var keycode = (e.keyCode ? e.keyCode : e.which);
+                if (keycode == 13 && $('#datatable-fixed-cobertura').DataTable().page.info().recordsDisplay == 1) {
+                    var coberura = $('#datatable-fixed-cobertura').DataTable().rows({ page: 'current' }).data()[0].codigo;
+                    //var tip_cob = $('#datatable-fixed-cobertura').DataTable().rows({ page: 'current' }).data()[0].tip_cob;
+                    var descripcion = $('#datatable-fixed-cobertura').DataTable().rows({ page: 'current' }).data()[0].descripcion;
+                    var esAdicional = $('#datatable-fixed-cobertura').DataTable().rows(rowindex).data()[0].Es_Adicional;
+                    var servicio = $('#datatable-fixed-cobertura').DataTable().rows(rowindex).data()[0].servicio;
+
+                    detallecoberturas(coberura, descripcion,esAdicional,servicio);
+                    return false;
+                }
+            });
+        });
+</script>*@

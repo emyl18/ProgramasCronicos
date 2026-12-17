@@ -1,0 +1,1825 @@
+﻿@{
+    Layout = null;
+}
+
+
+<style>
+    .pretty {
+        margin-bottom: 10px;
+    }
+
+        .pretty .state label {
+            font-weight: bold;
+        }
+
+    .required-warning {
+        border: 1px solid red;
+        color: red;
+    }
+
+    .required-mark {
+        color: red;
+    }
+
+    .invalid-mark {
+        border: 1px solid red;
+        color: red;
+    }
+
+    [role='presentation'] a {
+        transition: background 0.5s;
+    }
+
+    .table-row-reg {
+        color: black;
+        font-size: 13px !important;
+    }
+
+    .nav-pills {
+        padding-bottom: 10px;
+    }
+
+    #divRegEncuentro .modal.modal-body {
+        padding-bottom: 40px;
+    }
+</style>
+
+<script>
+    $.prototype.datepicker = function (a) {
+
+        if (a = "setDate") {
+            $(this).val("");
+        }
+
+        $(this).each(function () {
+            $(this).attr("type", "date");
+        })
+    }
+
+
+</script>
+
+<div id="divRegEncuentro" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Crear Registro de Encuentro : <span class="tipo-registro-encuentro"></span></h4>
+            </div>
+            <div class="modal-body">
+                <div class="reg-encuentro-loading" style="text-align:center; padding: 100px;">
+                    <h1>
+                        <i class="fa fa-spinner fa-spin" style="font-size:70px;color:black"></i>
+                    </h1>
+                </div>
+                <div class="reg-encuentro-content">
+
+                    <!-- Nav tabs -->
+                    <ul class="nav nav-pills" role="tablist">
+                        <li role="presentation" class="active"><a data-tab-id="0" data-toggle="tab" href="#informacion-1" aria-controls="informacion-1" role="tab">Pag. 1</a></li>
+                        <li role="presentation"><a data-tab-id="1" href="#medicamentos-1" data-toggle="tab" aria-controls="medicamentos-1" role="tab">Pag. 2</a></li>
+                        <li role="presentation"><a data-tab-id="2" href="#cons-generadas-esp-1" data-toggle="tab" aria-controls="cons-generadas-esp-1" role="tab">Pag. 3</a></li>
+                        <li role="presentation"><a data-tab-id="3" href="#settings" data-toggle="tab" aria-controls="settings" role="tab">Pag. 4</a></li>
+                        <li role="presentation"><a data-tab-id="4" href="#settings2" data-toggle="tab" aria-controls="settings2" role="tab">Pag. 5</a></li>
+                    </ul>
+
+                    <!-- Tab panes -->
+                    <div class="tab-content" style="height: 630px;">
+                        <div role="tabpanel" class="tab-pane active" id="informacion-1">
+                            <div style="padding: 10px;">
+                                <div class="profile_title">
+                                    <b>
+                                        <span> <i class="fa fa-align-justify"></i> Informacion</span>
+                                    </b>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <b>Tipo de Registro:</b><br />
+                                    <span class="tipo-registro-encuentro"></span><br />
+                                </div>
+                                <div data-category="informacion" class="row" style="margin-top: 20px;">
+                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <b>Afiliado:</b><br />
+                                            <input data-field="nombre" class="form-control afiliado-nombre" />
+                                        </div>
+                                        <div data-tipo-field="Diabetes_Mellitus, Enfermedad_Renal, Hipertension_Arterial" class="col-md-12 col-xs-12 col-lg-12">
+                                            <b>Fecha de Servicio:</b><br />
+                                            <p class="fecha-servicio-lbl">@DateTime.Now.ToString("MM/dd/yyyy") - @DateTime.Now.ToShortTimeString()</p>
+                                        </div>
+                                        <div data-tipo-field="Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="col-md-12 col-xs-12 col-lg-12" style="padding:0">
+                                                <b>Fecha de Servicio</b><br />
+                                            </div>
+                                            <div class="col-md-12 col-xs-12 col-lg-12" style="padding:0">
+                                                <div class="col-md-6 col-xs-6 col-lg-6" style="padding:0">
+                                                    <span>Fecha</span><br />
+                                                    <input style="width: 98%" data-unique-tipo data-field="fecha_servicio" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                </div>
+                                                <div class="col-md-6 col-xs-6 col-lg-6" style="padding:0">
+                                                    <span>Hora</span><br />
+                                                    <input style="background-color: white;" data-unique-tipo data-field="tiempo_servicio" data-timepicker class="form-control" type="text" readonly />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div data-tipo-field="Diabetes_Mellitus, Enfermedad_Renal, Hipertension_Arterial" class="col-md-12 col-xs-12 col-lg-12">
+                                            <b>Vigencia de Condicion</b><br />
+                                            <input data-unique-tipo data-field="vigencia_condicion" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <b>Tipo de Visita</b><br />
+                                            <select data-field="tipo_visita" class="tipo-consulta form-control">
+                                                <option value="">Seleccione...</option>
+                                                <option value="consulta_primera_vez">Consulta Primera Vez</option>
+                                                <option value="consulta_seguimiento">Consulta Seguimiento</option>
+                                            </select>
+                                        </div>
+                                        <div data-tipo-field="Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                            <b>Vigencia de Condicion DM</b><br />
+                                            <input data-unique-tipo data-field="vigencia_condicion_dm" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                        </div>
+                                        <div data-tipo-field="Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                            <b>Vigencia de Condicion HTA</b><br />
+                                            <input data-unique-tipo data-field="vigencia_condicion_hta" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <b><span class="required-mark">*</span> Etapa Condici&oacute;n</b><br />
+                                            <select data-required-field data-field="etapa_condicion" class="form-control">
+                                                <option value="">Seleccione...</option>
+                                                <option value="Estadío_1">Estadío 1</option>
+                                                <option value="Estadío_2">Estadío 2</option>
+                                                <option value="Estadío_3">Estadío 3</option>
+                                                <option value="Estadío_4">Estadío 4</option>
+                                                <option value="Estadío_5">Estadío 5</option>
+                                                <option value="DM_Tipo_1">DM Tipo 1</option>
+                                                <option value="DM_Tipo_2">DM Tipo 2</option>
+                                                <option value="DM_Gestacional">DM Gestacional</option>
+                                                <option value="Insuficiencia_Cardiaca_A">Insuficiencia Cardiaca A</option>
+                                                <option value="Insuficiencia_Cardiaca_B">Insuficiencia Cardiaca B</option>
+                                                <option value="Insuficiencia_Cardiaca_C">Insuficiencia Cardiaca C</option>
+                                                <option value="Insuficiencia_Cardiaca_D">Insuficiencia Cardiaca D</option>
+                                                <option value="Insuficiencia_Cardiaca_E">Insuficiencia Cardiaca E</option>
+                                                <option value="Pre-Hipertensión">Pre-Hipertensión</option>
+                                                <option value="Grado_1_Hipertensión_(leve)">Grado 1 Hipertensión (leve)</option>
+                                                <option value="Grado_2_Hipertensión_(moderada)">Grado 2 Hipertensión (moderada)</option>
+                                                <option value="Grado_3_Hipertensión_(Severa)">Grado 3 Hipertensión (Severa)</option>
+                                                <option value="Hipertensión_sistólica_aislada">Hipertensión sistólica aislada</option>
+                                                <option value="Crisis_Hipertensiva">Crisis Hipertensiva</option>
+                                                <option value="Etapa_I">Etapa I</option>
+                                                <option value="Etapa_II">Etapa II</option>
+                                                <option value="Etapa_III">Etapa III</option>
+                                                <option value="Etapa_IV">Etapa IV</option>
+                                                <option value="DM_Tipo_1_+_Grado_1_Hipertensión_(leve)">DM Tipo 1 + Grado 1 Hipertensión (leve)</option>
+                                                <option value="DM_Tipo_1_+_Grado_2_Hipertensión_(moderada)">DM Tipo 1 + Grado 2 Hipertensión (moderada)</option>
+                                                <option value="DM_Tipo_1_+_Grado_3_Hipertensión_(severa)">DM Tipo 1 + Grado 3 Hipertensión (severa)</option>
+                                                <option value="DM_Tipo_1_+_Hipertensión_sistólica_aislada">DM Tipo 1 + Hipertensión sistólica aislada</option>
+                                                <option value="DM_Tipo_2_+_Grado_1_Hipertensión_(leve)">DM Tipo 2 + Grado 1 Hipertensión (leve)</option>
+                                                <option value="DM_Tipo_2_+_Grado_2_Hipertensión_(moderada)">DM Tipo 2 + Grado 2 Hipertensión (moderada)</option>
+                                                <option value="DM_Tipo_2_+_Grado_3_Hipertensión_(severa)">DM Tipo 2 + Grado 3 Hipertensión (severa)</option>
+                                                <option value="DM_Tipo_2_+_Hipertensión_sistólica_aislada">DM Tipo 2 + Hipertensión sistólica aislada</option>
+                                                <option value="DM_Gestacional_+_Grado_1_Hipertensión_(leve)">DM Gestacional + Grado 1 Hipertensión (leve)</option>
+                                                <option value="DM_Gestacional_+_Grado_2_Hipertensión_(moderada)">DM Gestacional + Grado 2 Hipertensión (moderada)</option>
+                                                <option value="DM_Gestacional_+_Grado_3_Hipertensión_(severa)">DM Gestacional + Grado 3 Hipertensión (severa)</option>
+                                                <option value="DM_Gestacional_+_Hipertensión_sistólica_aislada">DM Gestacional + Hipertensión sistólica aislada</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="pretty p-default">
+                                                <input data-field="fumador_activo" type="checkbox" />
+                                                <div class="state p-primary">
+                                                    <label>Fumador Activo</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="pretty p-default">
+                                                <input data-field="discapacidad" type="checkbox" />
+                                                <div class="state p-primary">
+                                                    <label>Discapacidad</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="pretty p-default">
+                                                <input data-field="embarazo" type="checkbox" />
+                                                <div class="state p-primary">
+                                                    <label>Embarazo</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <b>Framingham</b><br />
+                                            <input type="number" min="0" data-field="framingHam" class="form-control" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="medicamentos-1">
+                            <div style="padding: 10px;">
+                                <div class="profile_title">
+                                    <b>
+                                        <span> <i class="fa fa-align-justify"></i> Medicamentos</span>
+                                    </b>
+                                </div>
+                                <div data-category="medicamentos" class="row" style="margin-top: 20px;">
+                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="pretty p-default">
+                                                <input data-field="farmacos_antidepresivos" class="farmacos-antidepresivos" type="checkbox" />
+                                                <div class="state p-primary">
+                                                    <label>F&aacute;rmacos Antidepresivos</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div data-tipo-field="Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="pretty p-default">
+                                                <input data-field="anti_hipertensivos" type="checkbox" />
+                                                <div class="state p-primary">
+                                                    <label>Ant&iacute;h&iacute;pertensivos</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div data-tipo-field="Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="pretty p-default">
+                                                <input data-field="anti_agregante_laquetario" type="checkbox" />
+                                                <div class="state p-primary">
+                                                    <label>Antiagregante Plaquetario</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="pretty p-default">
+                                                <input data-field="estatina" class="estatina" type="checkbox" />
+                                                <div class="state p-primary">
+                                                    <label>Estatina</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <b>Nombre del Medicamento:</b><br />
+                                            <textarea data-field="nom_medicamento" style="resize: none" class="nombre-del-medicamento form-control"></textarea>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-6 col-xs-12 col-lg-6">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="pretty p-default">
+                                                <input data-field="antidiabetico" class="antidiabetico" type="checkbox" />
+                                                <div class="state p-primary">
+                                                    <label>Antidiabetico</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="profile_title">
+                                    <b>
+                                        <span> <i class="fa fa-align-justify"></i> Informaci&oacute;n de Diagn&oacute;stico</span>
+                                    </b>
+                                </div>
+                                <div class="row" style="margin-top: 20px;">
+                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                        <div class="row">
+                                            <br />
+                                            <div class="col-md-10 col-xs-12 col-lg-10">
+                                                <b>Diagn&oacute;stico</b>
+                                                <br />
+                                                @Html.DropDownList("ddlDiagnosticos2", TempData["ltDiagnosticos"] as List<SelectListItem>, new { @class = "diagnostico-select form-control selectpicker", data_size = "10", data_dropup_auto = "false", title = "Seleccione..." })
+
+                                                @*<select class="diagnostico-select form-control selectpicker" title="Seleccione...">
+                                                        <option value="1">[EXAMPLE]</option>
+                                                        <option value="2">[EXAMPLE 2]</option>
+                                                        <option value="3">[EXAMPLE 3]</option>
+                                                    </select>*@
+                                            </div>
+                                            <div class="col-md-2 col-xs-12 col-lg-2">
+                                                <button class="agregar-diagnostico-btn btn btn-default form-control" style="margin-top: 20.7px"><span class="glyphicon glyphicon glyphicon-plus" aria-hidden="true"></span></button>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12 col-lg-12" style="height: 240px; overflow-y:auto">
+                                                <table data-category-table="diagnosticos" class="diagnostico-table table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="10%">Codigo</th>
+                                                            <th width="80%">Descripcion</th>
+                                                            <th width="10%"></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="cons-generadas-esp-1">
+                            <div style="padding: 10px;">
+                                <div class="profile_title">
+                                    <b>
+                                        <span> <i class="fa fa-align-justify"></i> Consultas Generadas y Especialidadas</span>
+                                    </b>
+                                </div>
+                                <div class="row" style="margin-top: 20px;">
+                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                                <br />
+                                                <div class="col-md-7 col-xs-12 col-lg-7">
+                                                    <b>Medico</b>
+                                                    <br />
+                                                    <select class="medico-select form-control selectpicker" title="Seleccione...">
+                                                        <option value="Medico_General">M&eacute;dico General</option>
+                                                        <option value="Medico_Familiar">M&eacute;dico Familiar</option>
+                                                        <option value="Nutricionista">Nutricion&iacute;sta</option>
+                                                        <option value="Oftalmologo">Oftalm&oacute;logo</option>
+                                                        <option value="Psicologo">Psic&oacute;logo</option>
+                                                        <option value="Medico_Diabetologo">Medico Diabetologo</option>
+                                                        <option value="Cardiologo">Cardi&oacute;logo</option>
+                                                        <option value="Odontologo">Odont&oacute;logo</option>
+                                                        <option value="FSF">Formulaciones/Seguimiento Farmacol&oacute;gico</option>
+                                                        <option value="Laboratorios">Laboratorios</option>
+                                                        <option value="Trabajadora_Social">Trabajadora Social</option>
+                                                        <option value="Coordinador_Asistencial">Coordinador Asistencial</option>
+                                                        <option value="Actividades_Educativas">Actividades Educativas</option>
+                                                        <option value="Endocrinologo">Endocrinologo</option>
+
+                                                        @*<option data-item-field="Diabetes_Mellitus" value="Endocrinologo">Endocrinologo</option>
+                                                            <option data-item-field="Hipertension_Arterial_Diabetes, Hipertension_Arterial" value="Cardiologo">Cardiologo</option>
+                                                            <option data-item-field="Hipertension_Arterial_Diabetes, Hipertension_Arterial, Enfermedad_Renal" value="Odontologo">Odontologo</option>
+                                                            <option data-item-field="Hipertension_Arterial_Diabetes, Hipertension_Arterial, Enfermedad_Renal" value="FSF">Formulaciones/Seguimiento Farmacologico</option>
+                                                            <option data-item-field="Hipertension_Arterial_Diabetes, Hipertension_Arterial, Enfermedad_Renal" value="Laboratorios">Laboratorios</option>
+                                                            <option data-item-field="Hipertension_Arterial_Diabetes, Hipertension_Arterial, Enfermedad_Renal" value="Trabajadora_Social">Trabajadora Social</option>
+                                                            <option data-item-field="Hipertension_Arterial_Diabetes, Hipertension_Arterial, Enfermedad_Renal" value="Coordinador_Asistencial">Coordinador Asistencial</option>
+                                                            <option data-item-field="Hipertension_Arterial_Diabetes, Hipertension_Arterial, Enfermedad_Renal" value="Actividades_Educativas">Actividades Educativas</option>
+                                                            <option data-item-field="Hipertension_Arterial_Diabetes" value="Endocrinologo">Endocrinologo</option>*@
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3 col-xs-12 col-lg-3">
+                                                    <b>Fecha de Visita</b><br />
+                                                    <input data-datepicker class="medico-fecha-visita form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                </div>
+                                                <div class="col-md-2 col-xs-12 col-lg-2">
+                                                    <button class="agregar-medico-btn btn btn-default form-control" style="margin-top: 19px;"><span class="glyphicon glyphicon glyphicon-plus" aria-hidden="true"></span></button>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12 col-xs-12 col-lg-12" style="height: 490px; overflow-y:auto;">
+                                                    <table data-category-table="medicos" class="medico-table table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="70%">Tipo</th>
+                                                                <th width="20%">Fecha de Visita</th>
+                                                                <th width="10%"></th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody style="font-size: 13px"></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="settings">
+                            <div style="padding: 10px;">
+                                <div class="profile_title">
+                                    <b>
+                                        <span> <i class="fa fa-align-justify"></i> Signos Vitales y Medidas Antropom&eacute;tricas</span>
+                                    </b>
+                                </div>
+                                <div data-category="signosVitalesYMedidasAntropometricas" class="row" style="margin-top: 20px;">
+                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                        <div class="row">
+                                            <div class="col-md-6 col-xs-12 col-lg-6">
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <b><span class="required-mark">*</span> Presion Sist&oacute;lica:</b><br />
+                                                    <input type="number" min="0" data-required-field data-field="presion_sistolica" data-n-left="3" data-n-right="0" class="presion-sistolica form-control" />
+                                                </div>
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <b><span class="required-mark">*</span> Presion D&iacute;astolica:</b><br />
+                                                    <input type="number" min="0" data-required-field data-field="presion_diastolica" data-n-left="3" data-n-right="0" class="presion-diastolica form-control" />
+                                                </div>
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <b><span class="required-mark">*</span> Peso (Libras):</b><br />
+                                                    <input data-required-field data-field="peso_kg" type="number" min="0" class="peso-number form-control" />
+                                                </div>
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <b><span class="required-mark">*</span> Talla (Pies. Pulgadas):</b><br />
+                                                    <input data-required-field data-field="pulgadas" data-n-left="2" data-n-right="1" type="number" min="0" class="pulgadas-number form-control" />
+                                                </div>
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <b>Perimetro Abdominal:</b><br />
+                                                    <input data-field="perimetro_abdominal" type="number" min="0" class="perimetro-abdominal form-control" />
+                                                </div>
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <b>Perimetro de la Cadera:</b><br />
+                                                    <input data-field="perimetro_cadera" type="number" min="0" class="perimetro-cadera form-control" />
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                                    <b>Glucosa:</b><br />
+                                                    <input data-unique-tipo data-field="glucosa" type="number" min="0" data-n-left="3" data-n-right="0" class="oximetria form-control" />
+                                                </div>
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <b>Oximetria:</b><br />
+                                                    <input data-field="oximetria" type="number" min="0" data-n-left="3" data-n-right="0" class="oximetria form-control" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-xs-12 col-lg-6">
+                                                <div class="col-md-12 col-xs-12 col-lg-12">
+                                                    <b>Talla (Metros):</b><br />
+                                                    @*<input data-field="talla" type="number" min="0" class="pulgadas-number form-control" readonly style="background-color: lightgray" />*@
+                                                    <input class="metros-number form-control" readonly style="background-color: #f2f2f2" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="settings2">
+                            <div style="padding: 10px; height: 600px; overflow-y:auto; overflow-x: hidden">
+                                <div data-category-container>
+                                    <div class="profile_title">
+                                        <b>
+                                            <span> <i class="fa fa-align-justify"></i> Perfil de L&iacute;pidos</span>
+                                        </b>
+                                    </div>
+                                    <div data-category="perfilLipidicos" class="row" style="margin-top: 20px;">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                                <div class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Fecha Perfil L&iacute;pidico:</b><br />
+                                                        <input data-field="fecha_perfil_lipidico" data-datepicker class="fecha-perfil-lipidico form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                    </div>
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Colesterol HDL:</b><br />
+                                                        <input data-field="colesterol_hdl" type="number" min="0" class="colesterol-hdl form-control" />
+                                                    </div>
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Colesterol LDL:</b><br />
+                                                        <input data-field="colesterol_ldl" type="number" min="0" class="colesterol-ldl form-control" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Colesterol Total:</b><br />
+                                                        <input data-field="colesterol_total" type="number" min="0" class="colesterol-total form-control" />
+                                                    </div>
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Triglic&eacute;ridos:</b><br />
+                                                        <input data-field="trigliceridos" type="number" min="0" class="trigliceridos-number form-control" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div data-category-container>
+                                    <div class="profile_title">
+                                        <b>
+                                            <span> <i class="fa fa-align-justify"></i> Control Metab&oacute;lico</span>
+                                        </b>
+                                    </div>
+                                    <div data-category="controlMetabolico" class="row" style="margin-top: 20px;">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                                <div class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Fecha Control Metab&oacute;lico:</b><br />
+                                                        <input data-field="fecha_control_metabolico" data-datepicker class="fecha-control-metabolico form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                    </div>
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Hemoglobina HbA1C:</b><br />
+                                                        <input data-field="hemoglobina_hba1c" type="number" min="0" class="hemoglobina-hba1c form-control" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Glicemia de Ayuno:</b><br />
+                                                        <input data-field="glicemia_de_ayuno" type="number" min="0" class="glicernia-de-ayuno form-control" />
+                                                    </div>
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Glicemia Pos Prandial</b><br />
+                                                        <input data-field="glicemia_pos_prandial" type="number" min="0" class="glicernia-pos-prandial form-control" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div data-category-container>
+                                    <div class="profile_title">
+                                        <b>
+                                            <span> <i class="fa fa-align-justify"></i> Funci&oacute;n Renal</span>
+                                        </b>
+                                    </div>
+                                    <div data-category="funcionRenal" class="row" style="margin-top: 20px;">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                                <div class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Fecha Funci&oacute;n Renal :</b><br />
+                                                        <input data-field="fecha_funcion_renal" data-datepicker class="fecha-funcion-renal form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Alb&uacute;mina Serica </b><br />
+                                                        <input data-field="albumina_serica" type="number" min="0" class="albumina-serica form-control" />
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div data-tipo-field="ipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Fecha Alb&uacute;mina:</b><br />
+                                                        <input data-unique-tipo data-field="fecha_albumina" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div data-tipo-field="ipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Creatinina </b><br />
+                                                        <input data-unique-tipo data-field="creatinina" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div data-category-container="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes">
+                                    <div class="profile_title">
+                                        <b>
+                                            <span> <i class="fa fa-align-justify"></i> Perfil Orina</span>
+                                        </b>
+                                    </div>
+                                    <div data-category="perfilOrina" class="row" style="margin-top: 20px;">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Fecha An&acirc;lisis Orina</b><br />
+                                                        <input data-field="fecha_analisis_orina" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Proteinuria</b><br />
+                                                        <input data-field="proteinuria" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Albuminuria:</b><br />
+                                                        <input data-unique-tip type="number" min="0" data-field="albuminuria" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Creatinuria </b><br />
+                                                        <input data-unique-tipo data-field="creatinuria" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <div class="pretty p-default" style="margin-top: 20px;">
+                                                            <input data-unique-tipo data-field="depuracion_creatinina" class="estatina" type="checkbox" />
+                                                            <div class="state p-primary">
+                                                                <label>Depuraci&oacute;n de Creatinina</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Citroquimico de Orina </b><br />
+                                                        <input data-unique-tipo data-field="citroquimico_de_orina" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div data-category-container="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes">
+                                    <div class="profile_title">
+                                        <b>
+                                            <span> <i class="fa fa-align-justify"></i> Funci&oacute;n Tiroide</span>
+                                        </b>
+                                    </div>
+                                    <div data-category="funcionTiroide" class="row" style="margin-top: 20px;">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Fecha Tiroidea</b><br />
+                                                        <input data-field="fecha_tiroidea" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>TSH</b><br />
+                                                        <input data-field="tsh" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>T4 Libre </b><br />
+                                                        <input data-unique-tipo data-field="t4libre" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div data-category-container="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes">
+                                    <div class="profile_title">
+                                        <b>
+                                            <span> <i class="fa fa-align-justify"></i> Analisis de Hierro</span>
+                                        </b>
+                                    </div>
+                                    <div data-category="analisisDeHierro" class="row" style="margin-top: 20px;">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Fecha Ferrocin&eacute;tica</b><br />
+                                                        <input data-unique-tipo data-field="fecha_ferro_cinetica" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Hemoglobina</b><br />
+                                                        <input data-unique-tipo data-field="hemoglobina" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Hierroserico*</b><br />
+                                                        <input data-unique-tipo data-field="hierroserico" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Ferritina</b><br />
+                                                        <input data-unique-tipo data-field="ferritina" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Sat. Transferrida</b><br />
+                                                        <input data-unique-tipo data-field="sat_transferrida" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <div class="pretty p-default">
+                                                            <input data-unique-tipo data-field="hemograma" class="estatina" type="checkbox" />
+                                                            <div class="state p-primary">
+                                                                <label>Hemograma</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div data-category-container="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes">
+                                    <div class="profile_title">
+                                        <b>
+                                            <span> <i class="fa fa-align-justify"></i> Metabolismo Mineral</span>
+                                        </b>
+                                    </div>
+                                    <div data-category="metabolismoMineral" class="row" style="margin-top: 20px;">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Fecha Metabolismo Mineral</b><br />
+                                                        <input data-unique-tipo data-field="fecha_metabolismo_mineral" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Sodio</b><br />
+                                                        <input data-unique-tipo data-field="sodio" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Fecha Potasio</b><br />
+                                                        <input data-unique-tipo data-field="fechaPotasio" data-datepicker class="form-control" type="text" placeholder="MM/dd/yyyy" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Potasio</b><br />
+                                                        <input data-unique-tipo data-field="potasio" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Fosforo</b><br />
+                                                        <input data-unique-tipo data-field="fosforo" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Calcio</b><br />
+                                                        <input data-unique-tipo data-field="calcio" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <b>Cloro</b><br />
+                                                        <input data-unique-tipo data-field="cloro" type="number" min="0" class="form-control" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div data-category-container="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes">
+                                    <div class="profile_title">
+                                        <b>
+                                            <span> <i class="fa fa-align-justify"></i> Otros Estudios</span>
+                                        </b>
+                                    </div>
+                                    <div data-category="otrosEstudios" class="row" style="margin-top: 20px;">
+                                        <div class="col-md-12 col-xs-12 col-lg-12">
+                                            <div class="row">
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <div class="pretty p-default">
+                                                            <input data-unique-tipo data-field="ecocardiograma" class="estatina" type="checkbox" />
+                                                            <div class="state p-primary">
+                                                                <label>Ecocardiograma</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <div class="pretty p-default">
+                                                            <input data-unique-tipo data-field="fondo_ojo" class="estatina" type="checkbox" />
+                                                            <div class="state p-primary">
+                                                                <label>Fondo Ojo</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div data-tipo-field="Hipertension_Arterial, Enfermedad_Renal, Hipertension_Arterial_Diabetes" class="col-md-6 col-xs-12 col-lg-6">
+                                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                                        <div class="pretty p-default">
+                                                            <input data-unique-tipo data-field="electrocardiograma" class="estatina" type="checkbox" />
+                                                            <div class="state p-primary">
+                                                                <label>Electrocardiograma</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="divRegEncuentroCompletar" type="button" class="last-tab-buttons btn btn-primary" onclick="$('#divRegEncuentro').modal('hide')">Cerrar</button>
+                <button id="divRegEncuentroGuardar" type="button" class="last-tab-buttons btn btn-primary" onclick="formularios.divRegEncuentro.Guardar()">Guardar</button>
+                <button type="button" class="prev-tab btn btn-default" onclick="tabs.PrevTab()" disabled>Anterior</button>
+                <button type="button" class="next-tab btn btn-default" onclick="tabs.NextTab()">Siguiente</button>
+
+                <div class="alert alert-danger required-alert" role="alert" style="display: none; margin-top:10px; margin-bottom: 10px; text-align:left">
+                    <strong>Oh No!</strong> Algunos campos requeridos se encuentran vacios, favor rellenarlos.
+                </div>
+                <div class="alert alert-danger common-alert" role="alert" style="display: none; margin-top:10px; margin-bottom: 10px; text-align:left">
+                    <strong>Oh No!</strong> <span class="error-message"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    if (formularios) {
+
+        formularios.divRegEncuentro = {};
+        (function ($, tabs) {
+
+            var NO_DIAGNOSTICO_AGREGADO = "Se requiere almenos un diagnostico dentro del registro de encuentro.";
+            var VALOR_LIMITE_DIASTOLICO = "Valor invalido dentro del campo <b>Presión Diastólica</b> (Minimo : 40, Maximo : 200).";
+            var VALOR_LIMITE_SISTOLICO = "Valor invalido dentro del campo <b>Presión Sistólica</b> (Minimo : 80, Maximo : 250).";
+            var VALOR_PERIMETRO_LIMITE = "Valor invalido dentro del campo <b>Perimetro Abdominal</b> (Maximo : 200).";
+            var FECHA_VISITA_MAYOR_ACTUAL = "Favor de seleccionar una fecha mayor a la actual en caso de querer agregar un valor.";
+            var FECHA_MAYOR_ACTUAL = "Favor de seleccionar una fecha mayor a la actual dentro de este campo.";
+
+            var cedula = $("#txtcedula2[data-cedula]").text();
+            var afiliado = $("#lbafiliado").text();
+
+            /**
+             * @@param tableBody {HTMLTableElement} $(HTMLTableElement)
+             * @@param items {object[]}
+             * @@param types {string}
+             * @@param value {string}
+             * @@param onItemDeleted {Function}
+             */
+            function AddItemTable(tableBody, items, types, value, onItemDeleted) {
+                this.onItemDeleted = onItemDeleted || {};
+                var elem = $("<tr>");
+                elem.attr("data-value", value);
+
+                elem.attr("data-form-type", types);
+
+                var eliminarBtn = $('<button class="btn btn-default"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>');
+                eliminarBtn.click(function () {
+                    elem.remove();
+
+                    if (typeof (onItemDeleted) == "function")
+                        onItemDeleted(items, value, types);
+                });
+
+                items.eliminar = eliminarBtn;
+
+                for (var i in items) {
+                    var td = $("<td>");
+
+                    td.append(items[i]);
+
+                    if (typeof items[i] == "string")
+                        td.attr("data-keyname", i);
+
+                    td.addClass("table-row-reg");
+
+                    elem.append(td);
+                }
+                tableBody.append(elem);
+                $(elem).hide();
+                $(elem).fadeIn();
+                //$(elem).fadeIn("slow");
+
+            }
+
+
+            formularios.divRegEncuentro.Guardar = function () {
+                $("#divRegEncuentro .alert-danger").hide();
+
+                var tipoRegistro = $("#divRegEncuentro").attr("data-tipo-registro");
+                var result = {};
+                var ptr = result;
+                // get all Categories with data-fields.
+                $("#divRegEncuentro div[data-category]").each(function (i, obj) {
+                    //var ptr = result[$(obj).attr("data-category")] = {};
+                    //console.warn(ptr);
+
+
+                    /**
+                     *
+                     * @@param _field {HTMLInputElement} jquery data-field object
+                     */
+                    var getDataFromField = function (_field) {
+                        if (_field.attr("type") == "checkbox") {
+                            ptr[_field.attr("data-field")] = _field.prop("checked");
+                        }
+                        else if (_field.attr("type") == "number") {
+                            var fieldVal = _field.hasClass("has-placeholder") ? 0 : _field.val();
+                            ptr[_field.attr("data-field")] = fieldVal.length > 0 ? parseFloat(fieldVal) : 0;
+                        }
+                        else {
+                            ptr[_field.attr("data-field")] = _field.val();
+                        }
+                    }
+
+                    $(obj).find("[data-field]").each(function (index, field) {
+                        //console.warn(index);
+                        var _field = $(field);
+                        if (_field.attr("data-unique-tipo")) {
+                            var tipos = _field.parent().attr("data-tipo-field").split(",");
+
+                            for (var i in tipos) {
+                                var iter = tipos[i];
+
+
+                                if (iter == tipoRegistro) {
+                                    getDataFromField(_field);
+                                    break;
+                                }
+
+                            }
+
+                        }
+                        else {
+                            getDataFromField(_field);
+                        }
+                    });
+
+                    $(obj).find("*[data-tipo-field='" + tipoRegistro + "']").find("[data-field]").each(function (index, field) {
+                        var _field = $(field);
+                        getDataFromField(_field);
+                    });
+
+                });
+
+
+                result.cedula = cedula;
+                result.afiliado = afiliado;
+                result.periodo = $("#divRegEncuentro").attr("data-month") + $(".years-encuentro").val();
+                /**
+                 * Tipo de Registro [Diabetes_Mellitus, Hipertension_Arterial, Enfermedad_Renal, HipertensionArterialDiabetesMellitus]
+                 * @@type {string}
+                 * */
+                result.tipo_registro = tipoRegistro;
+
+                if ($("#divRegEncuentro").attr("data-registro-id")) {
+                    result.Id = parseInt($("#divRegEncuentro").attr("data-registro-id")) || 0;
+                    //console.warn(result.Id);
+                }
+
+
+                // get tablas diagnostico y medicina.
+                var tables = $("#divRegEncuentro table[data-category-table]");
+                tables.each(function (i, table) {
+                    var propName = $(table).attr("data-category-table");
+                    var ptr = result[propName] = [];
+                    $(table).find("tbody").find("tr").each(function (i, row) {
+                        var item = {};
+                        $(row).find("td").each(function (i, cell) {
+                            var _cell = $(cell);
+                            var attr = _cell.attr("data-keyname");
+                            if (attr) {
+
+                                if (attr == "especialidad")
+                                    item[_cell.attr("data-keyname")] = $(row).attr("data-value");
+                                else
+                                    item[_cell.attr("data-keyname")] = _cell.text();
+                            }
+                        });
+                        ptr.push(item);
+                    });
+                });
+
+                var invalid = false;
+                var firstInvalidTab = null;
+
+                $("#divRegEncuentro input[data-required-field], select[data-required-field]").each(function () {
+                    if ($(this).val().length == 0 || $(this).hasClass("has-placeholder")) {
+
+                        if (firstInvalidTab == null) {
+                            var id = $(this).closest(".tab-pane").attr("id");
+                            firstInvalidTab = $("#divRegEncuentro .nav li a[href='#" + id + "']").attr("data-tab-id");
+                        }
+
+                        invalid = true;
+                        $(this).addClass("required-warning");
+                    }
+                });
+
+                if (tipoRegistro != "Hipertension_Arterial_Diabetes") {
+                    var fechaTiempo = $(".fecha-servicio-lbl").text().split("-");
+                    result.fecha_servicio = fechaTiempo[0].trim();
+                    result.tiempo_servicio = fechaTiempo[1].trim();
+                };
+
+                if (result.diagnosticos.length == 0) {
+                    tabs.goToTab(1)
+                    tabs.noError = false;
+                    tabs.notifyError({ title: 'Error', text: NO_DIAGNOSTICO_AGREGADO, type: 'error' });
+                    //$("#divRegEncuentro .common-alert")
+                    //    .show()
+                    //    .find(".error-message").text();
+                    return;
+                }
+
+                if (result.presion_sistolica < 80 || result.presion_sistolica > 250) {
+                    tabs.goToTab(3)
+                    tabs.noError = false;
+                    tabs.notifyError({ title: 'Error', text: VALOR_LIMITE_SISTOLICO, type: 'error' });
+                    //$("#divRegEncuentro .common-alert").show()
+                    //    .find(".error-message")
+                    //    .html(VALOR_LIMITE_SISTOLICO);
+                    return;
+                }
+
+                if (result.presion_diastolica < 40 || result.presion_diastolica > 200) {
+                    tabs.goToTab(3)
+                    tabs.noError = false;
+                    tabs.notifyError({ title: 'Error', text: VALOR_LIMITE_DIASTOLICO, type: 'error' });
+
+                    //$("#divRegEncuentro .common-alert").show()
+                    //    .find(".error-message")
+                    //    .html(VALOR_LIMITE_DIASTOLICO);
+                    return;
+                }
+
+                if (result.perimetro_abdominal > 200) {
+                    tabs.goToTab(3)
+                    tabs.noError = false;
+                    tabs.notifyError({ title: 'Error', text: VALOR_PERIMETRO_LIMITE, type: 'error' });
+
+                    //$("#divRegEncuentro .common-alert").show()
+                    //    .find(".error-message")
+                    //    .html(VALOR_LIMITE_DIASTOLICO);
+                    return;
+                }
+
+
+                if (invalid) {
+                    //console.warn("invalid field: ", invalid);
+                    tabs.goToTab(firstInvalidTab);
+                    tabs.noError = false;
+                    tabs.notifyError({ title: 'Error', text: "Algunos campos requeridos se encuentran vacios, favor rellenarlos.", type: 'notice' });
+                    //$("#divRegEncuentro .required-alert").show();
+                }
+                else {
+                    //console.warn(result);
+                    //return;
+                    var actionUrl = '@Url.Action("GuardarRegistroEncuentro")';
+
+                    $.ajax({
+                        url: actionUrl,
+                        method: "POST",
+                        data: result,
+                        success: function (response) {
+                            tabs.successNotify();
+
+                            setTimeout(function () {
+                                window.location.href = '@Url.Action("ComprobacionDerecho")' + "?plastico=" + afiliado
+                            }, 2000);
+
+                            //new PNotify({ title: 'Aviso', text: 'Registro de Encuentro guardado exitosamente!', type: 'success' });
+                            //console.warn(response);
+                        },
+                        error: function (err) {
+                            tabs.notifyError({ title: 'Error', text: 'Ocurrio un error al momento de intentar crear el registro de encuentro!', type: 'error' });
+                            //console.warn(err);
+                        }
+                    });
+
+                    //$('#divRegEncuentro').modal('hide');
+                }
+            }
+
+
+            $("#divRegEncuentro .last-tab-buttons").css("display", "none");
+            $("#divRegEncuentro *[data-datepicker]").datepicker();
+            $("#divRegEncuentro *[data-timepicker]").timepicker({
+                showPeriod: true,
+                hourText: 'Horas',
+                minuteText: 'Minutos',
+                myPosition: 'right top',
+                atPosition: 'right bottom',
+            });
+
+            //$("#divRegEncuentro *[data-timepicker]").mask("__:__ __").val("");
+
+            //$("#divRegEncuentro .vigencia-condicion").datepicker();
+            $("#divRegEncuentro fecha-envio").html("01/01/0101");
+
+            $("#divRegEncuentro .medico-select").on("changed.bs.select", function () {
+                var val = $("#divRegEncuentro .medico-select").selectpicker("val");
+                var picker = $("#divRegEncuentro .medico-fecha-visita");
+
+                if (val.length == 0)
+                    $("#divRegEncuentro .agregar-medico-btn").prop("disabled", true);
+                else {
+                    if (val == "Medico_General" || val == "Actividades_Educativas" || val == "Endocrinologo")
+                        picker.prop("disabled", true);
+                    else
+                        picker.prop("disabled", false);
+
+                    $("#divRegEncuentro .agregar-medico-btn").prop("disabled", false);
+                }
+
+
+            });
+
+            $("#divRegEncuentro .diagnostico-select").on("changed.bs.select", function () {
+                var val = $("#divRegEncuentro .diagnostico-select").selectpicker("val");
+
+                if (val.length == 0)
+                    $("#divRegEncuentro .agregar-diagnostico-btn").prop("disabled", true);
+                else {
+                    $("#divRegEncuentro .agregar-diagnostico-btn").prop("disabled", false);
+                }
+            });
+
+            $("#divRegEncuentro input[data-required-field], select[data-required-field]").blur(function () {
+                if ($(this).hasClass("required-warning") && $(this).val().length > 0) {
+                    $(this).removeClass("required-warning");
+                }
+            });
+
+            $("#divRegEncuentro").on("hidden.bs.modal", function (e) {
+                $(".invalid-mark").each(function () {
+                    this.value = "";
+                    $(this).removeClass("invalid-mark");
+                    $(this).attr("type", "number");
+                });
+
+                tabs.active = 0;
+                PNotify.removeAll();
+
+                // dettach idRegistro
+                $("#divRegEncuentro").removeAttr("data-registro-id");
+
+                $("#divRegEncuentro .alert-danger").hide();
+                $("#divRegEncuentro .medico-select").selectpicker("val", "");
+                $("#divRegEncuentro .diagnostico-select").selectpicker("val", "");
+
+                $("#divRegEncuentro").removeAttr("data-tipo-registro");
+
+                $("#divRegEncuentro div[data-category]").each(function (i, obj) {
+                    $(obj).find("[data-field]").each(function (index, field) {
+                        var _field = $(field);
+                        if (_field.attr("type") == "checkbox") {
+                            _field.prop("checked", false);
+                        }
+                        else {
+                            _field.val("");
+                        }
+                    });
+                });
+
+                $("#divRegEncuentro input[data-required-field], select[data-required-field]").each(function () {
+                        $(this).removeClass("required-warning");
+                });
+
+                var tables = $("#divRegEncuentro table[data-category-table]").each(function () {
+                    var cat = $(this);
+
+                    if (cat.attr("data-category-table") == "medicos") {
+                        cat.find("tbody").find("tr").each(function () {
+                            var row = $(this);
+                            //var option = new Option(row.find("td[data-keyname='tipo']").text(), row.attr("data-value"), false, false);
+
+                            $("#divRegEncuentro .medico-select").find("option[value='" + row.attr("data-value") + "']").css({ color: "black" }).prop("disabled", false);
+
+                            //console.warn(row.attr("data-form-type"));
+                            //$(option).attr("data-item-field", row.attr("data-form-type"));
+                            //$(option).insertAfter($("#divRegEncuentro .medico-select").find("option").first());
+
+                            row.remove();
+                        });
+                        $("#divRegEncuentro .medico-select").selectpicker("refresh");
+                    }
+                    else {
+                        cat.find("tbody").find("tr").remove();
+                    }
+
+                });
+                $('#divRegEncuentro .nav a[data-tab-id="' + 0 + '"]').tab('show');
+                $("#divRegEncuentro .next-tab").prop("disabled", false);
+                $("#divRegEncuentro .last-tab-buttons").css("display", "none");
+                $("#divRegEncuentro .medico-select").find("*[data-item-field]").show();
+            });
+
+            $("#divRegEncuentro").on('show.bs.modal', function (e) {
+                var modalInstance = $("#divRegEncuentro");
+                $(".reg-encuentro-loading").show();
+                $(".reg-encuentro-content").hide();
+
+                var tipoRegistro = modalInstance.attr("data-tipo-registro");
+
+                var campos = $("#divRegEncuentro *[data-tipo-field]");
+                campos.each(function () {
+                    var found = false;
+                    var formularios = $(this).attr("data-tipo-field");
+
+                    if (formularios.indexOf(",") >= 0)
+                        formularios = formularios.split(",");
+                    else
+                        formularios = [formularios];
+
+                    for (var i in formularios) {
+                        var iter = formularios[i];
+
+                        if (iter.trim() == tipoRegistro) {
+                            found = true;
+                            break;
+                        }
+                    }
+
+                    if (found == true) $(this).show();
+                    else $(this).hide();
+
+                });
+
+                // oculta opciones tab. 5.
+                $("*[data-category-container]").each(function () {
+                    var found = false;
+                    var tipos = $(this).attr("data-category-container");
+
+
+                    if (tipos && tipos.length > 0) {
+                        if (tipos.indexOf(",") >= 0)
+                            tipos = tipos.split(",");
+                        else
+                            tipos = [tipos];
+
+                        for (var i in tipos) {
+                            var iter = tipos[i];
+
+                            if (iter.trim() == tipoRegistro) {
+                                found = true;
+                                break;
+                            }
+                        }
+
+                        if (found == true) $(this).show();
+                        else $(this).hide();
+                    }
+                });
+
+                //$("#divRegEncuentro *[data-tipo-field]").hide()
+                //$("#divRegEncuentro *[data-tipo-field='" + tipoRegistro + "']").show();
+
+                $("#divRegEncuentro .medico-select").find("*[data-item-field]").each(function () {
+                    var tipo = $(this).attr("data-item-field");
+                    var found = false;
+                    if (tipo.indexOf(",") > 0)
+                        tipo = tipo.split(",");
+                    else
+                        tipo = [tipo];
+
+
+                    for (var i in tipo) {
+                        var iter = tipo[i];
+
+                        if (iter.trim() == tipoRegistro) {
+                            found = true;
+                            break;
+                        }
+                    }
+
+                    if (found) $(this).show();
+                    else $(this).hide();
+
+                });
+
+                //$("#divRegEncuentro .medico-select").find("*[data-tipo-field]").prop("hidden", true);
+                //$("#divRegEncuentro .medico-select").find("*[data-tipo-field='" + tipoRegistro + "']").prop("Hidden", false);
+                $("#divRegEncuentro .medico-select").selectpicker("refresh");
+
+            });
+
+            $("#divRegEncuentro").on('shown.bs.modal', function (e) {
+                //var modalInstance = $("#divRegEncuentro");
+                var modalInstance = $("#divRegEncuentro");
+
+                var idRegistro = modalInstance.attr("data-registro-id");
+
+                $(" #divRegEncuentro [type='number']").each(function () {
+                    var obj = this;
+
+                    var left = parseInt($(obj).attr("data-n-left") || 3);
+                    var right = parseInt($(obj).attr("data-n-right") || 2);
+                    var mask = "0".repeat(left) + (right && right > 0 ? "." + "0".repeat(right) : "");
+
+                    //console.warn(obj);
+                    //console.warn($(obj).attr("data-field"), $(obj).hasClass("has-placeholder"), $(obj).val(), mask);
+
+                    if (!$(obj).hasClass("has-placeholder")) {
+                        $(obj).addClass("has-placeholder");
+                    }
+                    //console.warn(mask);
+                    $(obj).val(mask);
+                });
+
+                if (idRegistro && idRegistro.length > 0) {
+                    var urlAction = '@Url.Action("ConsultaRegistroEncuentro")' + "?idRegistro=" + idRegistro;
+                    $.ajax({
+                        url: urlAction,
+                        method: "POST",
+                        success: function (response) {
+                            $(".reg-encuentro-loading").hide();
+                            $(".reg-encuentro-content").show();
+
+                            for (var i in response) {
+                                var val = response[i];
+
+                                if (i == "medicos" && val && val.length > 0) {
+                                    var select = $("#divRegEncuentro .medico-select");
+
+                                    for (var x in val) {
+                                        var iter = val[x];
+                                        var table = $("#divRegEncuentro .medico-table tbody");
+                                        var opt = $("#divRegEncuentro .medico-select option[value='" + iter.especialidad + "']");
+                                        var value = iter.especialidad;
+                                        var type = opt.attr("data-item-field");
+                                        opt.css("color", "red").prop("disabled", true);;
+                                        iter.especialidad = opt.text();
+                                        iter.fecha_visita = iter.fecha_visita ? new Date(iter.fecha_visita).toLocaleDateString() : "";
+                                        AddItemTable(table, iter, type, value, function (row, value, _types) {
+                                            //var opt = new Option(row.especialidad, value, false, false);
+
+                                            $("#divRegEncuentro .medico-select option[value='" + value + "']")
+                                                .css("color", "black")
+                                                .prop("disabled", false);
+                                            //$(opt).attr("data-item-field", _types);
+
+                                            //$(opt).insertAfter($("#divRegEncuentro .medico-select").find("option").first());
+                                            $("#divRegEncuentro .medico-select").selectpicker("refresh");
+                                        });
+
+                                        //select.find("option[value='" + value + "']").remove();
+                                    }
+
+                                    select.selectpicker("refresh");
+                                }
+                                else if (i == "diagnosticos" && val && val.length > 0) {
+                                    var table = $("#divRegEncuentro .diagnostico-table tbody");
+                                    //var select = $("#divRegEncuentro .diagnostico-select");
+
+                                    for (var x in val) {
+                                        var iter = val[x];
+                                        //var values = { codigo: select.selectpicker('val'), descripcion: $("#divRegEncuentro .diagnostico-select").find("button[data-toggle='dropdown']").attr("title") };
+                                        AddItemTable(table, iter, iter.codigo);
+                                    }
+                                }
+                                else {
+                                    if (typeof (val) == "boolean") {
+                                        var _field = $("#divRegEncuentro *[data-field='" + i + "']");
+                                        _field.prop("checked", val);
+                                    }
+                                    else if (typeof (val) == "string") {
+                                        if (val && val.length > 0) {
+                                            var _field = $("#divRegEncuentro *[data-field='" + i + "']");
+                                            _field.val(val);
+
+                                        }
+                                    }
+                                    else if (typeof (val) == "number") {
+                                        if (val && val > 0) {
+                                            var _field = $("#divRegEncuentro *[data-field='" + i + "']");
+                                            _field.removeClass("has-placeholder");
+                                            _field.val(val);
+                                        }
+                                    }
+
+                                }
+                            }
+
+
+                            $("#divRegEncuentro [data-field='pulgadas']").change();
+
+                            //console.warn(response);
+
+                            if (response.tipo_registro != "Hipertension_Arterial_Diabetes") {
+                                var _fecTiempo = (response.fecha_servicio || "") + " - " + (response.tiempo_servicio || "");
+                                console.warn(_fecTiempo);
+                                $(".fecha-servicio-lbl").text(_fecTiempo);
+                            };
+
+                        }
+                    });
+                }
+                else {
+                    $(".reg-encuentro-loading").hide();
+                    $(".reg-encuentro-content").show();
+                    $(".metros-number").val("");
+                }
+
+                tabs.activeNotif = 0;
+                tabs.pNotifyStack = {
+                    'dir1': 'down',
+                    'dir2': 'left',
+                    "context": $("#divRegEncuentro .modal-content"),
+                };
+
+                tabs.successNotify = function () {
+                    new PNotify({
+                        title: "",
+                        text: "Guardando...",
+                        type: "success",
+                        stack: {
+                            'dir1': 'down',
+                            'dir2': 'left',
+                            'firstpos2': 25,
+                            "context": $("#divRegEncuentro .modal-content"),
+                            'modal': true,
+                            'overlayClose': true
+                        }
+                    });
+                }
+
+                tabs.notifyError = function (obj) {
+                    if (tabs.active == 2 || tabs.activeNotif == 2) {
+                        PNotify.removeAll();
+                        tabs.activeNotif = 0;
+                    }
+
+                    tabs.activeNotif++;
+
+                    new PNotify({
+                        title: "Error",
+                        text: obj.text,
+                        type: "notice",
+                        stack: tabs.pNotifyStack,
+                        after_close: function (notice, timer_hide) {
+                            tabs.activeNotif--;
+                        }
+                    });
+                }
+
+                tabs.active = 0;
+                tabs.maxTab = $(".nav li[role='presentation']").length - 1;
+                tabs.noError = true;
+                tabs.NextTab = function () {
+                    //$("#divRegEncuentro .alert-danger").hide();
+                    //if (tabs.active > 0)
+                    //    $(".prev-tab").prop("disabled", false);
+
+                    if (tabs.active == 1 && $("[data-category-table='diagnosticos'] tbody tr").length == 0) {
+                        tabs.notifyError({ title: 'Error', text: NO_DIAGNOSTICO_AGREGADO, type: 'error' });
+
+                        //$("#divRegEncuentro .common-alert")
+                        //    .show()
+                        //    .find(".error-message").text(NO_DIAGNOSTICO_AGREGADO);
+                        tabs.noError = false;
+                        return;
+                    }
+                    else if (tabs.active == 3) {
+                        var sistolicaObj = $("[data-field='presion_sistolica']");
+                        field = parseFloat(sistolicaObj.val()) || 0;
+
+                        if (!sistolicaObj.hasClass("has-placeholder") && (field < 80 || field > 250)) {
+                            tabs.notifyError({ title: 'Error', text: VALOR_LIMITE_SISTOLICO, type: 'error' });
+
+                            //$("#divRegEncuentro .common-alert").show()
+                            //    .find(".error-message")
+                            //    .html(VALOR_LIMITE_SISTOLICO);
+                            tabs.noError = false;
+                            return;
+                        }
+
+                        var diastolicaObj = $("[data-field='presion_diastolica']");
+                        var field = parseFloat(diastolicaObj.val()) || 0;
+
+                        if (!diastolicaObj.hasClass("has-placeholder") && (field < 40 || field > 200)) {
+                            tabs.notifyError({
+                                title: 'Error',
+                                text: VALOR_LIMITE_DIASTOLICO,
+                                type: 'error'
+                            });
+
+                            //$("#divRegEncuentro .common-alert").show()
+                            //    .find(".error-message")
+                            //    .html(VALOR_LIMITE_DIASTOLICO);
+                            tabs.noError = false;
+                            return;
+                        }
+
+                        var perimetroAbdominalObj = $("[data-field='perimetro_abdominal']");
+                        var field = parseFloat(perimetroAbdominalObj.val()) || 0;
+
+                        if (!perimetroAbdominalObj.hasClass("has-placeholder") && (field > 200)) {
+                            tabs.notifyError({
+                                title: 'Error',
+                                text: VALOR_PERIMETRO_LIMITE,
+                                type: 'error'
+                            });
+
+                            //$("#divRegEncuentro .common-alert").show()
+                            //    .find(".error-message")
+                            //    .html(VALOR_LIMITE_DIASTOLICO);
+                            tabs.noError = false;
+                            return;
+                        }
+                    }
+
+                    if (tabs.active < tabs.maxTab)
+                        tabs.active++;
+
+                    tabs.noError = false;
+                    $('#divRegEncuentro .nav a[data-tab-id="' + tabs.active + '"]').tab('show');
+
+
+                    //if (tabs.active == tabs.maxTab) {
+                    //    $("#divRegEncuentro .next-tab").prop("disabled", true);
+                    //    $("#divRegEncuentro .last-tab-buttons").css("display", "");
+                    //}
+                }
+
+                tabs.PrevTab = function () {
+                    //$("#divRegEncuentro .alert-danger").hide();
+
+                    tabs.active--;
+
+                    //if (tabs.active == 0)
+                    //    $(".prev-tab").prop("disabled", true);
+
+                    $('#divRegEncuentro .nav a[data-tab-id="' + tabs.active + '"]').tab('show');
+
+                    //if (tabs.active < tabs.maxTab) {
+                    //    $("#divRegEncuentro .next-tab").prop("disabled", false);
+                    //    $("#divRegEncuentro .last-tab-buttons").css("display", "none");
+                    //}
+                }
+
+                tabs.goToTab = function (number) {
+                    tabs.active = number;
+                    if (tabs.active == 0)
+                        $(".prev-tab").prop("disabled", true);
+
+                    $('#divRegEncuentro .nav a[data-tab-id="' + number + '"]').tab('show');
+
+                    if (tabs.active == tabs.maxTab) {
+                        $("#divRegEncuentro .next-tab").prop("disabled", true);
+                        $("#divRegEncuentro .last-tab-buttons").css("display", "");
+                    }
+
+                    if (tabs.active < tabs.maxTab) {
+                        $("#divRegEncuentro .next-tab").prop("disabled", false);
+                        $("#divRegEncuentro .last-tab-buttons").css("display", "none");
+                    }
+                }
+
+                $("#divRegEncuentro .medico-select").trigger("changed.bs.select");
+                $("#divRegEncuentro .diagnostico-select").trigger("changed.bs.select");
+
+                var name = $(".wizard-title");
+
+                if (name.length > 0)
+                    $("#divRegEncuentro .afiliado-nombre").val(name.text()).prop("disabled", true);
+            });
+
+            $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                $(".invalid-mark").each(function () {
+                    this.value = "";
+                    $(this).removeClass("invalid-mark");
+                    $(this).attr("type", "number");
+                });
+
+                PNotify.removeAll();
+                var target = $(e.target).attr("href") // activated tab
+
+                if (tabs.noError == false) {
+                    $("#divRegEncuentro .alert-danger").hide();
+                    tabs.noError = true;
+                }
+
+                tabs.active = $(e.target).attr("data-tab-id");
+
+                if (tabs.active == 0)
+                    $(".prev-tab").prop("disabled", true);
+
+                if (tabs.active > 0)
+                    $(".prev-tab").prop("disabled", false);
+
+                //$('#divRegEncuentro .nav a[data-tab-id="' + tabs.active + '"]').tab('show');
+
+                if (tabs.active == tabs.maxTab) {
+                    $("#divRegEncuentro .next-tab").prop("disabled", true);
+                    $("#divRegEncuentro .last-tab-buttons").css("display", "");
+                }
+
+                if (tabs.active < tabs.maxTab) {
+                    $("#divRegEncuentro .next-tab").prop("disabled", false);
+                    $("#divRegEncuentro .last-tab-buttons").css("display", "none");
+                }
+            });
+
+
+            //$("#divRegEncuentro [data-field='presion_sistolica']").blur(function (e) {
+            //    if (e.target.value < 40)
+            //        e.target.value = 40;
+            //    else if (e.target.value > 200)
+            //        e.target.value = 200;
+            //});
+
+            //$("#divRegEncuentro [data-field='']").blur(function (e) {
+            //    if (e.target.value < 80)
+            //        e.target.value = 80;
+            //    else if (e.target.value > 250)
+            //        e.target.value = 250;
+            //});
+
+            $("#divRegEncuentro .agregar-diagnostico-btn").click(function () {
+                //$('.selectpicker').selectpicker();
+
+                if ($("#divRegEncuentro .diagnostico-select").selectpicker("val").length == 0) {
+                    $("#divRegEncuentro .diagnostico-select").focus();
+                    return;
+                }
+
+                var table = $("#divRegEncuentro .diagnostico-table tbody");
+                var select = $("#divRegEncuentro .diagnostico-select");
+
+                var values = {
+                    codigo: select.selectpicker('val'),
+                    descripcion: $("#divRegEncuentro .diagnostico-select").find("button[data-toggle='dropdown']").attr("title")
+                };
+
+
+                AddItemTable(table, values, "", values.codigo);
+
+
+            });
+            $("#divRegEncuentro .agregar-medico-btn").click(function () {
+                var fechaVisita = $("#divRegEncuentro .medico-fecha-visita");
+
+                if (new Date(fechaVisita.val()) < new Date()) {
+                    fechaVisita.val("");
+                    tabs.notifyError({ text: FECHA_VISITA_MAYOR_ACTUAL })
+                    return;
+                }
+
+                if ($("#divRegEncuentro .medico-select").selectpicker("val").length == 0) {
+                    $("#divRegEncuentro .medico-select").focus();
+                    return;
+                }
+
+                if (fechaVisita.prop("disabled") == false && fechaVisita.val().length == 0) {
+                    fechaVisita.focus();
+                    return;
+                }
+
+                var table = $("#divRegEncuentro .medico-table tbody");
+                var select = $("#divRegEncuentro .medico-select");
+
+                var values = {
+                    especialidad: select.find("button[data-toggle='dropdown']").attr("title"),
+                    fecha_visita: fechaVisita.val()
+                };
+
+                var type = select.find("option[value='" + select.selectpicker("val") + "']").attr("data-item-field");
+
+                AddItemTable(table, values, type, select.selectpicker("val"), function (row, value, _types) {
+                    //var opt = new Option(row.tipo, value, false, false);
+
+                    //$(opt).attr("data-item-field", _types);
+
+                    //$(opt).insertAfter($("#divRegEncuentro .medico-select").find("option").first());
+
+                    select.find("option[value='" + value + "']").css({ color: "black" }).prop("disabled", false);
+                    $("#divRegEncuentro .medico-select").selectpicker("refresh");
+                });
+                $("#divRegEncuentro .medico-fecha-visita").val("");
+                select.find("option[value='" + select.selectpicker("val") + "']").css({ color : "red" }).prop("disabled", true); //.remove();
+                select.selectpicker("val", "")
+                select.selectpicker("refresh");
+
+            });
+
+
+            $("#divRegEncuentro input[data-field][data-datepicker]").on("change", function (e) {
+                var picker = $(this);
+                var today = new Date();
+                today.setHours(0, 0, 0, 0);
+                console.warn(picker.val(), today, new Date(picker.val()));
+
+                if (new Date(picker.val()) < today) {
+
+                    picker.datepicker("setDate", null);
+                    picker.blur();
+                    tabs.notifyError({ text: FECHA_MAYOR_ACTUAL })
+                    return;
+                };
+                $(this).focus();
+            }).on("click", function (e) {
+                $(this).datepicker("show");
+            });
+
+            if ($("#txtsexo2").text() == "M") {
+                $('[data-field="embarazo"]').parent().css("visibility", "hidden");
+                $('[data-field="embarazo"]').prop("checked", false);
+            };
+
+
+            //function limitPrecision(obj, event, numbers, precision) {
+            //    console.warn(obj.value.length);
+            //    console.warn(event.key);
+            //    var dot_i = obj.value.indexOf(".");
+
+            //    if (dot_i >= 0) {
+            //        if (event.key == ".") {
+            //            obj.value = obj.value.substring(0, + , )
+            //        }
+
+            //        var spaces = obj.value - (dot_i);
+            //        event.stopPropagation();
+            //        if (spaces > 2) {
+            //            obj.value = obj.value.slice(0, dot_i + precision);
+            //        }
+            //    }
+            //    else {
+            //        if (obj.value.length > 3) {
+            //            obj.value = obj.value.slice(0, 3);
+            //        }
+            //    }
+            //}
+
+            $("#divRegEncuentro [data-field='pulgadas']").change(function (e) {
+
+                if (e.target.value.length > 0) {
+                    var values = e.target.value.split(".");
+
+                    var pies = parseFloat(values[0]) * 0.3048;
+                    pulgadas = values[1] ? parseFloat(values[1]) * 0.0254 : 0;
+                    var metros = pies + pulgadas;
+                    $(".metros-number").val(metros.toFixed(2));
+                };
+
+            })
+
+
+            $(" #divRegEncuentro [type='number']").each(function () {
+                var obj = this;
+                //console.warn(obj);
+                $(obj).addClass("has-placeholder").attr("step", ".00001");
+
+                var left = parseInt($(obj).attr("data-n-left") || 3);
+                var right = parseInt($(obj).attr("data-n-right") || 2);
+                var mask = "0".repeat(left) + (right && right > 0 ? "." + "0".repeat(right) : "");
+                $(obj).val(mask);
+
+                $(obj).focus(function () {
+                    var _obj = $(event.target);
+
+                    if (_obj.hasClass("has-placeholder")) {
+                        _obj.removeClass("has-placeholder");
+                        _obj.val("");
+                    }
+
+                    if (typeof $(_obj).attr("type") == "undefined") {
+                        //event.target.value = "";
+                        //$(event.target).removeClass("invalid-mark");
+                        $(event.target).attr("type", "number");
+                    };
+                });
+
+                $(obj).blur(function (e) {
+                    var _obj = $(e.target);
+
+                    if (e.target.value.length == 0) {
+                        _obj.addClass("has-placeholder");
+                        _obj.val(mask);
+                    }
+
+                });
+
+                $(obj).keyup(function (event) {
+                    var parts = event.target.value.split(".");
+
+                    if (parts[0].length > left) {
+                        $(event.target).removeAttr("type");
+
+                        //tabs.notifyError({
+                        //    text: "Favor, digitar un numero valido para este campo, formato valido :" + "0".repeat(left) + (right == "0" ? "" : "." + "0".repeat(right))
+                        //})
+
+                        event.target.value = parts[0].substring(0, left) + (parts[1] ? "." + parts[1] : "");
+                        $(event.target).attr("type", "number");
+
+                        //$(event.target).addClass("invalid-mark");
+                        //event.target.value = "Formato Invalido";
+                        //$(event.target).blur();
+                    }
+                    else if (parts.length > 1 && parts[1].length > right) {
+                        event.target.value = parts[0].substring(0, left) + "." + parts[1].substring(0, right);
+                        //event.target.value = parseFloat(event.target.value).toFixed(right);
+                    }
+                    else {
+                        if (right == 0) {
+                            // quitar y poner attributo type elimina el puntos final de los type=number.
+                            $(event.target).removeAttr("type");
+                            //if (event.target.value.indexOf(".") >= 0) {
+                            //    event.target.value = event.target.value.slice(0, event.target.value.length - 1);
+                            //}
+                            $(event.target).attr("type", "number");
+                        }
+
+                    }
+                });
+
+            });
+
+
+            })($, tabs);
+    }
+</script>
+

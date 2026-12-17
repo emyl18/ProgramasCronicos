@@ -1,0 +1,195 @@
+﻿@model IEnumerable<ProgramasCronicos.Areas.GestionAfiliados.Models.CandidatoPrograma>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    [data-id="ddlDiagnosticos"] {
+        /*background-color: #133461 !important;*/
+        background-color: #D81E05 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        /*background-color: #133461 !important;*/
+        background-color: #D81E05 !important;
+        /*#133461 color palic    #D81E05 color mapfre*/
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    .dataTables_filter {
+        text-align: right !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        vertical-align: middle !important;
+        font-size: 11px;
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+
+
+    .ui-menu .ui-menu-item a {
+        font-size: 12px;
+    }
+
+    .ui-autocomplete {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1510 !important;
+        float: left;
+        display: none;
+        min-width: 160px;
+        width: 160px;
+        padding: 4px 0;
+        margin: 2px 0 0 0;
+        list-style: none;
+        background-color: #ffffff;
+        border-color: #ccc;
+        border-color: rgba(0, 0, 0, 0.2);
+        border-style: solid;
+        border-width: 1px;
+        -webkit-border-radius: 2px;
+        -moz-border-radius: 2px;
+        border-radius: 2px;
+        -webkit-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -moz-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -webkit-background-clip: padding-box;
+        -moz-background-clip: padding;
+        background-clip: padding-box;
+        *border-right-width: 2px;
+        *border-bottom-width: 2px;
+    }
+
+    .ui-menu-item > a.ui-corner-all {
+        display: block;
+        padding: 3px 15px;
+        clear: both;
+        font-weight: normal;
+        line-height: 18px;
+        color: #555555;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .ui-state-hover, .ui-state-active {
+        color: #ffffff;
+        text-decoration: none;
+        background-color: #0088cc;
+        border-radius: 0px;
+        -webkit-border-radius: 0px;
+        -moz-border-radius: 0px;
+        background-image: none;
+    }
+
+    table.jambo_table thead {
+        background: #D81E05;
+        /*background: rgba(52,73,94,.94);*/
+        color: #ECF0F1;
+    }
+
+    .ocultar {
+        display: none;
+    }
+</style>
+<div class="right_col" role="main">
+    <div class="">
+        <div class="clearfix"></div>
+        <div class="row" style="background-color:white; margin-top: 50px;">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>Gestión <small>Mantenimiento</small></h2>
+                        <input type="hidden" id="session" value="@Session["ROL"]">
+                        <input type="hidden" id="msg" value="@TempData["Mensaje"]" />
+                        <input type="hidden" id="errormsg" value="@TempData["ErrorMensaje"]" />
+                       
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="spb-asset-content">
+
+                        <p class="text-muted font-13 m-b-30">
+                            Mantenimiento de Pacientes a captar [crear, eliminar y modificar]
+                        </p>
+                        @*@foreach (var item in Model) {
+                                @Html.DisplayTextFor(modelItem => item.Descripcion)
+                            }*@
+
+                        <table id="datatable-fixed-header" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%">
+                            <thead>
+                                <tr>
+                                    @* <th>Actividad</th>*@
+                                    <th>Descripcion</th>
+                                    <th>Estatus</th>
+                                    <th>Fecha Carga </th>
+                                    <th>Cant Afiliados</th>
+                                    <th>% Acepto</th>
+                                    <th>Usuario</th>
+                                    <th>Usuario Act</th>
+                                    <th>Fecha Act</th>
+
+                                    <th></th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Areas/GestionAfiliados/Script/Gestion/Index.js?v=1"></script>
+

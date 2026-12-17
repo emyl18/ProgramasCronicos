@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Autorizador Programas MAPFRE SALUD ARS">
+    <meta name="keywords" content="MAPFRE SALUD ARS,Autorizador Programas,Palic">
+    <meta name="author" content="MAPFRE SALUD ARS">
+    <title>@ViewBag.Title - Autorizaciones Programas</title>
+    @*@Styles.Render("~/Content/css")
+        @Scripts.Render("~/bundles/modernizr")*@
+    @*<title>Palic Autorizaciones</title>*@
+    <link href="https://www.mapfrebhd.com.do/seguros-do/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+    @RenderSection("head", false)
+    @RenderSection("scripts", false)
+
+    <link href="~/Content/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+    @* <link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+        <link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+        <link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+        <link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />*@
+    <link href="~/Content/StyleSheet1.css" rel="stylesheet" />
+    <link href="~/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+    @*<script src="~/assets/js/jquery-2.2.4.min.js"></script>*@
+
+    @*ULTIMO JQUERY 3.6.0.min.js AGREGADO A LA FECHA 03 NOV 2021*@
+    @*<script src="~/assets/js/jquery-3.6.0.min.js"></script>*@
+    <script src="~/Jquery 3.6.0/jquery-3.6.0.min.js"></script>
+
+    <script src="~/Scripts/parsley.min.js"></script>
+    <script src="~/Scripts/parsley-es.js"></script>
+    <link href="~/Content/alertifyjs/alertify.min.css" rel="stylesheet" />
+    <link href="~/Content/alertifyjs/themes/semantic.css" rel="stylesheet" />
+
+    <script src="~/Scripts/alertify.min.js"></script>
+    @*<script src="~/Content/bootstrap/dist/js/bootstrap.min.js"></script>*@
+
+    <link href="~/pnotify/dist/pnotify.css" rel="stylesheet" />
+    <link href="~/pnotify/dist/pnotify.buttons.css" rel="stylesheet" />
+    <link href="~/pnotify/dist/pnotify.nonblock.css" rel="stylesheet" />
+
+
+    <link href="~/pnotify/dist/pnotify.custom.min.css" rel="stylesheet" />
+    @*<link href="~/bootstrap-select-1.12.4/dist/css/bootstrap-select.min.css" rel="stylesheet" />*@
+    <link href="~/bootstrap-select-1.13.14/dist/css/bootstrap-select.min.css" rel="stylesheet" />
+    <link href="~/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+    <link href="~/Content/parsley.css" rel="stylesheet" />
+    <script src="~/assets/js/jquery.bootstrap.js"></script>
+
+
+    @*<script src="~/Scripts/angular.min.js"></script>*@
+
+    <script src="~/Scripts/jquery.blockUI.js"></script>
+    <style>
+        .submit-progress-bg {
+            background-color: lightgray;
+            opacity: .5;
+        }
+
+        .submit-progress {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            height: 6em;
+            padding-top: 1.3em;
+            width: 20em;
+            margin-left: -10em;
+            padding-left: 2.1em;
+            background-color: white;
+            color: #030452;
+            -webkit-border-radius: 0.4em;
+            -moz-border-radius: 0.4em;
+            border-radius: 0.4em;
+            box-shadow: 0.4em 0.4em rgba(0,0,0,0.6);
+            -webkit-box-shadow: 0.4em 0.4em rgba(0,0,0,0.6);
+            -moz-box-shadow: 0.4em 0.4em rgba(0,0,0,0.6);
+        }
+
+            .submit-progress i {
+                margin-right: 0.5em;
+            }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            margin: 10px;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+        }
+
+        .bootstrap-select .dropdown-menu > li > a small.muted {
+            display: none;
+        }
+
+        .bootstrap-select .dropdown-toggle .filter-option {
+            position: relative;
+            padding-left: 0px;
+        }
+
+            .bootstrap-select .dropdown-toggle .filter-option:before {
+                font-size: 14px;
+                font-weight: 700;
+                position: absolute;
+                left: 0;
+                top: 0;
+            }
+
+        .nav .open > a, .nav .open > a:hover, .nav .open > a:focus {
+            background-color: #70747d;
+            border-color: #337ab7;
+        }
+    </style>
+    <script type="text/javascript">
+
+
+            window.tiempoRestante = 120 //2 minutos
+
+            @*function contador() {
+
+                 $.ajax({
+                    url: "@Url.Action("VerificarSession", "Account")" ,
+                    type: "get",
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        // response(data.d);
+                        if (data.caducada == true) {
+                            window.location.href = "@Url.Action("Login", "Account")";
+                        }
+                        else {
+                            setTimeout("contador();", 30000);//recursion en 30 segundo
+                        }
+
+                    } ,
+
+
+                     error: function (xhr,estatus, error) {
+
+
+                         setTimeout("contador();", 30000);
+                         @*window.location.href = "@Url.Action("Login", "Account")";
+                         new PNotify({ text: "La Seccion ha caducada.", type: "warning", title: "Error" });
+                    }
+                });*@
+
+
+
+            @*window.tiempoRestante--;//saco 1 segundo
+            if (tiempoRestante == 0) {
+                window.location.href = "@Url.Action("Login", "Account")"; //redirecciono
+            } else {
+                setTimeout("contador();", 1000);//recursion en 1 segundo
+
+            }
+        }*@
+
+        //function hayActividad() {
+        //    alert(window.tiempoRestante);
+        //    window.tiempoRestante = 120;//reinicio a 2 minutos
+        //}
+        //$(document).ready(function () {
+        //    contador();
+        //});
+
+
+
+    </script>
+
+</head>
+<body style="background-image: url(https://portal.arspalic.com.do/ProgramasCronicos/images/imgfondo.png?1) !important;background-position: center !important;background-repeat: no-repeat !important; background-attachment:fixed;background-size: cover !important;">
+    <div class="navbar " style="/* background-color:#133461; */height: 60px;margin-top: 10px;">
+        <div class="container">
+            <div class="navbar-header">
+
+                @*<a class="site_title" style="margin:10px" href="~/" title="Inicio"><img src="https://www3.arspalicsalud.com.do/ca/img/Logo-ArsPalic-blanco-01.svg" alt="" style="width: 320px;height: auto;margin-top: 5px;"></a>*@
+                <a class="site_title" style="margin:10px" href="~/" title="Inicio"><img src="~/images/AF_MAPFRE_Salud ARS_Mapfre_Salud ARS Horizontal Positivo.png" alt="" style="width: 320px;height: auto;margin-top: 5px;/* margin-bottom: 32px; */"></a>
+                @*@Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })*@
+            </div>
+
+            <ul class="nav navbar-nav navbar-right">
+                <li>
+                    @if (System.Web.HttpContext.Current.User.Identity.IsAuthenticated)
+                    {
+                        var user = new ProgramasCronicos.Controllers.DataManager().Usuario(System.Web.HttpContext.Current.User.Identity.Name);
+                        if (user.nombre_proveedor.Length > 50)
+                        {
+                            user.nombre_proveedor = user.nombre_proveedor.Substring(0, 50);
+                        }
+                        <a style="color:white" href="@Url.Action("Index","Home")"><span class="glyphicon glyphicon-home"></span> @user.prestador - @user.nombre_proveedor </a>
+                    }
+                    else
+                    {
+                        <a style="color:white"><span class="glyphicon glyphicon-home"></span></a>
+                    }
+                </li>
+                <li class="dropdown" style="color:white">
+                    <a class="dropdown-toggle" data-toggle="dropdown" style="color:white" href="#"><span class="glyphicon glyphicon-user"></span> @System.Web.HttpContext.Current.User.Identity.Name <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li style="color:white"><a href="@Url.Action("Index","Configuracion")" onclick="DisplayProgressMessage();"><span class="glyphicon glyphicon-asterisk"></span> Configuración</a></li>
+                        <li class="divider"></li>
+                        <li style="color:white"><a href="@Url.Action("ImagenesPendientes","Autorizaciones")" onclick="DisplayProgressMessage();"><span class="glyphicon glyphicon-picture"></span> Imagenes pendientes</a></li>
+                        <li class="divider"></li>
+                        @*<li style="color:white"><a href="~/ActividadesEducativas/Prestadores" onclick="DisplayProgressMessage();"><span class="fa fa-book"></span>Prestadores Actividades Educativas</a></li>
+                            <li class="divider"></li>
+                            <li style="color:white"><a href="~/ActividadesEducativas/Charlas" onclick="DisplayProgressMessage();"><span class="fa fa-comments"></span> Charlas</a></li>
+                            <li class="divider"></li>
+                            <li style="color:white"><a href="~/ActividadesEducativas/Actividades" onclick="DisplayProgressMessage();"><span class="fa fa-book"></span> Actividades Educativas</a></li>
+                            <li class="divider"></li>*@
+                        <li style="color:white"><a href="https://portal.mapfresaludars.com.do/programascronicos/manual/Manual_de_Usuario_Autorizador_Programa_Caminando_Contigo.pdf" target="_blank"><span class="glyphicon glyphicon-download"></span> Manual MAPFRE Pluripatológico</a></li>
+                        <li style="color:white"><a href="https://portal.mapfresaludars.com.do/programascronicos/manual/Manual_de_Usuario_Autorizador_Programa_Contigo.pdf" target="_blank"><span class="glyphicon glyphicon-download"></span> Manual MAPFRE contigo </a></li>
+                        <li class="divider"></li>
+                        <li style="color:white"><a href="@Url.Action("LogOff","Account")" onclick="DisplayProgressMessage();"><span class="glyphicon glyphicon-log-out"></span> Cerrar sesión</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div>
+        <div class="container body-content">
+
+            @RenderBody()
+
+
+        </div>
+
+    </div>
+    <footer>
+        <p style="color:white">&copy; @DateTime.Now.Year - Mapfre Salud ARS</p>
+    </footer>
+    <div class="submit-progress" id="submitprogress" style="display:none">
+        @*<img src="https://www3.arspalicsalud.com.do/Farmacias/images/ezgif.com-gif-maker (1).gif" style="height:auto;width:50px;">*@
+        <label style="font-size:large;">
+            Por favor espere.
+        </label>
+    </div>
+    <div class="submit-progress hidden">
+        <i class="fa fa-2x fa-spinner fa-spin"></i>
+        <label>Procesando, Por favor espere...</label>
+    </div>
+
+    @*<script src="~/Content/bootstrap/dist/js/bootstrap.js"></script>*@
+
+    @*boostrap compatible para jquery 3.6.0 es 3.3.7 agregada a continuacion*@
+    <script src="~/Jquery 3.6.0/bootstrap.js"></script>
+
+
+
+    <script src="~/scripts/datatables/jquery.dataTables.min.js"></script>
+
+    <script src="~/scripts/datatables/dataTables.bootstrap.min.js"></script>
+    <script src="~/scripts/datatables/dataTables.buttons.min.js"></script>
+    <script src="~/scripts/datatables/buttons.bootstrap.min.js"></script>
+    <script src="~/scripts/datatables/buttons.flash.min.js"></script>
+    <script src="~/scripts/datatables/buttons.html5.min.js"></script>
+    <script src="~/scripts/datatables/buttons.print.min.js"></script>
+    <script src="~/scripts/datatables/dataTables.fixedHeader.min.js"></script>
+    <script src="~/scripts/datatables/dataTables.keyTable.min.js"></script>
+    <script src="~/scripts/datatables/dataTables.responsive.min.js"></script>
+    <script src="~/scripts/datatables/responsive.bootstrap.js"></script>
+    <script src="~/scripts/datatables/datatables.scroller.min.js"></script>
+
+    <script src="~/pnotify/dist/pnotify.js"></script>
+    <script src="~/pnotify/dist/pnotify.buttons.js"></script>
+    <script src="~/pnotify/dist/pnotify.nonblock.js"></script>
+    @*<script src="~/bootstrap-select-1.12.4/dist/js/bootstrap-select.min.js"></script>*@
+    <script src="~/bootstrap-select-1.13.14/dist/js/bootstrap-select.js"></script>
+    <script src="~/Scripts/moment.min.js"></script>
+    @*<script src="~/bootstrap-daterangepicker/daterangepicker.js"></script>*@
+    <script src="~/bootstrap-daterangepicker/daterangepicker.js"></script>
+
+
+    @*<script src="~/Scripts/Session.js"></script>*@
+    <script>
+        var dlgelement;
+        $(document).ready(function () {
+            //console.log('Prueba');
+            $(".selectpicker").attr("data_live_search", true);
+            $('.selectpicker').selectpicker({
+               liveSearch: true,
+              // showSubtext: true,
+                size: 14,
+                maxOptions: 2
+            });
+            dlgelement = $('#submitprogress');
+        });
+
+        function DisplayProgressMessage() {
+
+            //$(".submit-progress").removeClass("hidden");
+            //$("body").addClass("submit-progress-bg");
+            $.blockUI({
+                css: {
+                    border: 'none',
+                    //padding: '15px',
+                    //'-webkit-border-radius': '15px',
+                    //'-moz-border-radius': '15px',
+                    //opacity: 1,
+                    //color: '#fff'
+                }, message: dlgelement//$('#submitprogress')
+            });
+            return true;
+        }
+
+        function RemoveProgressMessage() {
+
+            //$(".submit-progress").addClass("hidden");
+            //$("body").removeClass("submit-progress-bg");
+            $.unblockUI();
+            return true;
+        }
+
+
+    </script>
+
+    <!--Start Show Session Expire Warning Popup here -->
+
+    <div class="modal fade" id="session-expire-warning-modal" aria-hidden="true" data-keyboard="false" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+
+        <div class="modal-dialog" role="document">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h4 class="modal-title">Session Expire Warning</h4>
+
+                </div>
+
+                <div class="modal-body">
+
+                    Your session will expire in <span id="seconds-timer"></span> seconds. Do you want to extend the session?
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button id="btnOk" type="button" class="btn btn-default" style="padding: 6px 12px; margin-bottom: 0; font-size: 14px; font-weight: normal; border: 1px solid transparent; border-radius: 4px;  background-color: #428bca; color: #FFF;">Ok</button>
+
+                    <button id="btnSessionExpiredCancelled" type="button" class="btn btn-default" data-dismiss="modal" style="padding: 6px 12px; margin-bottom: 0; font-size: 14px; font-weight: normal; border: 1px solid transparent; border-radius: 4px; background-color: #428bca; color: #FFF;">Cancel</button>
+
+                    <button id="btnLogoutNow" type="button" class="btn btn-default" style="padding: 6px 12px; margin-bottom: 0; font-size: 14px; font-weight: normal; border: 1px solid transparent; border-radius: 4px;  background-color: #428bca; color: #FFF;">Logout now</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!--End Show Session Expire Warning Popup here -->
+    <!--Start Show Session Expire Popup here -->
+
+    <div class="modal fade" id="session-expired-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+
+        <div class="modal-dialog" role="document">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h4 class="modal-title">Session Expired</h4>
+
+                </div>
+
+                <div class="modal-body">
+
+                    Your session is expired.
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button id="btnExpiredOk" onclick="sessionExpiredRedirect()" type="button" class="btn btn-primary" data-dismiss="modal" style="padding: 6px 12px; margin-bottom: 0; font-size: 14px; font-weight: normal; border: 1px solid transparent; border-radius: 4px; background-color: #428bca; color: #FFF;">Ok</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    @Scripts.Render("~/bundles/scripts")
+    @RenderSection("scripts", required: false)
+</body>
+
+
+
+</html>

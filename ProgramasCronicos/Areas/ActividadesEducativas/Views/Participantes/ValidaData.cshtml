@@ -1,0 +1,114 @@
+﻿@model List<ProgramasCronicos.Areas.ActividadesEducativas.Models.Participantes>
+@{
+    ViewBag.Title = "ValidaData";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="right_col" role="main">
+
+    <div class="">
+        <div class="clearfix"></div>
+        <div class="row">
+            <div>
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>Participantes <small>Carga de Participante</small></h2>
+                        @*<ul class="nav navbar-right panel_toolbox">
+                            <li>
+                                <a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li>
+                                        <a href="#">Settings 1</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">Settings 2</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>*@
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        @using (Html.BeginForm())
+                        {
+                            <a class="btn btn-default" href="@Url.Action("Index", "Participantes")">Volver</a>
+                            <a class="btn btn-primary" onclick="cambiaestatus(@ViewBag.evento,'Asistio')">Asistio</a>
+                            <a class="btn btn-danger" onclick="cambiaestatus(@ViewBag.evento,'No Asistio')">No Asistio</a>
+                            <a class="btn btn-success" onclick="process(@ViewBag.evento)">Participantes validados</a>
+                            <br />
+                            <table id="datatable-fixed-header" class="table table-striped datatable-buttons" style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th>Identificacion</th>
+                                        <th>Nombre</th>
+                                        <th>Telefono</th>
+                                        <th>Estatus</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{ foreach (var r in Model)
+                                        {
+                                            <tr>
+                                                <td>@r.Identificacion</td>
+                                                <td>@r.Afiliado</td>
+                                                <td>@r.Telefono</td>
+                                                <td>@r.Estatus</td>
+                                                <td align="center"><input type="checkbox" id="@r.Id" value="@r.Id" /></td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script type="text/javascript">
+
+    function process(id) {
+        //UPDATE_ESTATUS_PARTICIPANTES
+        alertify.confirm('Actividades Educativas', 'Desea marcar este evento como validado?', function () {
+            $.getJSON("@Url.Action("UPDATE_ACTIVIDADES_EDUCATIVAS", "Participantes")/" + id,
+                function (data) {
+                    console.log(data);
+                    if (data == 1)
+                        location.href = '@Url.Action("Index", "Participantes")';
+                });
+        },null);
+    }
+
+    function cambiaestatus(idevento,estatus){
+        alertify.confirm('Actividades Educativas', 'Desea marcar no asistio a los afiliados seleccionados?', function () {
+
+            $('#datatable-fixed-header').find('input[type="checkbox"]:checked').each(function () {
+                var id = $(this).val();
+                $.ajax({
+                    url: "@Url.Action("UPDATE_ESTATUS_PARTICIPANTES", "Participantes")?id=" + id + "&idevento=" + idevento + "&estatus=" + estatus,
+                    dataType: 'json',
+                    async:false,
+                    success: function (json) {
+                        //Process data retrieved
+                    }
+                });
+            });
+
+            location.href = '@Url.Action("validadata", "Participantes")' ;
+
+        }, null);
+
+    }
+
+</script>
+
+
+

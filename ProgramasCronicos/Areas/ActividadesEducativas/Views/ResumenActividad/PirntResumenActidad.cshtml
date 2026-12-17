@@ -1,0 +1,215 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>PirntResumenActidad</title>
+    <link href="~/Content/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+    @* <link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+        <link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+        <link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+        <link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />*@
+    <link href="~/Content/StyleSheet1.css" rel="stylesheet" />
+    <link href="~/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+    @*<script src="~/assets/js/jquery-2.2.4.min.js"></script>*@
+
+    @*ULTIMO JQUERY 3.6.0.min.js AGREGADO A LA FECHA 03 NOV 2021*@
+    <script src="~/assets/js/jquery-3.6.0.min.js"></script>
+    <script src="~/Scripts/parsley.min.js"></script>
+    <script src="~/Scripts/parsley-es.js"></script>
+    <link href="~/Content/alertifyjs/alertify.min.css" rel="stylesheet" />
+    <link href="~/Content/alertifyjs/themes/semantic.css" rel="stylesheet" />
+
+    <script src="~/Scripts/alertify.min.js"></script>
+    @*<script src="~/Content/bootstrap/dist/js/bootstrap.min.js"></script>*@
+
+    <link href="~/pnotify/dist/pnotify.css" rel="stylesheet" />
+    <link href="~/pnotify/dist/pnotify.buttons.css" rel="stylesheet" />
+    <link href="~/pnotify/dist/pnotify.nonblock.css" rel="stylesheet" />
+
+
+    <link href="~/pnotify/dist/pnotify.custom.min.css" rel="stylesheet" />
+    <link href="~/bootstrap-select-1.12.4/dist/css/bootstrap-select.min.css" rel="stylesheet" />
+    <link href="~/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+    <link href="~/Content/parsley.css" rel="stylesheet" />
+    @*<script src="~/Scripts/angular.min.js"></script>*@
+
+    <script src="~/Scripts/jquery.blockUI.js"></script>
+    <style>
+        .submit-progress-bg {
+            background-color: lightgray;
+            opacity: .5;
+        }
+
+        .submit-progress {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            height: 6em;
+            padding-top: 1.3em;
+            width: 20em;
+            margin-left: -10em;
+            padding-left: 2.1em;
+            background-color: white;
+            color: #030452;
+            -webkit-border-radius: 0.4em;
+            -moz-border-radius: 0.4em;
+            border-radius: 0.4em;
+            box-shadow: 0.4em 0.4em rgba(0,0,0,0.6);
+            -webkit-box-shadow: 0.4em 0.4em rgba(0,0,0,0.6);
+            -moz-box-shadow: 0.4em 0.4em rgba(0,0,0,0.6);
+        }
+
+            .submit-progress i {
+                margin-right: 0.5em;
+            }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            margin: 10px;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+        }
+
+        .bootstrap-select .dropdown-menu > li > a small.muted {
+            display: none;
+        }
+
+        .bootstrap-select .dropdown-toggle .filter-option {
+            position: relative;
+            padding-left: 0px;
+        }
+
+            .bootstrap-select .dropdown-toggle .filter-option:before {
+                font-size: 14px;
+                font-weight: 700;
+                position: absolute;
+                left: 0;
+                top: 0;
+            }
+
+        .nav .open > a, .nav .open > a:hover, .nav .open > a:focus {
+            background-color: #70747d;
+            border-color: #337ab7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container"> 
+        <div class="row ">
+            <img src="~/images/AF_MAPFRE_Salud ARS_Mapfre_Salud ARS Horizontal Positivo.png" alt="" style="width: 320px;height: auto;margin-top: 5px;/* margin-bottom: 32px; */">
+            <h1 class="text-center">Resumen actividad educativa</h1>
+        </div>
+        <div>
+            <table>
+            </table>
+            <table id="datatable-fixed-header" class="table table-striped datatable-buttons" style="cursor:pointer;width:100%;">
+                <thead>
+
+                    <tr>
+                        <th colspan="4">Prestador:@Model.Header.PrestadorId - @Model.Header.Prestador</th>
+
+                        <th colspan="3">Tema: @Model.Header.Tema</th>
+
+
+
+
+                    </tr>
+                    <tr>
+                        <th colspan="2">Modulo: @Model.Header.Charla</th>
+                        <th colspan="3">Facilitador: @Model.Header.facilitador</th>
+                        <th colspan="2">Modalidad : @Model.Header.modalidadvalor</th>
+
+
+
+
+                    </tr>
+                    <tr>
+
+                        <th colspan="2">Fecha: @Model.Header.FechaActividad.ToString("dd/MM/yyyy")  @Model.Header.descHorario</th>
+
+                        <th colspan="3">Cantidad Participantes: @Model.Header.Cantidad</th>
+                        <th colspan="2">Monto Actividad: @Model.Header.Costo</th>
+
+
+
+                    </tr>
+                    <tr>
+                        <th colspan="7">Participantes <br /></th>
+                        @*<th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+
+                        <th></th>
+                        <th><br /></th>*@
+
+                    </tr>
+
+                    <tr>
+                        <th>Identificacion</th>
+                        <th>Afiliado</th>
+                        <th>Telefono</th>
+                        <th>Correo</th>
+                        <th>Programa</th>
+
+                        <th>Reclamacion</th>
+                        <th style="text-align: right; width: 150px">Monto</th>
+                    </tr>
+                   
+                </thead>
+                <tbody style="font-size:12px">
+
+                    @{
+                        foreach (var a in Model.Partipante)
+                        {
+                           
+                                        <tr>
+                                            <th>@a.Identificacion</th>
+                                            <th>@a.Afiliado</th>
+                                            <th>@a.Telefono</th>
+                                            <th>@a.Correo</th>
+                                            <th>@a.Programa</th>
+                                            <th>@a.NumeroAutorizacion</th>
+                                          
+                                            <th  style="text-align: right; width: 150px">@a.montoAutorizacion</th>
+                                        </tr>
+                        }
+                    }
+
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+
+                        <th colspan="2" style="text-align:right; width:150px "><br /> <u>Monto Total: @Model.Header.Costo</u></th>
+                        @*<th></th>*@
+
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+
+    </div>
+</body>
+<script>
+    $(document).ready(function () {
+        window.print();
+    });
+   
+</script>
+</html>

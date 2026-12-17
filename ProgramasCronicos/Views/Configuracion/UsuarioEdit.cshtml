@@ -1,0 +1,168 @@
+﻿@model ProgramasCronicos.Models.Usuarios
+
+@{
+    ViewBag.Title = "UsuarioEdit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    [data-id="ddlDiagnosticos"] {
+        background-color: #133461 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        background-color: #133461 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    .dataTables_filter {
+        text-align: left !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        vertical-align: middle !important;
+        font-size: 11px;
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+    /*table.trigth tr,td {
+        text-align: right;
+    }*/
+</style>
+
+<div style="margin-top:8%">
+    <h1 style="text-align :center;color:white;">
+        Editando Usuario
+        <input type="hidden" id="msg" value="@TempData["Mensaje"]">
+        <input type="hidden" id="msgErr" value="@TempData["ErrorMensaje"]">
+    </h1>
+    <div class="row shadow" style="background-color:white;margin-top: 50px;align-items: center;display: flex;justify-content: center;">
+        <div class="spb_icon_box_grid col-sm-8" data-columns="4" data-colour="dark" style="margin: 15px;">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.HiddenFor(m => Model.errCode);
+                        @Html.HiddenFor(m => Model.errMsg);
+
+                        <div class="">
+                            <div class="clearfix"></div>
+
+                            <form data-parsley-validate>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="fullname">Usuario *</label>
+                                        @Html.TextBoxFor(m => Model.usuarioID, new { @class = "form-control", required = "required", @readonly = "readonly" })
+
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="fullname">Nombre Usuario * </label>
+                                        @Html.TextBoxFor(m => Model.nombre, new { @class = "form-control", required = "required" })
+                                        @Html.ValidationMessageFor(m => Model.nombre)
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="fullname">Correo * </label>
+                                        @Html.TextBoxFor(m => Model.email, new { @class = "form-control", required = "required" })
+                                        @Html.ValidationMessageFor(m => Model.email)
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="fullname">Cédula / RNC * </label>
+                                        @Html.TextBoxFor(m => Model.identificacion, new { @class = "form-control", required = "required" })
+                                        @Html.ValidationMessageFor(m => Model.identificacion)
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="fullname">Sucursal * </label>
+                                        @Html.DropDownListFor(model => Model.sucursal, Model.sucursales, new { @class = "form-control", required = "required" })
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="fullname">Impresora * </label>
+                                        @Html.DropDownListFor(model => Model.impresora, Model.ListaEstatus, new { @class = "form-control", required = "required" })
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="fullname">Rol * </label>
+                                        @Html.DropDownListFor(model => Model.rol, Model.roles, new { @class = "form-control", required = "required" })
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="fullname">Estatus * </label>
+                                        @Html.DropDownListFor(model => Model.estatus, new SelectList(new List<Object> { "ACTIVO", "INACTIVO" }), new { @class = "form-control", required = "required" })
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="fullname">Contraseña * </label>
+                                        @Html.PasswordFor(model => Model.contrasena, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(m => Model.contrasena)
+                                    </div>
+
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-12">
+                                        @Html.ActionLink("Cancel", "Usuarios", "Configuracion", null, new { @class = "btn btn-primary" })
+                                        <Button ID="btsubmit" class="btn btn-success" Text="Submit">Aceptar</Button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/ConfiguracionJS/UsuarioEdit.js"></script>

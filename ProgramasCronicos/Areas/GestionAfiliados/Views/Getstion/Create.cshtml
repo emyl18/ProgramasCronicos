@@ -1,0 +1,76 @@
+﻿@model ProgramasCronicos.Areas.GestionAfiliados.Models.CandidatoPrograma
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!-- page content -->
+<div class="right_col" role="main">
+    <input type="hidden" id="msg" value="@TempData["Mensaje"]" />
+    <input type="hidden" id="errormsg" value="@TempData["ErrorMensaje"]" />
+    @using (Html.BeginForm())
+    {
+        <div class="">
+            <div class="clearfix"></div>
+            <div class="row" style="background-color:white; margin-top: 50px;">
+                <div>
+                    <div class="x_panel">
+                        <div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                            <h2>Gestión <br /><small>Mantenimiento Gestión</small></h2>
+                            @*<ul class="nav navbar-right panel_toolbox">
+                                    <li>
+                                        <a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                                        <ul class="dropdown-menu" role="menu">
+                                            <li>
+                                                <a href="#">Settings 1</a>
+                                            </li>
+                                            <li>
+                                                <a href="#">Settings 2</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>*@
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <br />
+
+                            <form class="form-horizontal" id="form1" data-parsley-validate>
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback" style="display:none">
+                                    <label for="fullname">Gestion :</label>
+                                    @Html.TextBoxFor(m => Model.id, new { @class = "form-control", @readonly = "readonly" })
+                                </div>
+
+
+                              
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">Descripcion :</label>
+                                    @Html.TextBoxFor(model => Model.descripcion, new { @class = "form-control " })
+
+
+                                </div>
+
+                                <div class="col-md-9 col-sm-9 col-xs-12 col-md-offset-10">
+
+                                    @Html.ActionLink("Cancel", "Index", "Getstion", null, new { @class = "btn btn-default" })
+                                    <Button ID="btsubmit" class="btn btn-primary" Text="Submit" onclick="return DisplayProgressMessage();">Aceptar</Button>
+                                    <br />
+                                    <br />
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    @*  Campos con (*) son obligatorios*@
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<script src="~/Areas/GestionAfiliados/Script/Gestion/Create.js"></script>

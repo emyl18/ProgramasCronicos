@@ -1,0 +1,587 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+<style>
+
+    .spb_icon_box {
+        /*width: 16.66% !important;*/
+        width: 14% !important;
+    }
+</style>
+
+@{
+    // if (ViewBag.Prestador == "8275980")
+    if (ViewBag.SEG_TEL == "S")
+    {
+        <style>
+
+            .spb_icon_box {
+                /*width: 16.66% !important;*/
+                width: 14% !important;
+            }
+        </style>
+    }
+    else
+    {
+        <style>
+
+            .spb_icon_box {
+                width: 16.66% !important;
+                /*width: 14% !important;*/
+            }
+        </style>
+    }
+}
+
+
+
+<div style="margin-top:8%">
+    <h1 style="text-align :center;color:white;">
+        Contigo
+        <input type="hidden" id="msg" value="@ViewBag.Message">
+    </h1>
+    <div class="row" style="background:rgba(249, 246, 246, 0.5);">
+        <div class="spb_icon_box_grid col-sm-12" data-columns="6" data-colour="dark">
+            <div class="spb-asset-content">
+                <div class="spb_icon_box col-sm-12">
+                    <div class="spb-asset-content">
+                        <a class="box-link" href="@Url.Action("Autorizar","Autorizaciones")" target="_self"></a>
+                        <div class="sf-icon-box-content-wrap clearfix">
+                            <div class="sf-icon-box-inner-wrap clearfix">
+                                <div class="grid-icon-wrap clearfix">
+                                    <a href="@Url.Action("Autorizar","Autorizaciones")" target="_self" class="linked-icon">
+                                        <div id="sf-svg-1" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg emoticons-outline_like " data-svg-src="https://www.flaticon.com/premium-icon/icons/svg/315/315370.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                            <svg enable-background="new 0 0 256 256" height="256px" id="Layer_1" version="1.1" viewBox="0 0 256 256" width="256px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M109.083,183.336c-1.521,0-3-0.542-4.166-1.541l-37.83-32.426c-2.683-2.301-2.994-6.341-0.694-9.025  c2.3-2.682,6.341-2.992,9.025-0.693l32.732,28.058l71.542-91.981c2.171-2.789,6.188-3.295,8.981-1.122  c2.789,2.17,3.292,6.191,1.122,8.981l-75.663,97.279c-1.075,1.382-2.667,2.263-4.41,2.438  C109.511,183.325,109.297,183.336,109.083,183.336z M256,128C256,57.42,198.58,0,128,0S0,57.42,0,128c0,70.58,57.42,128,128,128  S256,198.58,256,128z M243.2,128c0,63.521-51.679,115.2-115.2,115.2c-63.522,0-115.2-51.679-115.2-115.2  C12.8,64.478,64.478,12.8,128,12.8C191.521,12.8,243.2,64.478,243.2,128z" /></svg>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="divider-line"></div>
+                                <h3>
+                                    Autorizar
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="spb_icon_box col-sm-12">
+                    <div class="spb-asset-content">
+                        <a class="box-link" onclick="$('#AutorizarModalCenter').modal('show'); $('#numeroafiliado').focus()" target="_self"></a>
+                        <div class="sf-icon-box-content-wrap clearfix">
+                            <div class="sf-icon-box-inner-wrap clearfix">
+                                <div class="grid-icon-wrap clearfix">
+                                    <a href="@Url.Action("AutorizarProgramas", "Programas")" target="_self" class="linked-icon">
+                                        <div id="sf-svg-1" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg emoticons-outline_like " data-svg-src="https://www.flaticon.com/premium-icon/icons/svg/315/315370.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                            <svg enable-background="new 0 0 256 256" height="256px" id="Layer_1" version="1.1" viewBox="0 0 256 256" width="256px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M109.083,183.336c-1.521,0-3-0.542-4.166-1.541l-37.83-32.426c-2.683-2.301-2.994-6.341-0.694-9.025  c2.3-2.682,6.341-2.992,9.025-0.693l32.732,28.058l71.542-91.981c2.171-2.789,6.188-3.295,8.981-1.122  c2.789,2.17,3.292,6.191,1.122,8.981l-75.663,97.279c-1.075,1.382-2.667,2.263-4.41,2.438  C109.511,183.325,109.297,183.336,109.083,183.336z M256,128C256,57.42,198.58,0,128,0S0,57.42,0,128c0,70.58,57.42,128,128,128  S256,198.58,256,128z M243.2,128c0,63.521-51.679,115.2-115.2,115.2c-63.522,0-115.2-51.679-115.2-115.2  C12.8,64.478,64.478,12.8,128,12.8C191.521,12.8,243.2,64.478,243.2,128z" /></svg>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="divider-line"></div>
+                                <h3>
+                                    Autorizar <br />
+                                    Programas
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="spb_icon_box col-sm-12">
+                    <div class="spb-asset-content">
+                        <a class="box-link" href="#" onclick="$('#DiagnosticoModalCenter').modal('show');$('#numeroafiliado').focus()" target="_self"></a>
+                        <div class="sf-icon-box-content-wrap clearfix">
+                            <div class="sf-icon-box-inner-wrap clearfix">
+                                <div class="grid-icon-wrap clearfix">
+                                    <a href="@Url.Action("Consulta","Autorizaciones")" target="_self" class="linked-icon">
+                                        <div id="sf-svg-2" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg sport-outline_user-run " data-svg-src="http://uplift.swiftideas.com/wp-content/themes/uplift/images/svgs/sport-outline_user-run.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                            <svg enable-background="new 0 0 72 58" height="58px" id="Layer_1" version="1.1" viewBox="0 0 72 58" width="72px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g><path d="M67.693,37H61v-6.693C61,28,59.142,26,56.835,26h-1.671C52.858,26,51,28,51,30.307V37h-6.694   C42,37,40,38.857,40,41.164v1.671C40,45.141,42,47,44.306,47H51v6.693C51,56,52.858,58,55.164,58h1.671C59.142,58,61,56,61,53.693   V47h6.693C70,47,72,45.141,72,42.835v-1.671C72,38.857,70,37,67.693,37z" fill="#231F20" /><circle cx="31.5" cy="13.5" fill="#231F20" r="13.5" /><path d="M46,52h-1.694C39.175,52,35,47.889,35,42.835v-1.671C35,36.111,39.175,32,44.306,32H46v-1H16.995   C9.182,36.436,3.059,46.132,0.048,58h47C46.382,56.711,46,55.247,46,53.693V52z" fill="#231F20" /></g></svg>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="divider-line"></div>
+                                <h3>
+                                    Asignar Programa<br>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="spb_icon_box col-sm-12">
+                    <div class="spb-asset-content">
+                        <a class="box-link" href="#" onclick="$('#DiagnosticoModalCenter2').modal('show'); $('#numeroafiliado').focus()" target="_self"></a>
+                        <div class="sf-icon-box-content-wrap clearfix">
+                            <div class="sf-icon-box-inner-wrap clearfix">
+                                <div class="grid-icon-wrap clearfix">
+                                    <a href="@Url.Action("RegistroEncuentro","Autorizaciones")" target="_self" class="linked-icon">
+                                        <div id="sf-svg-2" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg sport-outline_user-run " data-svg-src="http://uplift.swiftideas.com/wp-content/themes/uplift/images/svgs/sport-outline_user-run.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                            <svg height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /><circle cx="8.5" cy="7" fill="none" r="4" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /><polyline fill="none" points="17 11 19 13 23 9" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /></svg>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="divider-line"></div>
+                                <h3>
+                                    Registros de Encuentro
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="spb_icon_box col-sm-12">
+                    <div class="spb-asset-content">
+                        <a class="box-link" href="#" onclick="$('#RecetaModal').modal('show'); $('#numeroafiliadoReceta').focus()" target="_self"></a>
+                        <div class="sf-icon-box-content-wrap clearfix">
+                            <div class="sf-icon-box-inner-wrap clearfix">
+                                <div class="grid-icon-wrap clearfix">
+                                    <a href="@Url.Action("RecetaPrograma","Programas")" target="_self" class="linked-icon">
+                                        <div id="sf-svg-2" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg sport-outline_user-run " data-svg-src="http://uplift.swiftideas.com/wp-content/themes/uplift/images/svgs/sport-outline_user-run.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                            <img src="~/images/invoice.svg" height="50px" id="imgReceta" />
+                                            @*  <svg height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /><circle cx="8.5" cy="7" fill="none" r="4" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /><polyline fill="none" points="17 11 19 13 23 9" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /></svg>*@
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="divider-line"></div>
+                                <h3>
+                                    Recetas
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @{
+                    // if (ViewBag.Prestador == "8275980")//8275980
+                    if (ViewBag.SEG_TEL == "S")
+                    {
+                        <div class="spb_icon_box col-sm-12">
+                            <div class="spb-asset-content">
+                                <a class="box-link" href="#" onclick="$('#DiagnosticoModalCenter3').modal('show'); $('#numeroafiliado4').focus()" target="_self"></a>
+                                <div class="sf-icon-box-content-wrap clearfix">
+                                    <div class="sf-icon-box-inner-wrap clearfix">
+                                        <div class="grid-icon-wrap clearfix">
+                                            <a href="@Url.Action("RegistroEncuentro","Autorizaciones")" target="_self" class="linked-icon">
+                                                <div id="sf-svg-2" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg sport-outline_user-run " data-svg-src="http://uplift.swiftideas.com/wp-content/themes/uplift/images/svgs/sport-outline_user-run.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                                    <svg height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /><circle cx="8.5" cy="7" fill="none" r="4" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /><polyline fill="none" points="17 11 19 13 23 9" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /></svg>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="divider-line"></div>
+                                        <h3>
+                                            Seguimiento Telefónico
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    if (ViewBag.ACT_EDU == "S")
+                    {
+                        <div class="spb_icon_box col-sm-12">
+                            <div class="spb-asset-content">
+                                @*<a class="box-link" href="#" onclick="$('#Consulta').modal('show'); " target="_self"></a>*@
+                                <a class="box-link" href="~/ActividadesEducativas/Actividades" target="_self"></a>  @*href="@Url.Action("Consulta", "Autorizaciones")"*@
+                                <div class="sf-icon-box-content-wrap clearfix">
+                                    <div class="sf-icon-box-inner-wrap clearfix">
+                                        <div class="grid-icon-wrap clearfix">
+                                            <a href="#" target="_self" class="linked-icon">
+                                                <div id="sf-svg-4" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg design-outline_tablet-mobile " data-svg-src="http://uplift.swiftideas.com/wp-content/themes/uplift/images/svgs/design-outline_tablet-mobile.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                                    <img src="~/images/books.png" height="50px" id="imgReceta" />
+                                                    @*  <svg baseProfile="tiny" height="32px" version="1.1" viewBox="0 0 32 32" width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Guides__x26__Forms" /><g id="Icons"><path d="M24,23.543l-4.356-4.356c0.875-1.168,1.399-2.614,1.399-4.186c0-3.866-3.134-7-7-7s-7,3.134-7,7s3.134,7,7,7   c1.572,0,3.018-0.525,4.186-1.399l4.356,4.356L24,23.543z M9.043,15c0-2.757,2.243-5,5-5c2.757,0,5,2.243,5,5c0,2.757-2.243,5-5,5   C11.286,20,9.043,17.757,9.043,15z" /></g></svg>*@
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="divider-line"></div>
+                                        <h3>
+                                            Actividad Educativa
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="spb_icon_box col-sm-12">
+                            <div class="spb-asset-content">
+                                @*<a class="box-link" href="#" onclick="$('#Consulta').modal('show'); " target="_self"></a>*@
+                                <a class="box-link" href="~/ActividadesEducativas/ResumenActividad" target="_self"></a>  @*href="@Url.Action("Consulta", "Autorizaciones")"*@
+                                <div class="sf-icon-box-content-wrap clearfix">
+                                    <div class="sf-icon-box-inner-wrap clearfix">
+                                        <div class="grid-icon-wrap clearfix">
+                                            <a href="#" target="_self" class="linked-icon">
+                                                <div id="sf-svg-4" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg design-outline_tablet-mobile " data-svg-src="http://uplift.swiftideas.com/wp-content/themes/uplift/images/svgs/design-outline_tablet-mobile.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                                    <img src="~/images/resumen.png" height="50px" id="imgReceta" />
+                                                    @*  <svg baseProfile="tiny" height="32px" version="1.1" viewBox="0 0 32 32" width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Guides__x26__Forms" /><g id="Icons"><path d="M24,23.543l-4.356-4.356c0.875-1.168,1.399-2.614,1.399-4.186c0-3.866-3.134-7-7-7s-7,3.134-7,7s3.134,7,7,7   c1.572,0,3.018-0.525,4.186-1.399l4.356,4.356L24,23.543z M9.043,15c0-2.757,2.243-5,5-5c2.757,0,5,2.243,5,5c0,2.757-2.243,5-5,5   C11.286,20,9.043,17.757,9.043,15z" /></g></svg>*@
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="divider-line"></div>
+                                        <h3>
+                                            Resumen Actividad Educativa
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+
+                <div class="spb_icon_box col-sm-12">
+                    <div class="spb-asset-content">
+                        @*<a class="box-link" href="#" onclick="$('#DiagnosticoModalCenter2').modal('show'); $('#numeroafiliado').focus()" target="_self"></a>*@
+                        <div class="sf-icon-box-content-wrap clearfix">
+                            <div class="sf-icon-box-inner-wrap clearfix">
+                                <a href="~/GestionAfiliados/Getstion/" target="_self" class="linked-icon">
+                                    <div class="grid-icon-wrap clearfix">
+
+                                        <div id="sf-svg-2" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg sport-outline_user-run " data-svg-src="http://uplift.swiftideas.com/wp-content/themes/uplift/images/svgs/sport-outline_user-run.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                            <svg height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /><circle cx="8.5" cy="7" fill="none" r="4" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /><polyline fill="none" points="17 11 19 13 23 9" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /></svg>
+                                        </div>
+
+                                    </div>
+                                    <div class="divider-line"></div>
+                                    <h3>
+                                        Pacientes a Captar
+                                    </h3>
+                                </a>
+                            </div> 
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="spb_icon_box col-sm-12">
+                    <div class="spb-asset-content">
+                        @*<a class="box-link" href="#" onclick="$('#Consulta').modal('show'); " target="_self"></a>*@
+                        <a class="box-link" href="@Url.Action("Consulta", "Home")" target="_self"></a>  @*href="@Url.Action("Consulta", "Autorizaciones")"*@
+                        <div class="sf-icon-box-content-wrap clearfix">
+                            <div class="sf-icon-box-inner-wrap clearfix">
+                                <div class="grid-icon-wrap clearfix">
+                                    <a href="#" target="_self" class="linked-icon">
+                                        <div id="sf-svg-4" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg design-outline_tablet-mobile " data-svg-src="http://uplift.swiftideas.com/wp-content/themes/uplift/images/svgs/design-outline_tablet-mobile.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                            <svg baseProfile="tiny" height="32px" version="1.1" viewBox="0 0 32 32" width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Guides__x26__Forms" /><g id="Icons"><path d="M24,23.543l-4.356-4.356c0.875-1.168,1.399-2.614,1.399-4.186c0-3.866-3.134-7-7-7s-7,3.134-7,7s3.134,7,7,7   c1.572,0,3.018-0.525,4.186-1.399l4.356,4.356L24,23.543z M9.043,15c0-2.757,2.243-5,5-5c2.757,0,5,2.243,5,5c0,2.757-2.243,5-5,5   C11.286,20,9.043,17.757,9.043,15z" /></g></svg>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="divider-line"></div>
+                                <h3>
+                                    Consulta
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="DiagnosticoModalCenter2" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="info-text"> Digite el Número de Afiliado o Cédula. </h4>
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedit" style="border:0;">
+                    <div class="x_content">
+                        <div class="tab-pane" id="account">
+
+                            <div class="row">
+                                <div class="col-sm-10 col-sm-offset-1">
+                                    <input name="numeroafiliado3" id="numeroafiliado3" type="number" maxlength="11" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-next btn-fill btn-success btn-wd" onclick="registroEncuentro();">Aceptar</a>
+                <a class="btn btn-default" onclick="$('#DiagnosticoModalCenter2').modal('hide')">Cerrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="DiagnosticoModalCenter3" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="info-text"> Digite el Número de Afiliado o Cédula. </h4>
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedit" style="border:0;">
+                    <div class="x_content">
+                        <div class="tab-pane" id="account">
+
+                            <div class="row">
+                                <div class="col-sm-10 col-sm-offset-1">
+                                    <input name="numeroafiliado4" id="numeroafiliado4" type="number" maxlength="11" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-next btn-fill btn-success btn-wd" onclick="seguimientoTelefonico();">Aceptar</a>
+                <a class="btn btn-default" onclick="$('#DiagnosticoModalCenter3').modal('hide')">Cerrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="RecetaModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="info-text"> Digite el Número de Afiliado o Cédula. </h4>
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedit" style="border:0;">
+                    <div class="x_content">
+                        <div class="tab-pane" id="account">
+
+                            <div class="row">
+                                <div class="col-sm-10 col-sm-offset-1">
+                                    <input name="numeroafiliadoReceta" id="numeroafiliadoReceta" type="number" maxlength="11" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-next btn-fill btn-success btn-wd" onclick="Receta();">Aceptar</a>
+                <a class="btn btn-default" onclick="$('#RecetaModal').modal('hide')">Cerrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="Consulta" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="info-text"> Consulta </h4>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="background:rgba(249, 246, 246, 0.5);">
+                    <div class="spb_icon_box_grid col-sm-12" data-columns="5" data-colour="dark">
+                        <div class="spb-asset-content">
+                            @*<div class="spb_icon_box col-sm-12">
+                                    <div class="spb-asset-content">
+                                        <a class="box-link" href="@Url.Action("Autorizar","Autorizaciones")" target="_self"></a>
+                                        <div class="sf-icon-box-content-wrap clearfix">
+                                            <div class="sf-icon-box-inner-wrap clearfix">
+                                                <div class="grid-icon-wrap clearfix">
+                                                    <a href="@Url.Action("Autorizar","Autorizaciones")" target="_self" class="linked-icon">
+                                                        <div id="sf-svg-1" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg emoticons-outline_like " data-svg-src="https://www.flaticon.com/premium-icon/icons/svg/315/315370.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                                            <svg enable-background="new 0 0 256 256" height="256px" id="Layer_1" version="1.1" viewBox="0 0 256 256" width="256px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M109.083,183.336c-1.521,0-3-0.542-4.166-1.541l-37.83-32.426c-2.683-2.301-2.994-6.341-0.694-9.025  c2.3-2.682,6.341-2.992,9.025-0.693l32.732,28.058l71.542-91.981c2.171-2.789,6.188-3.295,8.981-1.122  c2.789,2.17,3.292,6.191,1.122,8.981l-75.663,97.279c-1.075,1.382-2.667,2.263-4.41,2.438  C109.511,183.325,109.297,183.336,109.083,183.336z M256,128C256,57.42,198.58,0,128,0S0,57.42,0,128c0,70.58,57.42,128,128,128  S256,198.58,256,128z M243.2,128c0,63.521-51.679,115.2-115.2,115.2c-63.522,0-115.2-51.679-115.2-115.2  C12.8,64.478,64.478,12.8,128,12.8C191.521,12.8,243.2,64.478,243.2,128z" /></svg>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                                <div class="divider-line"></div>
+                                                <h3>
+                                                    Autorizar
+                                                </h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>*@
+                            @*<div class="spb_icon_box col-sm-12">
+                                    <div class="spb-asset-content">
+
+                                    </div>
+                                </div>*@
+                            <div class="spb_icon_box col-md-12">
+                                <div class="spb-asset-content">
+                                    @*<a class="box-link" onclick="$('#AutorizarModalCenter').modal('show'); $('#numeroafiliado').focus()" target="_self"></a>*@
+                                    <div class="sf-icon-box-content-wrap clearfix" style="width:200%">
+                                        <div class="sf-icon-box-inner-wrap clearfix">
+                                            <a href="@Url.Action("Consulta", "Autorizaciones")" target="_self" class="linked-icon ">
+                                                <div class="grid-icon-wrap clearfix">
+
+                                                    <div id="sf-svg-1" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg emoticons-outline_like " data-svg-src="https://www.flaticon.com/premium-icon/icons/svg/315/315370.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                                        <svg enable-background="new 0 0 256 256" height="256px" id="Layer_1" version="1.1" viewBox="0 0 256 256" width="256px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M109.083,183.336c-1.521,0-3-0.542-4.166-1.541l-37.83-32.426c-2.683-2.301-2.994-6.341-0.694-9.025  c2.3-2.682,6.341-2.992,9.025-0.693l32.732,28.058l71.542-91.981c2.171-2.789,6.188-3.295,8.981-1.122  c2.789,2.17,3.292,6.191,1.122,8.981l-75.663,97.279c-1.075,1.382-2.667,2.263-4.41,2.438  C109.511,183.325,109.297,183.336,109.083,183.336z M256,128C256,57.42,198.58,0,128,0S0,57.42,0,128c0,70.58,57.42,128,128,128  S256,198.58,256,128z M243.2,128c0,63.521-51.679,115.2-115.2,115.2c-63.522,0-115.2-51.679-115.2-115.2  C12.8,64.478,64.478,12.8,128,12.8C191.521,12.8,243.2,64.478,243.2,128z" /></svg>
+                                                    </div>
+
+                                                </div>
+                                                <div class="divider-line"></div>
+                                                <h3>
+                                                    Autorizaciones <br />
+
+                                                </h3>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="spb_icon_box col-sm-12">
+                                <div class="spb-asset-content">
+
+                                </div>
+                            </div>
+                            <div class="spb_icon_box col-sm-12">
+                                <div class="spb-asset-content">
+
+                                </div>
+                            </div>
+                            <div class="spb_icon_box col-sm-12">
+                                <div class="spb-asset-content">
+                                    @*<a class="box-link" href="#" onclick="$('#DiagnosticoModalCenter2').modal('show'); $('#numeroafiliado').focus()" target="_self"></a>*@
+                                    <div class="sf-icon-box-content-wrap clearfix" style="width:200%">
+                                        <div class="sf-icon-box-inner-wrap clearfix">
+                                            <a href="@Url.Action("ConsultaAfiliado","Autorizaciones")" target="_self" class="linked-icon">
+                                                <div class="grid-icon-wrap clearfix">
+
+                                                    <div id="sf-svg-2" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg sport-outline_user-run " data-svg-src="http://uplift.swiftideas.com/wp-content/themes/uplift/images/svgs/sport-outline_user-run.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                                        <svg height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /><circle cx="8.5" cy="7" fill="none" r="4" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /><polyline fill="none" points="17 11 19 13 23 9" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" /></svg>
+                                                    </div>
+
+                                                </div>
+                                                <div class="divider-line"></div>
+                                                <h3>
+                                                    Afiliados
+                                                </h3>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*<div class="spb_icon_box col-sm-12">
+                                    <div class="spb-asset-content">
+
+                                    </div>
+                                </div>*@
+                            @*<div class="spb_icon_box col-sm-12">
+                                    <div class="spb-asset-content">
+                                        <a class="box-link" href="@Url.Action("Consulta", "Autorizaciones")" target="_self"></a>
+                                        <div class="sf-icon-box-content-wrap clearfix">
+                                            <div class="sf-icon-box-inner-wrap clearfix">
+                                                <div class="grid-icon-wrap clearfix">
+                                                    <a href="#" target="_self" class="linked-icon">
+                                                        <div id="sf-svg-4" class="sf-svg-icon-holder sf-svg-icon-animate animation-disabled svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item svg-icon-picker-item outline-svg design-outline_tablet-mobile " data-svg-src="http://uplift.swiftideas.com/wp-content/themes/uplift/images/svgs/design-outline_tablet-mobile.svg" data-anim-type="delayed" data-path-timing="ease-in" data-anim-timing="ease-out" style="stroke: ;">
+                                                            <svg baseProfile="tiny" height="32px" version="1.1" viewBox="0 0 32 32" width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Guides__x26__Forms" /><g id="Icons"><path d="M24,23.543l-4.356-4.356c0.875-1.168,1.399-2.614,1.399-4.186c0-3.866-3.134-7-7-7s-7,3.134-7,7s3.134,7,7,7   c1.572,0,3.018-0.525,4.186-1.399l4.356,4.356L24,23.543z M9.043,15c0-2.757,2.243-5,5-5c2.757,0,5,2.243,5,5c0,2.757-2.243,5-5,5   C11.286,20,9.043,17.757,9.043,15z" /></g></svg>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                                <div class="divider-line"></div>
+                                                <h3>
+                                                    Consulta
+                                                </h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>*@
+                        </div>
+                    </div>
+                </div>
+                @*<div class="x_panel" id="formedit" style="border:0;">
+                        <div class="x_content">
+                            <div class="tab-pane" id="account">
+
+                                <div class="row">
+                                    <div class="col-sm-10 col-sm-offset-1">
+                                        <input name="numeroafiliado3" id="numeroafiliado3" type="number" maxlength="11" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>*@
+            </div>
+            <div class="modal-footer">
+                @*<a class="btn btn-next btn-fill btn-success btn-wd" onclick="registroEncuentro();">Aceptar</a>*@
+                <a class="btn btn-default" onclick="$('#Consulta').modal('hide')">Cerrar</a>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+<div class="modal fade" id="DiagnosticoModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="info-text"> Digite el Número de Afiliado o Cédula. </h4>
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedit" style="border:0;">
+                    <div class="x_content">
+                        <div class="tab-pane" id="account">
+
+                            <div class="row">
+                                <div class="col-sm-10 col-sm-offset-1">
+                                    <input name="numeroafiliado" id="numeroafiliado" type="number" maxlength="11" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-next btn-fill btn-success btn-wd" onclick="comprobarDerecho();">Aceptar</a>
+                <a class="btn btn-default" onclick="$('#DiagnosticoModalCenter').modal('hide')">Cerrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="AutorizarModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="info-text"> Digite el número de plástico o cédula</h4>
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedit" style="border:0;">
+                    <div class="x_content">
+                        <div class="tab-pane" id="account">
+
+                            <div class="row">
+                                <div class="col-sm-10 col-sm-offset-1">
+                                    <input name="numeroafiliado2" id="numeroafiliado2" type="number" maxlength="11" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-next btn-fill btn-success btn-wd" onclick="Autorizar();">Aceptar</a>
+                <a class="btn btn-default" onclick="$('#AutorizarModalCenter').modal('hide')">Cerrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade alert" id="exampleModalCenter2" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Seleccione el Prestador</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="x_panel" id="formedit" style="border:0;">
+                    <div class="x_content">
+                        <form>
+                            <div class="form-group">
+                                <label for="Prestador">Prestadores </label>
+                               
+                                @*  @Html.DropDownList("ddlPRESTADORES", TempData["ltPrestadoresPadres"] as List<SelectListItem>, new { @class = "form-control selectpicker show-tick", @data_live_search = "true" })*@
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-secondary" data-dismiss="modal">Close</a>
+                <a class="btn btn-primary" onclick="update()">Aceptar</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/HomeJS/Index.js"></script>

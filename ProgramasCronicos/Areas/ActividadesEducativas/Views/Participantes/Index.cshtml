@@ -1,0 +1,357 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    [data-id="ddlDiagnosticos"] {
+        /*background-color: #133461 !important;*/
+        background-color: #D81E05 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        /*background-color: #133461 !important;*/
+        background-color: #D81E05 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    .dataTables_filter {
+        text-align: right !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        vertical-align: middle !important;
+        font-size: 11px;
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+
+
+    /*.ui-autocomplete-input {
+      border: none;
+      font-size: 14px;
+
+      height: 24px;
+      margin-bottom: 5px;
+      padding-top: 2px;
+      border: 1px solid #DDD !important;
+      padding-top: 0px !important;
+      z-index: 1511;
+      position: relative;
+    }*/
+    .ui-menu .ui-menu-item a {
+        font-size: 12px;
+    }
+
+    .ui-autocomplete {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1510 !important;
+        float: left;
+        display: none;
+        min-width: 160px;
+        width: 160px;
+        padding: 4px 0;
+        margin: 2px 0 0 0;
+        list-style: none;
+        background-color: #ffffff;
+        border-color: #ccc;
+        border-color: rgba(0, 0, 0, 0.2);
+        border-style: solid;
+        border-width: 1px;
+        -webkit-border-radius: 2px;
+        -moz-border-radius: 2px;
+        border-radius: 2px;
+        -webkit-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -moz-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -webkit-background-clip: padding-box;
+        -moz-background-clip: padding;
+        background-clip: padding-box;
+        *border-right-width: 2px;
+        *border-bottom-width: 2px;
+    }
+
+    .ui-menu-item > a.ui-corner-all {
+        display: block;
+        padding: 3px 15px;
+        clear: both;
+        font-weight: normal;
+        line-height: 18px;
+        color: #555555;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .ui-state-hover, .ui-state-active {
+        color: #ffffff;
+        text-decoration: none;
+        background-color: #0088cc;
+        border-radius: 0px;
+        -webkit-border-radius: 0px;
+        -moz-border-radius: 0px;
+        background-image: none;
+    }
+
+    table.jambo_table thead {
+        background: #D81E05;
+        /*rgba(52,73,94,.94);*/
+        /*palic background: rgba(52,73,94,.94);*/
+        color: #ECF0F1;
+    }
+
+    .ocultar {
+        display: none;
+    }
+</style>
+<div class="right_col" role="main">
+    <div class="">
+        <div class="clearfix"></div>
+
+        <div class="row" style="background-color:white; margin-top: 50px;">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>Actividades <small>Participantes</small></h2>
+                        @*<ul class="nav navbar-right panel_toolbox">
+                            <li>
+                                <a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li>
+                                        <a href="#">Settings 1</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">Settings 2</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a class="close-link"><i class="fa fa-close"></i></a>
+                            </li>
+                        </ul>*@
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+
+                        <p class="text-muted font-13 m-b-30">
+                            Actividades Asignadas[Cargar y modificar]
+                        </p>
+                        @*@foreach (var item in Model) {
+                                @Html.DisplayTextFor(modelItem => item.Descripcion)
+                            }*@
+
+                        <table id="datatable-fixed-header" class="table table-striped datatable-buttons" style="cursor:pointer;width:100%">
+                            <thead>
+                                <tr>
+                                    <th>Evento</th>
+                                    <th>Tema</th>
+                                    <th>Fecha Actividad</th>
+                                    <th>Prestador</th>
+                                    <th>Programa</th>
+                                    <th>Charla</th>
+                                    <th>Estatus</th>
+                                    <th>Cant Registrados</th>
+                                    <th>Fecha Creacion</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // var handleDataTableButtons = function () {
+        //  cargaMenu();
+
+        var msg = '@TempData["Mensaje"]';
+        var errormsg = '@TempData["ErrorMensaje"]';
+
+        if (msg != '') {
+            new PNotify({
+                title: 'Perfecto!',
+                text: msg,
+                type: 'success'
+            });
+        }
+
+        if (errormsg != '') {
+            new PNotify({
+                title: 'Oh No!',
+                text: errormsg,
+                type: 'error'
+            });
+        }
+
+        DisplayProgressMessage();
+
+        var tables1 = $('#datatable-fixed-header').DataTable({
+            dom: "Bfrtip",
+            columnDefs: [{
+                "targets": 2,
+                "data": null,
+                "defaultContent": "<button>Click!</button>"
+            }],
+            language: {
+                "sProcessing": "Procesando...",
+                "sLengthMenu": "Mostrar _MENU_ registros",
+                "sZeroRecords": "No se encontraron resultados",
+                "sEmptyTable": "Ningún dato disponible en esta tabla",
+                "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                "sInfoPostFix": "",
+                "sSearch": "Buscar:",
+                "sUrl": "",
+                "sInfoThousands": ",",
+                "sLoadingRecords": "Cargando...",
+                "oPaginate": {
+                    "sFirst": "Primero",
+                    "sLast": "Último",
+                    "sNext": "Siguiente",
+                    "sPrevious": "Anterior"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                }
+            },
+            buttons: [
+                @*{
+                    text: "Nuevo Registro",
+                    className: "btn-sm",
+                    action: function (e, dt, node, config) {
+                        window.location.href = "@Url.Action("Create","Participantes")"
+                    }
+                },*@
+              {
+                  text: "<i class='fa fa-copy'></i> Copy",
+                  extend: "copy",
+                  className: "btn-sm"
+              },
+                    {
+                        text: "<i class='fa fa-file-excel-o'></i> Excel",
+                        extend: "csv",
+                        className: "btn-sm",
+                        title: 'Participates Actividad Educativa'
+                    },
+                    {
+                        text: "<i class='fa fa-file-excel-o'></i> Excel",
+                        extend: "excel",
+                        className: "btn-sm",
+                        title: 'Participates Actividad Educativa'
+                    },
+                    {
+                        text: "<i class='fa fa-file-pdf-o'></i> PDF",
+                        extend: "pdfHtml5",
+                        className: "btn-sm",
+                        title: 'Participates Actividad Educativa'
+                    },
+                    {
+                        text: "<i class='fa fa-print'></i> Print",
+                        extend: "print",
+                        className: "btn-sm",
+                        title: 'Participates Actividad Educativa'
+                    }
+            ],
+            select: true,
+            //   data: datas.rows,
+            initComplete: function () {
+                RemoveProgressMessage();
+            },
+            columns: [
+                { data: 'Id' },
+              { data: 'Tema' },
+              {
+                  data: 'FechaActividad', render: function (d) {
+                      return moment(d).format("DD/MM/YYYY");
+                  }
+              },
+              { data: 'Prestador' },
+              { data: 'Programa' },
+            { data: 'Charla' },
+    { data: 'Estatus' },
+    {data:'Cantidad'},
+{
+    data: 'FechaCreacion', render: function (d) {
+        return moment(d).format("DD/MM/YYYY");
+    }
+}
+            ],
+            "ajax": {
+                "url": "@Url.Action("loaddata", "Participantes")",
+                "type": "GET",
+                "dataSrc": ''
+            }
+        });
+
+        $('#datatable-fixed-header tbody').on('click', 'tr', function () {
+            var data = tables1.row(this).data();
+
+            window.location.href = "@Url.Action("validadata","Participantes")/" + data.Id;
+        });
+
+
+    });
+
+</script>
+

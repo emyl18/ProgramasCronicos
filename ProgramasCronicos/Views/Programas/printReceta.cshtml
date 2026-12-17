@@ -1,0 +1,341 @@
+﻿@model List<ProgramasCronicos.Models.Receta>
+@{
+    Layout = null;
+}
+
+<html>
+
+
+<head>
+    <title></title>
+   
+        <style>
+            body {font-size:12px;
+            }
+            .theader {
+                /*#D81E05 color mapfre     #123f75 color palic*/
+                background-color: #D81E05 !important;
+                border: 1px solid #D81E05;
+                color: white;
+                font-size: 13px;
+                font-family: Calibri;
+                font-weight: bold;
+            }
+
+            .theader tr {
+                width: 50px;
+            }
+
+            .tproperty {
+                font-weight: bold;
+            }
+
+            tbody tr td {
+                text-align: left;
+                font-size:12px;
+            }
+
+            table {
+                border: 1px solid black;
+            }
+
+            td {
+                /*padding-bottom:12px;*/
+            }
+
+            #detalles-coberturas {
+                border: 1px solid black;
+            }
+
+            #detalles-coberturas tbody {
+                font-size: 12px;
+            }
+
+
+            #detalles-coberturas thead tr th {
+                border-bottom: 1px dashed black;
+            }
+
+            #firmas ul li {
+                display: inline;
+                margin: 0px;
+                padding: 0px;
+            }
+
+            /*@@media print {
+                body {
+                    -webkit-print-color-adjust: exact;
+                }
+            }*/
+
+            @@media all {
+                div.saltopagina {
+                    display: none;
+                }
+}
+
+            @@media print {
+                 body {
+                    -webkit-print-color-adjust: exact;
+                }
+
+                div.saltopagina {
+                    display: block;
+                    page-break-before: always;
+                }
+            }
+        </style>
+    
+   
+        @*<style>
+
+            table, th, td {
+                font-size: 14px;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Times New Roman, Arial, Helvetica, sans-serif;
+                font-size: 12px;
+            }
+
+            #General {
+                position: relative;
+                float: left;
+                width: 20%;
+            }
+
+            .style1 {
+            }
+
+            .style2 {
+                width: 100%;
+            }
+
+            .style4 {
+            }
+
+            .style7 {
+                height: 21px;
+            }
+
+            .style8 {
+                width: 66px;
+                height: 21px;
+            }
+
+            .style9 {
+                width: 50px;
+                height: 21px;
+            }
+
+            .style10 {
+                width: 106px;
+            }
+
+            .style11 {
+                height: 26px;
+            }
+
+            .style12 {
+                height: 14px;
+            }
+
+            .style13 {
+                width: 7px;
+            }
+        </style>*@
+    
+</head>
+<body onload="javascript:window.print();">
+    @{int x = 0;
+       }
+    @foreach (var modelo in Model)
+    { int y = 0;
+    <div>
+        @*<div width="100%" style="padding-top:2px; border-radius:50%;width: 36px;height:36px;padding:8px;background: #fff;  text-align: center;">
+            <span style="float:right; font-size: 32px; font-family: Calibri;">                
+                <strong>#@(x + 1)</strong>
+            </span>
+        </div>*@
+        <div width="100%" style="padding-top:30px;">
+            @*<img src="@Url.Content("~/Content/logoabc2.png")" width="188" />*@
+            <img src="~/images/AF_MAPFRE_Salud ARS_Mapfre_Salud ARS Horizontal Positivo.PNG" width="314" style="margin-top:-30px; margin-bottom:-10px" />
+            <div style="float:right; padding: 0px; padding-right: 50px;">
+                <span style="float:left; font-weight:bold; font-size: 14px; font-family: Calibri">
+                    RECETA DE PROGRAMA
+                </span><br />
+                <span style="float:left; font-size: 13px; font-family: Calibri;">
+                    NÚMERO(S) RECETA(S):
+
+                    @foreach (var mo in Model)
+                    {
+                        <strong>@(mo.ID + y)/</strong>
+                        y++;
+                    }
+                </span><br />
+                <span style="float:left; font-size: 13px; font-family: Calibri;">
+                    FECHA CREACIÓN:
+                    <strong>@DateTime.Parse(modelo.Fecha.ToString()).ToString("dd/MM/yyyy")</strong>
+                </span>
+            </div>
+        </div>
+        <div width="100%" style="padding-top:15px">
+            <table width="100%">
+                <thead class="theader">
+                    <tr>
+                        <th colspan="4" align="left">DATOS DE LA RECETA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="tproperty">Nombre:</td>
+                        <td>@modelo.Afiliado</td>
+                        <td class="tproperty">Carné:</td>
+                        <td>@modelo.Plastico</td>
+                    </tr>
+                    <tr>
+                        <td class="tproperty">Cédula:</td>
+                        <td>@modelo.Cedula</td>
+                        <td class="tproperty">NSS:</td>
+                        <td>@modelo.NSS</td>
+                    </tr>
+                    <tr>
+                        <td class="tproperty">Edad:</td>
+                        <td>@modelo.edad</td>
+                        <td class="tproperty">Fecha inicio:</td>
+                        <td>@modelo.Fecha_inicio</td>
+                    </tr>
+                    <tr>
+                        <td class="tproperty">CAP/Centro:</td>
+                        <td style="width:60%" >@modelo.CAP</td>
+                        <td class="tproperty">Fecha fin:</td>
+                        <td>@modelo.Fecha_Fin</td>
+                    </tr>
+                    <tr>
+                        <td class="tproperty">Médico</td>
+                        <td colspan="3">@modelo.Usuario.ToUpper()</td>                        
+                    </tr>
+
+                    @*<tr class="theader">
+            <td colspan="2">DATOS DEL RECLAMANTE</td>
+            <td colspan="2">DATOS DEL REMITENTE</td>
+        </tr>*@
+                    @*<tr>
+            <td colspan="2">@Model.Header.nombre_reclamante</td>
+            <td colspan="2">@Model.Header.nombre_remitente</td>
+        </tr>*@
+
+                    <tr class="theader">
+                        <td colspan="4">DATOS DE LA INDICACIÓN MEDICA</td>
+                    </tr>
+                    @*@foreach (var dig in @Model.diagnosticos)
+        {
+        <tr>
+            <td class="tproperty">Diagnostico:</td>
+            <td colspan="3">@dig.Codigo - @dig.Descripcion</td>
+        </tr>
+        }*@
+                    <tr>
+                        <td colspan="4">
+                            <table id="detalles-coberturas" width="100%">
+                                <thead>
+                                    <tr style="font-size:12px">
+                                        @*<th style="width : 10%">Cobertura</th>*@
+                                        <th style="width : 45%">Medicamento</th>
+                                        <th style="width : 10%">Dosis</th>
+                                        <th style="width : 15%">Frecuencia</th>
+                                        <th style="width : 10%">Dias</th>
+
+                                        <th style="width : 20%">Fecha Vigencia</th>
+                                        @*<th style="width : 2%">%</th>*@
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var detalles in modelo.Detalle)
+                                    {
+
+                                        <tr>
+                                            @*<td>@detalles.MedicamentoId</td>*@
+                                            <td>@detalles.MedicamentoNombre</td>
+                                            <td style="text-align:center">@detalles.Dosis</td>
+                                            <td style="text-align:center">@detalles.FrecuenciaDesc</td>
+                                            <td style="text-align:center">@detalles.Dia</td>
+                                            <td style="text-align:center">@detalles.Fecha_vigencia</td>
+                                        </tr>
+                                    }
+
+
+                                    <tr>
+                                        <td colspan="8">
+                                            <div style="height:5px;width:100%"></div>
+                                        </td>
+                                    </tr>
+                                    @*<tr class="theader">
+                            <td colspan="8">
+                                <div style="height:12px;width:100%"></div>
+                            </td>
+                        </tr>*@
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="width:100%; text-align:justify; padding-top: 2px; font-family: Calibri; font-size: 14px;">
+            Esta Receta no es válida si ha excedido el período de vigencia y/o si no está debidamente sellada y firmada.
+        </div>
+
+        
+        <div style="width:100%; text-align:justify; padding-top: 2px; font-family: Calibri; font-size: 14px; margin-top:15px">
+            <strong>Comentario.: </strong>
+
+            @modelo.comentario
+        </div>
+
+        <div align="center" id="firmas" style="width:100%; padding-top: 80px; font-family: Calibri; font-size: 12px;">
+            <ul style="padding: 0px; margin-bottom: 3px;">
+                <li style="padding-right:30px;">
+                    <span>__________________________</span>
+                </li>
+                <li style="padding-left:30px;">
+                    <span>__________________________</span>
+                </li>
+            </ul>
+        </div>
+        <div align="center" id="firmas" style="width:100%; font-family: Calibri; font-size: 12px;">
+            <ul style="padding: 0px; margin-top: 1px">
+                <li style="padding-right:60px;">
+                    <span>Firma del Doctor</span>
+                </li>
+                <li style="padding-left:120px;">
+                    <span>Sello del Doctor</span>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+        {
+            if (x < Model.Count -1 )
+            {
+                @:<div class="saltopagina"></div>
+                x++;
+            }
+        }
+        @*@{
+            if (x < Model.Count)
+            {
+            @:<div class="saltopagina"></div>
+            x++;
+                }
+            }*@
+    }
+
+</body>
+</html>
+
+@{
+    TempData.Remove("printFactImage");
+}

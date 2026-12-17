@@ -1,0 +1,1084 @@
+﻿@model ProgramasCronicos.Models.Resultado
+@{
+    ViewBag.Title = "Registro Encuentro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/alertifyjs/alertify.min.css" rel="stylesheet" />
+<link href="~/Content/alertifyjs/themes/semantic.css" rel="stylesheet" />
+
+<style>
+    [data-id="ddlDiagnosticos"] {
+        background-color: #133461 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        background-color: #133461 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    .dataTables_filter {
+        text-align: left !important;
+    }
+
+    /*::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }*/
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        vertical-align: middle !important;
+        font-size: 11px;
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+
+    .ui-menu .ui-menu-item a {
+        font-size: 12px;
+    }
+
+    .ui-autocomplete {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1510 !important;
+        float: left;
+        display: none;
+        min-width: 160px;
+        width: 160px;
+        padding: 4px 0;
+        margin: 2px 0 0 0;
+        list-style: none;
+        background-color: #ffffff;
+        border-color: #ccc;
+        border-color: rgba(0, 0, 0, 0.2);
+        border-style: solid;
+        border-width: 1px;
+        -webkit-border-radius: 2px;
+        -moz-border-radius: 2px;
+        border-radius: 2px;
+        -webkit-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -moz-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -webkit-background-clip: padding-box;
+        -moz-background-clip: padding;
+        background-clip: padding-box;
+        *border-right-width: 2px;
+        *border-bottom-width: 2px;
+    }
+
+    .ui-menu-item > a.ui-corner-all {
+        display: block;
+        padding: 3px 15px;
+        clear: both;
+        font-weight: normal;
+        line-height: 18px;
+        color: #555555;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .ui-state-hover, .ui-state-active {
+        color: #ffffff;
+        text-decoration: none;
+        background-color: #0088cc;
+        border-radius: 0px;
+        -webkit-border-radius: 0px;
+        -moz-border-radius: 0px;
+        background-image: none;
+    }
+
+    table.jambo_table thead {
+        /*background: rgba(52,73,94,94);*/
+        background: #D81E05;
+        color: #ECF0F1;
+    }
+
+    .contenedor {
+        width: 90px;
+        height: 240px;
+        position: absolute;
+        right: 0px;
+        bottom: 0px;
+    }
+
+    .botonF1 {
+        width: 60px;
+        height: 60px;
+        border-radius: 100%;
+        background: #F44336;
+        right: 0;
+        bottom: 0;
+        position: absolute;
+        margin-right: 16px;
+        margin-bottom: 16px;
+        border: none;
+        outline: none;
+        color: #FFF;
+        font-size: 36px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+        transition: .3s;
+    }
+
+    .ui-timepicker-table td a {
+        width: 25px !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        width: 1px;
+        border-radius: 1px;
+    }
+
+    .timeline-bubble-pendiente {
+        background-color: yellow !important;
+    }
+
+    .ocultar {
+        display: none !important
+    }
+
+
+    /*#divRegEncuentro .modal-body, #divPluripatologico .modal-body {
+        max-height: calc(100vh - 210px);
+        overflow-y: auto;
+    }*/
+    /*#divRegEncuentro .modal-body .tab-content, #divPluripatologico .modal-body .tab-content {
+        max-height: calc(100vh - 210px);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }*/
+</style>
+@*<script src="~/Scripts/bootstrap.js"></script>*@
+<link href="~/Content/timeline.style.css" rel="stylesheet" />
+
+<link href="~/jquery-ui-1.12.1.custom/jquery-ui.min.css" rel="stylesheet" />
+<link href="~/jquery-ui-1.12.1.custom/jquery-ui.theme.min.css" rel="stylesheet" />
+<link href="~/jquery-ui-1.12.1.custom/jquery-ui.structure.min.css" rel="stylesheet" />
+<link href="~/assets/css/pretty-checkbox.min.css" rel="stylesheet" />
+<link href="~/assets/css/jquery.ui.timepicker.css" rel="stylesheet" />
+<link href="~/bootstrap-select-1.12.4/dist/css/bootstrap-select.min.css" rel="stylesheet" />
+
+<div>
+    <input type="hidden" value="@Model.CdPerson" id="cdperson" />
+    <input type="hidden" value="@Model.Pluripatologico" id="pluripatologico" />
+    <input type="hidden" value="@Model.Requiere_reclamacion" id="requiereReclamacion" />
+    <input type="hidden" value="@Model.CodigoRespuesta" id="codigoRespuesta" />
+
+    <div class="row shadow " style="background-color:white;padding-top: 15px;height: 95%;padding-bottom: 35px;max-height: 83vh;">
+
+        <div class="col-md-12 col-xs-12 col-lg-12">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h3>Seguimiento Telefónico</h3>
+
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content form-group-sm" style="height:100%;max-height: calc(100vh - 290px);overflow-y: auto;">
+                            <div class="col-md-3 col-sm-3 col-xs-12 profile_left ">
+                                <div class="profile_img">
+                                    <div id="crop-avatar">
+                                        @if (Model.imagen != null && Model.imagen != "")
+                                        {
+                                            <img class="img-responsive avatar-view" src="data:image/jpeg;base64,@Model.imagen" alt="Avatar" id="Img2" title="Afiliado">
+                                        }
+                                        else
+                                        {
+                                            <img class="img-responsive avatar-view" src="@Url.Content("~/assets/img/default-avatar.png")" alt="Avatar" id="Img2" title="Afiliado">
+                                        }
+                                    </div>
+                                </div>
+                                <ul class="list-unstyled user_data">
+                                    <li>
+                                        <h5 class="wizard-title">@Model.PrimerNombre @Model.SegundoNombre @Model.PrimerApellido @Model.SegundoApellido</h5>
+                                    </li>
+                                    <li>
+                                        <hr style="margin-top:8px; border-color:#d0caca">
+                                    </li>
+                                    <li>
+                                        @if (Model.CodigoRespuesta != "0")
+                                        {
+
+                                            <div class="alert alert-danger"><strong>@Model.DescripcionRespuesta .</strong> @*<input type="button" class="btn btn-default rightFloated" onclick="$('#DiagnosticoModalCenter').modal('show');" value="Nueva consulta" />*@</div>
+
+                                        }
+                                        else
+                                        {
+                                            if (Model.perteneceOtroPSS == "S")
+                                            {
+                                                <div class="alert alert-danger"><strong>El Afiliado está asignado a otro Prestador. Llamar a Audio Doctor 809-381-5000 opción 5. </strong> @*<input type="button" class="btn btn-default rightFloated" onclick="$('#DiagnosticoModalCenter').modal('show');" value="Nueva consulta" />*@</div>
+                                            }
+                                            else if (Model.Programas == null || Model.Programas.Count == 0)
+                                            {
+                                                <div class="alert alert-danger"><strong>El Afiliado no tiene programas disponibles. @*<input type="button" class="btn btn-default rightFloated" onclick="$('#DiagnosticoModalCenter').modal('show');" value="Nueva consulta" />*@</strong></div>
+                                            }
+                                            else
+                                            {
+                                                <div class="alert alert-success"><strong>El Afiliado tiene derecho al programa.</strong></div>
+                                            }
+                                        }
+                                    </li>
+                                    <li>
+                                        <hr style="margin-top:8px; border-color:#d0caca">
+                                    </li>
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Tipo Identificación </small><label id="txtcedula2">@Model.TipoIdentificacion</label>
+                                    </li>
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Identificación </small><label id="txtcedula2" data-cedula>@Model.Identificacion</label>
+                                    </li>
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Sexo </small><label id="txtsexo2">@Model.Sexo</label>
+                                    </li>
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Edad </small><label id="txttipo2">@Model.Edad</label>
+                                    </li>
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Plástico </small><label id="lbafiliado">@Model.NumeroPlastico</label>
+                                    </li>
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Registrado en APP </small><label id="lbafiliado">@Model.registradoAPP</label>
+                                    </li>
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Periodo </small><label id="lbafiliado">@Model.Periodo</label>
+                                    </li>
+                                    @if (Model.Pluripatologico != null && Model.Pluripatologico == "S")
+                                    {
+                                        <li>
+                                            <hr style="margin-top:8px; border-color:#d0caca">
+                                        </li>
+                                        <li>
+                                            <i class="fa fa-dot-circle-o user-profile-icon"></i> <label>Pluripatológico</label>
+                                        </li>
+                                    }
+                                    @if (Model.Paliativo != null && Model.Paliativo != null) //si tiene datos entonces es paliativo
+                                    {
+                                        <li>
+                                            <hr style="margin-top:8px; border-color:#d0caca">
+                                        </li>
+                                        <li>
+                                            <i class="fa fa-dot-circle-o user-profile-icon"></i> <label>Cuidados Paliativos</label>
+                                        </li>
+                                    }
+
+                                </ul>
+                                <br>
+                            </div>
+
+                            <div class="col-md-9 col-sm-9 col-xs-12" style="width: 82%;">
+
+                                @if (Model.CodigoRespuesta == "0" && Model.ProgramasAsignados != null && Model.ProgramasAsignados.Count > 0)
+                                {
+                                    <div class="profile_title" style="padding: 0px">
+                                        <div class="col-md-12">
+                                            <h5 style="display: inline-block; margin-top: 20px;">
+                                                <i class="fa fa-align-justify"></i>
+                                                Seguimiento Telefónico:
+                                            </h5>
+                                            <div class="input-group" style="width: 200px; float:right; margin-top: 13.9px;">
+                                                <select class="years-encuentro form-control">
+                                                    @for (var x = 1980; x <= DateTime.Now.Year; x++)
+                                                    {
+                                                        if (x == DateTime.Now.Year)
+                                                        {
+                                                            <option selected value="@x">@x</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@x">@x</option>
+                                                        }
+                                                    }
+                                                </select>
+                                                <span class="input-group-btn">
+                                                    <button id="consultar-encuentro" class="btn btn-primary">Consultar</button>
+
+                                                </span>
+                                            </div>
+                                            <div class="form-group">
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row" style="margin-bottom:15px; height: 100px; text-align: center">
+                                        <div class="timeline-container">
+                                            @for (var i = 1; i < 13; i++)
+                                            {
+
+                                                <div data-month="@i" date-month-name="@System.Globalization.CultureInfo.GetCultureInfo("es-ES").DateTimeFormat.GetMonthName(i).ToUpper()" class="timeline-bubble">
+                                                    <span>@System.Globalization.CultureInfo.GetCultureInfo("es-ES").DateTimeFormat.GetAbbreviatedMonthName(i).ToUpper()</span>
+                                                </div>
+                                                if (i < 12)
+                                                {
+                                                    <div class="timeline-pipe"></div>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                }
+
+                                <div class="profile_title" style="padding: 0px">
+                                    <div class="col-md-7">
+                                        <h5><i class="fa fa-align-justify"></i> Programas asignados</h5>
+                                    </div>
+                                </div>
+                                <!-- start of user-activity-graph -->
+                                <div class="row" style="margin-bottom:15px">
+                                    <div class="col-sm-10 col-sm-offset-1" style="width:100%; margin-left:auto;">
+                                        <div class="form-group label-floating">
+                                            <table id="datatable-fixed-header" class="table table-striped jambo_table bulk_action" style="width:100%; margin-top:30px">
+                                                <thead>
+                                                    <tr class="headings">
+                                                        <th class="column-title">Programa</th>
+                                                        <th scope="col" class="column-title">Fecha Desde</th>
+                                                        <th scope="col" class="column-title">Fecha Hasta</th>
+                                                        <th scope="col" class="column-title">Estatus</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @if (Model.ProgramasAsignados != null && Model.ProgramasAsignados.Count > 0)
+                                                    {
+                                                        foreach (var program in Model.ProgramasAsignados)
+                                                        {
+                                                            <tr>
+                                                                <td>@program.DescripcionPrograma</td>
+                                                                <td>@program.FechaDesde</td>
+                                                                <td>@program.FechaHasta</td>
+                                                                <td>@program.Estatus</td>
+                                                            </tr>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        <tr>
+                                                            <td colspan="4">No está registrado en ningún programa.</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <hr style="margin-top:8px; border-color:#d0caca">
+                                @if (Model.Pluripatologico != null && Model.Pluripatologico == "S" && Model.ProgramasAsignados != null && Model.ProgramasAsignados.Where(p => p.Pluripatologico == "S").Count() > 0)
+                                {
+                                    <div class="profile_title" style="padding: 0px">
+                                        <div class="col-md-7">
+                                            <h5>
+                                                <i class="fa fa-align-justify"></i> Diagnósticos
+
+                                                <button class="btn btn-sm " title="Agregar Diagnósticos" onclick="$('#DiagnosticoModalCenter').modal()"> + </button>
+
+                                            </h5>
+                                        </div>
+                                    </div>
+                                    <!-- start of user-activity-graph -->
+                                    <div class="row" style="margin-bottom:15px">
+                                        <div class="col-sm-10 col-sm-offset-1" style="width:100%; margin-left:auto;">
+                                            <div class="form-group label-floating">
+                                                <table id="datatable-fixed-header" class="table table-striped jambo_table bulk_action" style="width:100%; margin-top:30px">
+                                                    <thead>
+                                                        <tr class="headings">
+                                                            <th colspan="2" class="column-title">Diagnósticos</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @if (Model.Diagnosticos != null && Model.Diagnosticos.Count > 0)
+                                                        {
+                                                            foreach (var Diagnosticos in Model.Diagnosticos)
+                                                            {
+                                                                <tr>
+                                                                    <td>@Diagnosticos.codigo - @Diagnosticos.descripcion</td>
+                                                                    <td style="width:10px"><a class="del" href="javascript:void(0)" onclick="ConfirmAnularRegistro('@Diagnosticos.codigo')" title="Eliminar"><i class="fa fa-trash" style="font-size: small;"></i></a></td>
+                                                                </tr>
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            <tr>
+                                                                <td colspan="2">No tiene diagnósticos.</td>
+                                                            </tr>
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr style="margin-top:8px; border-color:#d0caca">
+                                }
+                                @if (Model.Pluripatologico == null || Model.Pluripatologico == "N")
+                                {
+                                    <div class="profile_title" style="padding: 0px">
+                                        <div class="col-md-7">
+                                            <h5><i class="fa fa-align-justify"></i> Pre-existencia</h5>
+                                        </div>
+                                    </div>
+                                    <!-- start of user-activity-graph -->
+                                    <div class="row" style="margin-bottom:15px">
+                                        <div class="col-sm-10 col-sm-offset-1" style="width:100%; margin-left:auto;">
+                                            <div class="form-group label-floating">
+                                                <table id="datatable-fixed-header" class="table table-striped jambo_table bulk_action" style="width:100%; margin-top:30px">
+                                                    <thead>
+                                                        <tr>
+                                                            <th scope="col">Pre-existencia</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @if (Model.Preexistencias != null && Model.Preexistencias.Count > 0)
+                                                        {
+                                                            foreach (var pre in Model.Preexistencias)
+                                                            {
+                                                                <tr>
+                                                                    <td>@pre</td>
+                                                                </tr>
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            <tr><td colspan="4"> No tiene Pre-existencia. </td></tr>
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                        </div>
+                        <div class="footer">
+                            @if (1 == 2 && Model.CodigoRespuesta == "0")
+                            {
+
+                                if (Model.ProgramasAsignados != null && Model.ProgramasAsignados.Count > 0)
+                                {
+                                    <div>
+                                        <input type="button" class="btn btn-success" value="Autorizar" onclick="autorizar();" />
+                                        <input type="button" class="btn btn-default" value="Cambiar Programa" onclick="$('#ProgramasModalCenter').modal('show');" />
+                                    </div>
+                                }
+                                else
+                                {
+
+                                    if (Model.perteneceOtroPSS != "S" && Model.Programas != null && Model.Programas.Count > 0)
+                                    {
+                                        <div>
+                                            <input type="button" class="btn btn-default" value="Asignar Programa" onclick="$('#ProgramasModalCenter').modal('show');" />
+                                        </div>
+                                    }
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contenedor">
+            <button class="botonF1" onclick="$('#NuevoModalCenter').modal('show');" title="Nueva Consulta">
+                <span>+</span>
+            </button>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="DiagnosticoModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="x_panel" id="formedit" style="border:0;">
+                        <div class="x_content">
+                            <div class="tab-pane" id="account">
+                                <h4 class="info-text"> Seleccione los Diagnósticos.</h4>
+                                <div class="row">
+                                    <div class="col-sm-10 col-sm-offset-1">
+                                        @Html.DropDownList("ddlDiagnosticos2", TempData["ltDiagnosticos"] as List<SelectListItem>, new { @class = "form-control selectpicker show-tick", data_size = "10", data_dropup_auto = "false" })
+                                    </div>
+
+                                    <div class="col-sm-10 col-sm-offset-1">
+                                        <table id="tb_Dignosticos" class="table table-striped datatable-buttons compact" style="width:100%">
+                                            <thead>
+                                                <tr><th colspan="2">Diagnosticos</th></tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-next btn-fill btn-success btn-wd" onclick="Dprocesar(); ">Aceptar</a>
+                    <a class="btn btn-default" style="margin-bottom: 10px;" onclick="$('#DiagnosticoModalCenter').modal('hide')">Cerrar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Programas != null && Model.Programas.Count > 0)
+    {
+        <div class="modal fade" id="ProgramasModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="info-text"> Seleccione el programa. </h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="x_panel" id="formedit" style="border:0;">
+                            <div class="x_content">
+                                <div class="tab-pane" id="account">
+                                    <div class="row">
+                                        <div class="col-sm-10 col-sm-offset-1">
+                                            <select class="form-control" id="ddlprogramas">
+                                                @foreach (var p in Model.Programas)
+                                                {
+                                                    <option value="@p.CodigoPrograma">@p.DescripcionPrograma</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <a class="btn btn-next btn-fill btn-success btn-wd" onclick="asignarPrograma();">Aceptar</a>
+                        <a class="btn btn-default" onclick="$('#ProgramasModalCenter').modal('hide')">Cerrar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="modal fade" id="NuevoModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="info-text"> Digite el número de plástico o cédula </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="x_panel" id="formedit" style="border:0;">
+                        <div class="x_content">
+                            <div class="tab-pane" id="account">
+
+                                <div class="row">
+                                    <div class="col-sm-10 col-sm-offset-1">
+                                        <input name="numeroafiliado" id="numeroafiliado" type="number" maxlength="11" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-next btn-fill btn-success btn-wd" onclick="comprobarDerecho();">Aceptar</a>
+                    <a class="btn btn-default" onclick="$('#NuevoModalCenter').modal('hide')">Cerrar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="digModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="info-text"> Digite el motivo </h4>
+                    <input type="hidden" id="hdig" />
+                </div>
+                <div class="modal-body">
+                    <div class="x_panel" id="formedit" style="border:0;">
+                        <div class="x_content">
+                            <div class="tab-pane" id="account">
+
+                                <div class="row">
+                                    <div class="col-sm-10 col-sm-offset-1">
+                                        <input name="numeroafiliado" id="motivoDiagnostico" type="text" maxlength="100" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-next btn-fill btn-success btn-wd" onclick="anularRegistro();">Eliminar</a>
+                    <a class="btn btn-default" onclick="$('#DiagnosticoModalCenter').modal('hide')">Cerrar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="divRegistroEncuentro" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Crear Seguimiento Telefónico</h4>
+                </div>
+                <div class="modal-body">
+                    <p><b>Seleccionar un tipo de registro:</b></p><br />
+                    <form id="formRegistrosEncuentro">
+                        <div class="radio">
+                            @if (Model.Pluripatologico == "S")
+                            {
+
+                                <label>
+                                    <input class="pluripatologico-option" type="radio" name="registroEncuentroOption" id="HTADM-radioBtn" data-tipo-registro="Pluripatologico" value="Pluripatologico" checked>
+                                    <b style="padding-left: 5px;">Pluripatológico</b><br />
+                                </label>
+                                <select class="medico-select-reg form-control selectpicker" title="Seleccione la Especialidad...">
+                                    @*<option value="CIRUGIA_CARDIOVASCULAR">CIRUG&Iacute;A CARDIOVASCULAR</option>
+                                        <option value="CARDIOLOGIA">CARDIOLOG&Iacute;A</option>
+                                        <option value="CIRUGIA_GENERAL">CIRUG&Iacute;A GENERAL</option>
+                                        <option value="DERMATOLOGIA">DERMATOLOG&Iacute;A</option>
+                                        <option value="ENDOCRINOLOGIA">ENDOCRINOLOG&Iacute;A</option>
+                                        <option value="GASTROENTEROLOGIA">GASTROENTEROLOG&Iacute;A</option>
+                                        <option value="GINECO_OBSTETRICIA">GINECO OBSTETRICIA</option>
+                                        <option value="GERIATRICA">GERI&Aacute;TRICA</option>
+                                        <option value="HEMATOLOGIA">HEMATOLOG&Iacute;A</option>
+                                        <option value="INFECTOLOGIA">INFECTOLOG&Iacute;A</option>*@
+                                    <option selected="selected" value="MEDICINA_INTERNA">MEDICINA INTERNA</option>
+                                    @*<option value="NEFROLOGIA">NEFROLOG&Iacute;A</option>
+                                        <option value="NEUMOLOGIA">NEUMOLOG&Iacute;A</option>
+                                        <option value="NEUROCIRUGIA">NEUROCIRUG&Iacute;A</option>
+                                        <option value="NEUROLOGIA">NEUROLOG&Iacute;A</option>
+                                        <option value="OFTALMOLOGIA">OFTALMOLOG&Iacute;A</option>
+                                        <option value="ORTOPEDIA">ORTOPEDIA</option>
+                                        <option value="OTORRINOLARINGOLOGIA">OTORRINOLARINGOLOG&Iacute;A</option>
+                                        <option value="REUMATOLOGIA">REUMATOLOG&Iacute;A</option>
+                                        <option value="UROLOGIA">UROLOG&Iacute;A</option>
+                                        <option value="CIRUGIA_MAXILO_FACIAL">CIRUG&Iacute;A MAXILO FACIAL</option>
+                                        <option value="PREVENTIVA_PIE_DIABETICO">PREVENTIVA PIE DIAB&Eacute;TICO</option>
+                                        <option value="PSICOLOGA_CLINICA">PSICOLOG&Iacute;A CL&Iacute;NICA</option>
+                                        <option value="REHABILITACION">REHABILITACI&Oacute;N</option>
+                                        <option value="DIABETOLOGIA">DIABETOLOG&Iacute;A</option>
+                                        <option value="CIRUGIA_GENERAL_Y_COLOPROCTOLOGIA">CIRUG&Iacute;A GENERAL Y COLOPROCTOLOG&Iacute;A</option>
+                                        <option value="CIRUGIA_VASCULAR_PERIFERICA">CIRUG&Iacute;A VASCULAR PERIF&Eacute;RICA</option>
+                                        <option value="ALERGIA_E_INMUNOLOGIA">ALERGIA E INMUNOLOG&Iacute;A</option>
+                                        <option value="CIRUGIA_DE_TORAX">CIRUG&Iacute;A DE T&Oacute;RAX</option>
+                                        <option value="AUDIOLOGIA">AUDIOLOG&Iacute;A</option>
+                                        <option value="CARDIOLOGIA_Y_HEMODINAMIA">CARDIOLOG&Iacute;A Y HEMODINAMIA</option>
+                                        <option value="PODIATRIA">PODIATR&Iacute;A</option>
+                                        <option value="NUTRICION">NUTRICI&Oacute;N</option>*@
+                                </select>
+                            }
+                            else
+                            {
+
+
+                                string codigoProgramaAsignado = null;
+                                if (Model.ProgramasAsignados.Count > 0)
+                                {
+                                    codigoProgramaAsignado = Model.ProgramasAsignados[0].CodigoPrograma;
+                                }
+
+                                switch (codigoProgramaAsignado)
+                                {
+
+                                    case "61":
+                                        <select class="medico-select-reg form-control selectpicker" title="Seleccione la Especialidad..." style="margin-bottom: 0px !important;">
+
+                                            <option value="NEFROLOGIA">NEFROLOG&Iacute;A</option>
+
+                                        </select>
+                                        break;
+                                    default:
+                                        if (Model.Paliativo == null)
+                                        {<select class="medico-select-reg form-control selectpicker" title="Seleccione la Especialidad..." style="margin-bottom: 0px !important;">
+                                                <option value="MEDICINA_INTERNA">MEDICINA INTERNA</option>
+                                                <option value="MEDICO_FAMILIAR">M&Eacute;DICO FAMILIAR</option>
+                                                <option value="CARDIOLOGO">CARDI&Oacute;LOGO</option>
+                                                <option value="ENDOCRINOLOGO">ENDOCRIN&Oacute;LOGO</option>
+                                                <option value="PSICOLOGO">PSIC&Oacute;LOGO</option>
+                                                <option value="NUTRICIONISTA">NUTRICIONISTA</option>
+                                                <option value="NEFROLOGIA">NEFROLOG&Iacute;A</option>
+                                                <option value="P&P">ACTIVIDAD PROMOCI&Oacute;N Y PREVENCI&Oacute;N</option>
+                                                @*<option value="MEDICO_GENERAL">M&Eacute;DICO GENERAL</option>
+                                                    <option value="MEDICO_FAMILIAR">M&Eacute;DICO FAMILIAR</option>
+                                                    <option value="NEFROLOGIA">NEFROLOG&Iacute;A</option>
+                                                    <option value="NUTRICIONISTA">NUTRICIONISTA</option>
+                                                    <option value="OFTALMOLOGO">OFTALM&Oacute;LOGO</option>
+                                                    <option value="PSICOLOGO">PSIC&Oacute;LOGO</option>
+                                                    <option value="MEDICO_DIABETOLOGO">M&Eacute;DICO DIABET&Oacute;LOGO</option>
+                                                    <option value="CARDIOLOGO">CARDI&Oacute;LOGO</option>
+                                                    <option value="ODONTOLOGO">ODONT&Oacute;LOGO</option>
+                                                    <option value="FSF">FORMULACIONES/SEGUIMIENTO FARMACOL&Oacute;GICO</option>
+                                                    <option value="LABORATORIOS">LABORATORIOS</option>
+                                                    <option value="TRABAJADORA_SOCIAL">TRABAJADORA SOCIAL</option>
+                                                    <option value="COORDINADOR_ASISTENCIAL">COORDINADOR ASISTENCIAL</option>
+                                                    <option value="ENDOCRINOLOGO">ENDOCRIN&Oacute;LOGO</option>*@
+                                                @*@if (Model.CodigoPre == "8275980")
+                                                    {
+                                                    <option value="SEGUIMIENTO_TELEFONICO">SEGUIMIENTO TELEFONICO</option>
+                                                    }*@
+                                            </select>
+                                        }
+
+
+                                        break;
+
+
+                                }
+
+                            }
+                            @if (Model.Paliativo != null) // si tiene datos es paliativo
+                            {
+
+                                <label>
+                                    <input class="pluripatologico-option" type="radio" name="registroEncuentroOption" id="HTADM-radioBtn" data-tipo-registro="Paliativo" value="Paliativo" checked>
+                                    <b style="padding-left: 5px;">Paliativo</b><br />
+                                </label>
+                                <select class="medico-select-reg form-control selectpicker" id="ddlespecialidadPaliativo" title="Seleccione la Especialidad...">
+
+                                    <option value="MEDICO">MEDICO</option>
+                                    <option value="CONSEJERO_ESPIRITUAL">CONSEJERO ESPIRITUAL</option>
+                                    <option value="ENFERMERIA">ENFERMERIA</option>
+                                    <option value="PSICOLOGO">PSIC&Oacute;LOGO</option>
+                                    <option value="TRABAJADOR_SOCIAL">TRABAJADOR SOCIAL</option>
+                                    <option value="OTRAS">OTRAS</option>
+
+
+
+                                </select>
+                            }
+
+                        </div>
+                        @if ((Model.Pluripatologico == "N" | Model.Pluripatologico == "") && Model.ProgramasAsignados.Count > 0)
+                        {
+
+                            string codigoProgramaAsignado = null;
+                            if (Model.ProgramasAsignados.Count > 0)
+                            {
+                                codigoProgramaAsignado = Model.ProgramasAsignados[0].CodigoPrograma;
+                            }
+
+                            switch (codigoProgramaAsignado)
+                            {
+                                case "39":
+                                case "30":
+                                case "42":
+                                    <div class="radio">
+                                        <label>
+                                            <input type="radio" name="registroEncuentroOption" id="HTA-radioBtn" data-tipo-registro="HTA" value="Hipertension_Arterial">
+                                            <b>HTA</b><br />
+                                            <span style="padding-left: 5px;">Hipertensión Arterial(HTA)</span>
+                                        </label>
+                                    </div>
+                                    break;
+
+
+                                case "31":
+                                case "40":
+                                case "43":
+                                    <div class="radio">
+                                        <label>
+                                            @*<input type="radio" name="registroEncuentroOption" id="DM-radioBtn" value="#divDiabetesMellitus" checked>*@
+                                            <input type="radio" name="registroEncuentroOption" id="DM-radioBtn" data-tipo-registro="Diabetes Mellitus" value="Diabetes_Mellitus">
+
+                                            <b>Diabetes Mellitus</b><br />
+                                            <span style="padding-left: 5px;">Diabetes Mellitus (DM)</span>
+                                        </label>
+                                    </div>
+                                    break;
+
+                                case "32":
+                                case "41":
+                                case "44":
+
+                                    <div class="radio">
+                                        <label>
+                                            <input type="radio" name="registroEncuentroOption" id="HTADM-radioBtn" data-tipo-registro="HTA/DM" value="Hipertension_Arterial_Diabetes">
+                                            <b>HTA/DM</b><br />
+                                            <span style="padding-left: 5px;">Hipertension Arterial Con Diabetes Mellitus</span>
+                                        </label>
+                                    </div>
+                                    break;
+
+                                case "61":
+
+                                    <div class="radio">
+                                        <label>
+                                            <input type="radio" name="registroEncuentroOption" id="Dialisis-radioBtn" data-tipo-registro="ERC/Diálisis" value="Enfermadad_Renal_en_Diálisis">
+                                            <b>ERC/Diálisis</b><br />
+                                            <span style="padding-left: 5px;">Enfermadad Renal en Diálisis</span>
+                                        </label>
+                                    </div>
+                                    break;
+
+                                default:
+                                    break;
+                            }
+
+                            if (Model.ProgramasAsignados.Count(x => x.DescripcionPrograma.Contains("RENAL") && x.DescripcionPrograma.Contains("CRONICA")) > 0)
+                            {
+                                <div class="radio">
+                                    <label>
+                                        <input type="radio" name="registroEncuentroOption" id="ERC-radioBtn" data-tipo-registro="Enfermedad Renal Crónica" value="Enfermedad_Renal">
+                                        <b>Enfermedad Renal Crónica</b><br />
+                                        <span style="padding-left: 5px;">Enfermedad Renal Crónica</span>
+                                    </label>
+                                </div>
+                            }
+                        }
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" onclick="$('#DiagnosticoModalCenter').modal('hide')">Cancelar</button>
+                    <button id="registroEncuentroBtn" type="button" class="btn btn-primary">Crear</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+
+    <div id="divCargaRegistroEncuento" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Crear Seguimiento Telefónico</h4>
+                </div>
+                <div class="modal-body">
+                    <form id="formRegistrosEncuentro">
+                        @*<div>
+                                <button onclick="void(0)" class="nuevo-registro-encuentro form-control"><b>Nuevo Registro Encuentro</b></button>
+                                <button onclick="void(0)" class="carga-registro-encuentro form-control"><b>Cargar Registro Encuentro</b></button>
+                            </div>*@
+                        <div class="radio">
+                            @if (Model.Paliativo != null) // si tiene datos es paliativo
+                            {
+
+                                <label>
+                                    <input class="pluripatologico-option" type="radio" name="registroEncuentroOption" id="HTADM-radioBtn" data-tipo-registro="Paliativo" value="Paliativo" checked>
+                                    <b style="padding-left: 5px;">Paliativo</b><br />
+                                </label>
+                                <select class="medico-select-reg form-control selectpicker" id="ddlespecialidad" title="Seleccione la Especialidad...">
+
+                                    <option value="MEDICO">MEDICO</option>
+                                    <option value="CONSEJERO_ESPIRITUAL">CONSEJERO ESPIRITUAL</option>
+                                    <option value="ENFERMERIA">ENFERMERIA</option>
+                                    <option value="PSICOLOGO">PSIC&Oacute;LOGO</option>
+                                    <option value="TRABAJADOR_SOCIAL">TRABAJADOR SOCIAL</option>
+                                    <option value="OTRAS">OTRAS</option>
+
+
+
+                                </select>
+                                <span class="input-group-btn">
+                                    <button id="consultar-pluripatologico" class="btn btn-primary" style="margin-bottom: 15px;">Nuevo</button>
+                                </span>
+
+
+                            }
+
+
+
+                            @if (Model.Pluripatologico == "S")
+                            {
+                                <b>Pluripatológico</b><br />
+                                <div class="input-group">
+                                    <select class="carga-select-reg form-control selectpicker" title="Seleccione la Especialidad..." style="margin-bottom: 0px !important;">
+                                        @*<option value="CIRUGIA_CARDIOVASCULAR">CIRUG&Iacute;A CARDIOVASCULAR</option>
+                                            <option value="CARDIOLOGIA">CARDIOLOG&Iacute;A</option>
+                                            <option value="CIRUGIA_GENERAL">CIRUG&Iacute;A GENERAL</option>
+                                            <option value="DERMATOLOGIA">DERMATOLOG&Iacute;A</option>
+                                            <option value="ENDOCRINOLOGIA">ENDOCRINOLOG&Iacute;A</option>
+                                            <option value="GASTROENTEROLOGIA">GASTROENTEROLOG&Iacute;A</option>
+                                            <option value="GINECO_OBSTETRICIA">GINECO OBSTETRICIA</option>
+                                            <option value="GERIATRICA">GERI&Aacute;TRICA</option>
+                                            <option value="HEMATOLOGIA">HEMATOLOG&Iacute;A</option>
+                                            <option value="INFECTOLOGIA">INFECTOLOG&Iacute;A</option>*@
+                                        <option selected="selected" value="MEDICINA_INTERNA">MEDICINA INTERNA</option>
+                                        @*<option value="NEFROLOGIA">NEFROLOG&Iacute;A</option>
+                                            <option value="NEUMOLOGIA">NEUMOLOG&Iacute;A</option>
+                                            <option value="NEUROCIRUGIA">NEUROCIRUG&Iacute;A</option>
+                                            <option value="NEUROLOGIA">NEUROLOG&Iacute;A</option>
+                                            <option value="OFTALMOLOGIA">OFTALMOLOG&Iacute;A</option>
+                                            <option value="ORTOPEDIA">ORTOPEDIA</option>
+                                            <option value="OTORRINOLARINGOLOGIA">OTORRINOLARINGOLOG&Iacute;A</option>
+                                            <option value="REUMATOLOGIA">REUMATOLOG&Iacute;A</option>
+                                            <option value="UROLOGIA">UROLOG&Iacute;A</option>
+                                            <option value="CIRUGIA_MAXILO_FACIAL">CIRUG&Iacute;A MAXILO FACIAL</option>
+                                            <option value="PREVENTIVA_PIE_DIABETICO">PREVENTIVA PIE DIAB&Eacute;TICO</option>
+                                            <option value="PSICOLOGA_CLINICA">PSICOLOG&Iacute;A CL&Iacute;NICA</option>
+                                            <option value="REHABILITACION">REHABILITACI&Oacute;N</option>
+                                            <option value="DIABETOLOGIA">DIABETOLOG&Iacute;A</option>
+                                            <option value="CIRUGIA_GENERAL_Y_COLOPROCTOLOGIA">CIRUG&Iacute;A GENERAL Y COLOPROCTOLOG&Iacute;A</option>
+                                            <option value="CIRUGIA_VASCULAR_PERIFERICA">CIRUG&Iacute;A VASCULAR PERIF&Eacute;RICA</option>
+                                            <option value="ALERGIA_E_INMUNOLOGIA">ALERGIA E INMUNOLOG&Iacute;A</option>
+                                            <option value="CIRUGIA_DE_TORAX">CIRUG&Iacute;A DE T&Oacute;RAX</option>
+                                            <option value="AUDIOLOGIA">AUDIOLOG&Iacute;A</option>
+                                            <option value="CARDIOLOGIA_Y_HEMODINAMIA">CARDIOLOG&Iacute;A Y HEMODINAMIA</option>
+                                            <option value="PODIATRIA">PODIATR&Iacute;A</option>
+                                            <option value="NUTRICION">NUTRICI&Oacute;N</option>*@
+                                    </select>
+                                    <span class="input-group-btn">
+                                        <button id="consultar-pluripatologico" class="btn btn-primary" style="margin-bottom: 15px;">Nuevo</button>
+                                    </span>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 col-xs-12 col-lg-12" style="height: 190px; overflow-y:auto">
+                                        <table data-category-table="registrosPluri" class="registrosPluri-table table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th width="20%">Fecha Creación</th>
+                                                    <th width="80%">Especilidad</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                            }
+
+                            else if (Model.Paliativo == null)
+                            {
+                                string codigoProgramaAsignado = null;
+                                if (Model.ProgramasAsignados.Count > 0)
+                                {
+                                    codigoProgramaAsignado = Model.ProgramasAsignados[0].CodigoPrograma;
+                                }
+
+
+                                switch (codigoProgramaAsignado)
+                                {
+                                    case "61":
+                                        <div class="input-group">
+                                            <select class="carga-select-reg form-control selectpicker" title="Seleccione la Especialidad..." style="margin-bottom: 0px !important;">
+
+                                                <option value="NEFROLOGIA">NEFROLOG&Iacute;A</option>
+
+                                            </select>
+                                            <span class="input-group-btn">
+                                                <button id="consultar-pluripatologico" class="btn btn-primary" style="margin-bottom: 15px;">Nuevo</button>
+                                            </span>
+                                        </div>
+                                        break;
+                                    default:
+                                        <div class="input-group">
+                                            <select class="carga-select-reg form-control selectpicker" title="Seleccione la Especialidad..." style="margin-bottom: 0px !important;">
+                                                <option value="MEDICINA_INTERNA">MEDICINA INTERNA</option>
+                                                <option value="MEDICO_FAMILIAR">M&Eacute;DICO FAMILIAR</option>
+                                                <option value="CARDIOLOGO">CARDI&Oacute;LOGO</option>
+                                                <option value="ENDOCRINOLOGO">ENDOCRIN&Oacute;LOGO</option>
+                                                <option value="PSICOLOGO">PSIC&Oacute;LOGO</option>
+                                                <option value="NUTRICIONISTA">NUTRICIONISTA</option>
+                                                <option value="NEFROLOGIA">NEFROLOG&Iacute;A</option>
+                                                <option value="P&P">ACTIVIDAD PROMOCI&Oacute;N Y PREVENCI&Oacute;N</option>
+                                                @*<option value="MEDICO_GENERAL">M&Eacute;DICO GENERAL</option>
+                                                    <option value="MEDICO_FAMILIAR">M&Eacute;DICO FAMILIAR</option>
+                                                    <option value="NEFROLOGIA">NEFROLOG&Iacute;A</option>
+                                                    <option value="NUTRICIONISTA">NUTRICIONISTA</option>
+                                                    <option value="OFTALMOLOGO">OFTALM&Oacute;LOGO</option>
+                                                    <option value="PSICOLOGO">PSIC&Oacute;LOGO</option>
+                                                    <option value="MEDICO_DIABETOLOGO">M&Eacute;DICO DIABET&Oacute;LOGO</option>
+                                                    <option value="CARDIOLOGO">CARDI&Oacute;LOGO</option>
+                                                    <option value="ODONTOLOGO">ODONT&Oacute;LOGO</option>
+                                                    <option value="FSF">FORMULACIONES/SEGUIMIENTO FARMACOL&Oacute;GICO</option>
+                                                    <option value="LABORATORIOS">LABORATORIOS</option>
+                                                    <option value="TRABAJADORA_SOCIAL">TRABAJADORA SOCIAL</option>
+                                                    <option value="COORDINADOR_ASISTENCIAL">COORDINADOR ASISTENCIAL</option>
+                                                    <option value="ENDOCRINOLOGO">ENDOCRIN&Oacute;LOGO</option>*@
+
+                                            </select>
+                                            <span class="input-group-btn">
+                                                <button id="consultar-pluripatologico" class="btn btn-primary" style="margin-bottom: 15px;">Nuevo</button>
+                                            </span>
+                                        </div>
+                                        break;
+                                }
+
+                            }
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <label style="text-align:left; margin-right:100%; width:250px;" id="lblPendientes"></label>
+                    <label style="visibility: hidden" id="lblautorizacion"></label>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" onclick="$('#DiagnosticoModalCenter').modal('hide')">Cancelar</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+
+    <script src="~/Scripts/alertify.min.js"></script>
+
+
+    <script src="~/assets/js/material-bootstrap-wizard.js"></script>
+    <script src="~/assets/js/jquery.validate.min.js"></script>
+    <script src="~/assets/js/bootstrap-formhelpers-phone.js"></script>
+    <script src="~/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+    <script src="~/Scripts/fileinput.js"></script>
+    <script src="~/assets/js/jquery.ui.timepicker.js"></script>
+    <script src="~/assets/js/jquery.mask.min.js"></script>
+    <link href="~/bootstrap-select-1.12.4/dist/css/bootstrap-select.min.css" rel="stylesheet" />
+    <script src="~/Scripts/accounting.min.js"></script>
+    <script src="~/assets/js/jquery.bootstrap.js"></script>
+
+    <script src="~/Scripts/ProgramasJS/Telefonico.js?v=100"></script>
+
+    @if (Model.CodigoRespuesta == "0")
+    {
+
+
+
+        @RenderPage(Url.Content("~/Views/Programas/RegistroEncuentro/Telefonico.cshtml"))
+        @RenderPage(Url.Content("~/Views/Programas/RegistroEncuentro/TelefonicoPaliativo.cshtml"))
+
+    }
+
+
+</div>
+

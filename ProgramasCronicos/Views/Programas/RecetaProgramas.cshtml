@@ -1,0 +1,515 @@
+﻿@model ProgramasCronicos.Models.Resultado
+@{
+    ViewBag.Title = "RecetaProgramas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+<link href="~/jquery-ui-1.12.1.custom/jquery-ui.css" rel="stylesheet" />
+<link href="~/jquery-ui-1.12.1.custom/jquery-ui.theme.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+@*<link href="~/bootstrap-select-1.12.4/dist/css/bootstrap-select.min.css" rel="stylesheet" />*@
+<link href="~/Content/alertifyjs/alertify.min.css" rel="stylesheet" />
+<link href="~/Content/alertifyjs/themes/semantic.css" rel="stylesheet" />
+<link href="~/assets/css/material-bootstrap-wizard.css" rel="stylesheet" />
+<script src="~/Scripts/accounting.min.js"></script>
+<script src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Scripts/alertify.min.js"></script>
+<link href="~/Content/tile.css" rel="stylesheet" />
+<link href="~/Content/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+
+<script src="~/bootstrap-daterangepicker/daterangepicker.js"></script>
+
+
+
+<style>
+    [data-id="ddlDiagnosticos"] {
+        background-color: #133461 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        background-color: #133461 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    .dataTables_filter {
+        text-align: left !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        vertical-align: middle !important;
+        font-size: 11px;
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+
+
+    /*.ui-autocomplete-input {
+      border: none;
+      font-size: 14px;
+
+      height: 24px;
+      margin-bottom: 5px;
+      padding-top: 2px;
+      border: 1px solid #DDD !important;
+      padding-top: 0px !important;
+      z-index: 1511;
+      position: relative;
+    }*/
+    .ui-menu .ui-menu-item a {
+        font-size: 12px;
+    }
+
+    .ui-autocomplete {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1510 !important;
+        float: left;
+        display: none;
+        min-width: 160px;
+        width: 160px;
+        padding: 4px 0;
+        margin: 2px 0 0 0;
+        list-style: none;
+        background-color: #ffffff;
+        border-color: #ccc;
+        border-color: rgba(0, 0, 0, 0.2);
+        border-style: solid;
+        border-width: 1px;
+        -webkit-border-radius: 2px;
+        -moz-border-radius: 2px;
+        border-radius: 2px;
+        -webkit-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -moz-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -webkit-background-clip: padding-box;
+        -moz-background-clip: padding;
+        background-clip: padding-box;
+        *border-right-width: 2px;
+        *border-bottom-width: 2px;
+    }
+
+    .ui-menu-item > a.ui-corner-all {
+        display: block;
+        padding: 3px 15px;
+        clear: both;
+        font-weight: normal;
+        line-height: 18px;
+        color: #555555;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .ui-state-hover, .ui-state-active {
+        color: #ffffff;
+        text-decoration: none;
+        background-color: #0088cc;
+        border-radius: 0px;
+        -webkit-border-radius: 0px;
+        -moz-border-radius: 0px;
+        background-image: none;
+    }
+
+    table.jambo_table thead {
+        /*background: rgba(52,73,94,.94);*/
+        background: #D81E05;
+        color: #ECF0F1;
+    }
+
+    .ocultar {
+        display: none;
+    }
+</style>
+<div>
+    <div class="container shadow" style="background-color:white;padding-top: 15px;height: 95vh;max-height: 83vh;overflow-y: auto;" id="divCoberturas">
+        <div class="row">
+            <input type="hidden" ID="hframo" name="hfsession" Value="@Model.ramo" />
+            <input type="hidden" ID="hcdperson" name="hfsession" Value="@Model.CdPerson" />
+            <input type="hidden" ID="hnombre" name="hfsession" Value="@Model.PrimerNombre @Model.PrimerApellido" />
+            <input id='medicamentos' type='hidden' value='@Html.Raw(Json.Encode(Model.Medicamentos))' />
+            <input type="hidden" ID="comentario" Value="@Model.Receta.comentario" />
+            <input type="hidden" ID="Cod_estatus" Value="@Model.Receta.Cod_estatus" />
+            <input type="hidden" ID="idReceta" Value="@Model.IDReceta" />
+            @if (Model.ProgramasAsignados != null && Model.ProgramasAsignados.Count > 0)
+            {
+                <input type="hidden" ID="hfprograma" name="hfsession" Value="@Model.ProgramasAsignados[0].CodigoPrograma" />
+            }
+            else
+            {
+                <input type="hidden" ID="hfprograma" name="hfsession" Value="" />
+            }
+
+            <input type="hidden" id="hfPluri" value="@Model.ProgramasAsignados.Count(x => x.Pluripatologico == "S")" />
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2 class="wizard-title">Creación de Recetas </h2>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                        <div class="col-md-12 col-sm-12 col-xs-12 profile_left">
+                            <div class="profile_img">
+                                <div id="crop-avatar">
+                                    <!-- Current avatar -->
+                                    @if (Model.imagen != null && Model.imagen != "")
+                                    {
+                                        <img class="img-responsive avatar-view" src="data:image/jpeg;base64,@Model.imagen" alt="Avatar" id="Img2" title="Afiliado">
+                                    }
+                                    else
+                                    {
+                                        <img class="img-responsive avatar-view" src="/assets/img/default-avatar.png" alt="Avatar" id="Img2" title="Afiliado">
+                                    }
+                                </div>
+                            </div>
+                            <h5 id="txtnombre2"></h5>
+
+                            <ul class="list-unstyled user_data">
+                                <li>
+                                    <h4><strong>@Model.PrimerNombre @Model.PrimerApellido</strong></h4>
+                                </li>
+                                <li>
+                                    <hr style="margin-top:8px; border-color:#d0caca">
+                                </li>
+
+                                <li>
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Tipo Identificación </small><label id="txtcedula2">@Model.TipoIdentificacion</label>
+                                </li>
+                                <li>
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Identificación </small><label id="txtcedula2">@Model.Identificacion</label>
+                                </li>
+                                <li>
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Sexo </small><label id="txtsexo2">@Model.Sexo</label>
+                                </li>
+                                <li>
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Edad </small><label id="txttipo2">@Model.Edad</label>
+                                </li>
+                                <li>
+                                    <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Plastico </small><label id="lbafiliado">@Model.NumeroPlastico</label>
+                                </li>
+                                <li>
+                                    <hr style="margin-top:8px; border-color:#d0caca">
+                                </li>
+                                <li>
+                                    <strong>Programas</strong>
+                                </li>
+                                @foreach (var p in Model.ProgramasAsignados)
+                                {
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>@p.DescripcionPrograma </small>
+                                    </li>
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Fecha Inicio </small><label>@p.FechaDesde</label>
+                                    </li>
+                                    <li>
+                                        <i class="fa fa-dot-circle-o user-profile-icon"></i> <small>Periodo </small><label>@p.Periodo</label>
+                                    </li>
+                                }
+                            </ul>
+
+                            <br>
+
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-12 profile_rigth">
+                            <div class="profile_title">
+                                <div class="col-md-8">
+                                    <h4><a class="fa fa-clipboard"></a> Medicamentos</h4>
+                                    @*<button onclick="cotizar()">Click me</button>*@
+                                </div>
+                            </div>
+                            <!-- start of user-activity-graph -->
+                            <div class="row" style="margin-bottom:15px">
+                                <div id="sidebar" class="col-sm-10 col-sm-offset-1" style="width:100%; margin-left:auto;">
+                                    <div class="form-group label-floating" style="margin-top: 0px;">
+                                        <table id="datatable-fixed-cobertura" class="table table-striped datatable-buttons compact" style="width:100%; margin-top:30px; cursor:pointer">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col" width="40px">#</th>
+                                                    <th scope="col">Descripción</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+
+                                    @*<a id="cotizar-btn" class="btn btn-success" onclick="cotizar()">COTIZAR</a>*@
+                                </div>
+                            </div>
+                            <div class="profile_title">
+                                <div class="col-md-8">
+                                    <h4><a class="fa fa-plus-square"></a> Farmacias</h4>
+                                    @*<button onclick="cotizar()">Click me</button>*@
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:15px">
+                                <div id="sidebar" class="col-sm-10 col-sm-offset-1" style="width:100%; margin-left:auto;">
+                                    <div class="form-group label-floating">
+                                        <table id="datatable-fixed-farmacia" class="table table-striped datatable-buttons compact" style="width:100%; margin-top:30px; cursor:pointer">
+                                            <thead>
+                                                <tr>
+                                                    @*<th scope="col" width="40px">#</th>*@
+                                                    <th scope="col">Descripción</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                    @*<a id="autorizar-btn" class="btn btn-success" onclick="return Cprocesar()">Crear</a>*@
+                                    @*<a id="cotizar-btn" class="btn btn-success" onclick="cotizar()">COTIZAR</a>*@
+                                </div>
+                            </div>
+
+                            @*<a class="btn btn-success"><i class="fa fa-edit m-right-xs"></i>Edit Profile</a>*@
+                            <br>
+
+                        </div>
+                        <div class="col-md-9 col-sm-9 col-xs-12" style="width:57%">
+
+                            <div class="profile_title">
+                                <div class="col-md-7">
+                                    <h4><i class="fa fa-align-justify"></i> Detalle</h4>
+
+
+
+
+                                </div>
+                            </div>
+                            <!-- start of user-activity-graph -->
+                            <div class="row" style="margin-bottom:15px">
+                                <div class="col-sm-10 col-sm-offset-1" style="width:100%; margin-left:auto;">
+                                    <div class="form-group label-floating" style="overflow-x: auto;white-space: nowrap;margin-top: 0px;">
+                                        <table id="datatable-fixed-header" class="table table-striped jambo_table" style="width:100%; margin-top:30px">
+                                            <thead>
+                                                <tr class="headings">
+                                                    <th scope="col" class="column-title">#</th>
+                                                    <th scope="col">Descripción</th>
+                                                    <th scope="col" style="width:50px">Frecuencia</th>
+                                                    <th scope="col" style="width:30px">Dosis</th>
+                                                    <th scope="col">Dias</th>
+                                                    <th scope="col">Vigencia</th>
+                                                    <th scope="col"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:15px">
+                                <div class="col-sm-10 col-sm-offset-1" style="width:100%; margin-left:auto;">
+                                    <h6>Comentario</h6>
+                                    <textarea id="txtcomentario" cols="4" placeholder="Comentario" rows="4" style="width:100%"> </textarea>
+                                </div>
+
+
+                                @if (TempData["estatus"] != null)
+                                {
+                                    <div class="row" style="margin-left:auto;">
+                                        <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                            <label for="fullname">Fecha Fin  :</label>
+                                            @Html.TextBox("fechahasta", Model.Receta.Fecha_Fin, new { @class = "form-control has-feedback-left", autocomplete = "off" })
+                                            <span class="fa fa-calendar-o form-control-feedback left" aria-hidden="true"></span>
+                                            <span id="inputSuccess3Status" class="sr-only">(success)</span>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="margin-left:auto;">
+
+                                        <div class="col-md-2 col-sm-6 col-xs-12 form-group has-feedback">
+                                            <h6 for="dboEstatus">Estatus:</h6>
+
+                                        </div>
+                                        <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+
+                                            <select style="width: 150px ;" class="form-control" id="dboEstatus" placeholder="" required>
+                                                <option value="">Seleccione</option>
+                                                @foreach (var item in TempData["estatus"] as List<ProgramasCronicos.Models.RecetaEstatus>)
+                                                {
+                                                    <option value="@item.Codigo">@item.Descripcion</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+
+
+
+                                }
+                            </div>
+                            <div class="row" style="margin-bottom:15px">
+                                <div class="col-sm-10 col-sm-offset-1" style="width:100%; margin-left:auto;">
+                                    <a id="autorizar-btn" class="btn btn-success" onclick="return Cprocesar()">Crear</a>
+                                    <div class="alert alert-danger ocultar" id="divAviso">
+                                        <strong>Advertencia: </strong> <label id="lblError" style="color:red"></label>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="x_panel" id="formedit" style="border:0;">
+                        <div class="x_content">
+                            <form>
+                                <div class="animated flipInY ">
+                                    <div class="tile-stats">
+                                        <div class="icon"><i class="fa fa-check-square-o"></i></div>
+                                        <div class="count" id="numeroAutorizacion"></div>
+                                        <h3>Número de Receta</h3>
+                                        <p>Proceso completado satisfactoriamente.</p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    @*<button class="form-control" onclick="$('#modalDentagrama').modal()">Dentagrama</button>*@
+                    @*<a class="btn btn-next btn-fill btn-success btn-wd" style="margin-bottom: 0px;" onclick="$('#modalDentagrama').modal()">Dentagrama</a>*@
+                    @*<a class="btn btn-next btn-fill btn-success btn-wd" style="margin-bottom: 0px;" onclick="cotizar()">Cotizar</a>*@
+                    <a class="btn btn-next btn-fill btn-success btn-wd" style="margin-bottom: 0px;" onclick="return printpage();">Imprimir</a>
+                    <a class="btn btn-default" onclick="window.location.href = '@Url.Action("Index","Home")'" style="margin-bottom: 0px;">Cerrar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="DiagnosticoModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" data-keyboard="false" data-backdrop="static" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    @if (@Model.ProgramasAsignados.Count(x => x.Pluripatologico == "S") > 0)
+                    {
+                        <h4 class="info-text">Teléfono del Afiliado y Diagnósticos.</h4>
+                    }
+                    else
+                    {
+                        <h4 class="info-text">Teléfono del afiliado.</h4>
+                    }
+                </div>
+                <div class="modal-body">
+                    <div class="x_panel" id="formedit" style="border:0;">
+                        <div class="x_content">
+                            <div class="tab-pane" id="account">
+                                <div class="row">
+                                    <div class="col-sm-10 col-sm-offset-1">
+                                        <div class="input-group">
+                                            <span class="input-group-addon">
+                                                <i class="material-icons">phone</i>
+                                            </span>
+                                            <div class="form-group label-floating">
+                                                <label class="control-label">Teléfono<small>*</small></label>
+                                                <input name="txtTel" id="txtTel" type="tel" maxlength="14" max="10" data-format="(ddd) ddd-dddd" class="form-control bfh-phone">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @if (@Model.ProgramasAsignados.Count(x => x.Pluripatologico == "S") > 0)
+                                {
+                                    <div class="row">
+                                        <div class="col-sm-10 col-sm-offset-1">
+                                            @Html.DropDownList("ddlDiagnosticos2", TempData["ltDiagnosticos"] as List<SelectListItem>, new { @class = "form-control selectpicker show-tick", data_size = "10", data_dropup_auto = "false" })
+                                        </div>
+
+                                        <div class="col-sm-10 col-sm-offset-1">
+                                            <table id="tb_Dignosticos" class="table table-striped datatable-buttons compact" style="width:100%; margin-top:30px">
+                                                <thead>
+                                                    <tr><th>Diagnosticos</th><th>Principal</th></tr>
+
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-next btn-fill btn-success btn-wd" onclick="Dprocesar(); ">Autorizar</a>
+                    <a class="btn btn-default" style="margin-bottom: 10px;" onclick="$('#DiagnosticoModalCenter').modal('hide')">Cerrar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<script src="~/assets/js/jquery.bootstrap.js"></script>
+<script src="~/assets/js/material-bootstrap-wizard.js"></script>
+<script src="~/assets/js/jquery.validate.min.js"></script>
+<script src="~/assets/js/bootstrap-formhelpers-phone.js"></script>
+<script src="~/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+<script src="~/Scripts/fileinput.js"></script>
+
+
+<script src="~/scripts/datatables/jquery.dataTables.min.js"></script>
+<script src="~/scripts/datatables/dataTables.bootstrap.min.js"></script>
+<script src="~/scripts/datatables/responsive.bootstrap.js"></script>
+
+<script src="~/Scripts/ProgramasJS/RectaPrograma.js?v=100"></script>
+
+

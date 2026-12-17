@@ -1,0 +1,82 @@
+﻿@model ProgramasCronicos.Areas.ActividadesEducativas.Models.Charlas
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- page content -->
+<style>
+ 
+    .dataTables_filter {
+        text-align: right !important;
+    }
+    .ocultar {
+        display: none !important
+    }
+</style>
+<div class="right_col" role="main">
+    <input type="hidden" id="msg" value="@TempData["Mensaje"]" />
+    <input type="hidden" id="errormsg" value="@TempData["ErrorMensaje"]" />
+    @using (Html.BeginForm())
+    {
+        <div class="fondo">
+            <div class="clearfix"></div>
+            <div class="row" style="background-color:white; margin-top: 50px;">
+                <div>
+                    <div class="x_panel">
+                        <div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                            <h2>Charlas  <br /><small>Mantenimiento charlas</small></h2>
+
+                            <div class="clearfix"></div>
+                        </div>
+
+
+                        <div class="x_content">
+                            <br />
+
+                            <form class="form-horizontal" id="form1" data-parsley-validate>
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback ocultar">
+                                    <label for="fullname">CODIGO :</label>
+                                    @Html.TextBoxFor(m => Model.Id, new { @class = "form-control", @readonly = "readonly" })
+
+                                </div>
+
+                                @*<div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                        <label for="fullname">PROGRAMA * :</label>
+                                        @Html.DropDownListFor(model => Model.ProgramaId, Model.Programas, new { @class = "form-control selectpicker show-tick" })
+                                    </div>*@
+
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">DESCRIPCION * :</label>
+                                    @Html.TextBoxFor(m => Model.Descripcion, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(m => Model.Descripcion)
+                                </div>
+
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">ESTATUS * :</label>
+                                    @Html.DropDownListFor(model => Model.Estatus, new SelectList(new List<Object> { "Activo", "Inactivo" }), new { @class = "form-control" })
+                                </div>
+
+
+
+                                <div class="col-md-9 col-sm-9 col-xs-12 col-md-offset-10">
+                                    @Html.ActionLink("Cancel", "Index", "Charlas", null, new { @class = "btn btn-default" })
+                                    <Button ID="btsubmit" class="btn btn-primary" Text="Submit" onclick="return DisplayProgressMessage();">Guardar</Button>
+                                    <br /><br />
+                                </div>
+                                @*<div class="col-md-9 col-sm-9 col-xs-12 col-md-offset-10">
+                                        @Html.ActionLink("Cancelar", "Index", "Charlas", null, new { @class = "btn btn-default" })
+
+                                        <Button ID="btsubmit" class="btn btn-primary" Text="Submit">Guardar</Button>
+                                        <br /><br />
+                                    </div>*@
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<script src="~/Areas/ActividadesEducativas/Script/Charlas/Create.js"></script>
+

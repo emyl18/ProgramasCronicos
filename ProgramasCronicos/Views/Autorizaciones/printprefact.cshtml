@@ -1,0 +1,908 @@
+﻿@model ProgramasCronicos.Models.PreFactura
+@{
+    Layout = null;
+}
+
+<html>
+
+
+<head style="text-align:center;">
+
+    <style>
+        .submit-progress-bg {
+            background-color: lightgray;
+            opacity: .5;
+        }
+
+        .submit-progress {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            height: 6em;
+            padding-top: 1.3em;
+            width: 20em;
+            margin-left: -10em;
+            padding-left: 2.1em;
+            background-color: white;
+            color: #030452;
+            -webkit-border-radius: 0.4em;
+            -moz-border-radius: 0.4em;
+            border-radius: 0.4em;
+            box-shadow: 0.4em 0.4em rgba(0,0,0,0.6);
+            -webkit-box-shadow: 0.4em 0.4em rgba(0,0,0,0.6);
+            -moz-box-shadow: 0.4em 0.4em rgba(0,0,0,0.6);
+        }
+
+            .submit-progress i {
+                margin-right: 0.5em;
+            }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            margin: 10px;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+        }
+
+        .bootstrap-select .dropdown-menu > li > a small.muted {
+            display: none;
+        }
+
+        .bootstrap-select .dropdown-toggle .filter-option {
+            position: relative;
+            padding-left: 0px;
+        }
+
+            .bootstrap-select .dropdown-toggle .filter-option:before {
+                font-size: 14px;
+                font-weight: 700;
+                position: absolute;
+                left: 0;
+                top: 0;
+            }
+
+        .nav .open > a, .nav .open > a:hover, .nav .open > a:focus {
+            background-color: #70747d;
+            border-color: #337ab7;
+        }
+    </style>
+    <title></title>
+    @if (Session["TipoImpresora"] != null && Session["TipoImpresora"].ToString() == "N")
+    {
+        <style>
+
+            .theader {
+                /*#D81E05    #123f75 */
+                background-color: #D81E05 !important;
+                border: 1px solid #D81E05;
+                color: white;
+                font-size: 11px;
+                font-family: Calibri;
+                font-weight: bold;
+            }
+
+                .theader tr {
+                    width: 50px;
+                }
+
+            .tproperty {
+                font-weight: bold;
+            }
+
+            tbody tr td {
+                text-align: left;
+                font-size: 8px;
+            }
+
+            table {
+                border: 1px solid black;
+            }
+
+            td {
+                /*padding-bottom:10px;*/
+            }
+
+            #detalles-coberturas {
+                border: 1px solid black;
+            }
+
+                #detalles-coberturas tbody {
+                    font-size: 10px;
+                }
+
+
+                #detalles-coberturas thead tr th {
+                    border-bottom: 1px dashed black;
+                }
+
+            #firmas ul li {
+                display: inline;
+                margin: 0px;
+                padding: 0px;
+            }
+
+            @@media print {
+                body {
+                    -webkit-print-color-adjust: exact;
+                }
+            }
+        </style>
+    }
+    else
+    {
+        <style>
+            table, th, td {
+                font-size: 8px;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Calibri/*Times New Roman, Arial, Helvetica, sans-serif*/;
+                font-size: 8px;
+            }
+
+            #General {
+                position: relative;
+                float: left;
+                width: 20%;
+            }
+
+            .style1 {
+            }
+
+            .style2 {
+                width: 100%;
+            }
+
+            .style4 {
+            }
+
+            .style7 {
+                height: 21px;
+            }
+
+            .style8 {
+                width: 66px;
+                height: 21px;
+            }
+
+            .style9 {
+                width: 50px;
+                height: 21px;
+            }
+
+            .style10 {
+                width: 106px;
+            }
+
+            .style11 {
+                height: 26px;
+            }
+
+            .style12 {
+                height: 14px;
+            }
+
+            .style13 {
+                width: 7px;
+            }
+        </style>
+    }
+    
+    @*<span style="text-align:center;">
+        <img src="~/AF_MAPFRE_Salud ARS_Mapfre_Salud ARS Horizontal Positivo_2.jpg" width="500px" style="text-align:center" />
+    </span>*@
+</head>
+<body onload="javascript:window.print();">
+
+
+    <div >
+        <div width="100%" style="padding-top:30px;">
+            @*<img src="@Url.Content("~/Content/logoabc2.png")" width="204" />*@
+            <div style="text-align:center; width:100%"><span style="text-align:center;">
+    <img src="~/images/AF_MAPFRE_SALUD_ARS_LOGOTIP_HOR_RGB_POSITIVO.png" width="400px" style="text-align:center; margin-bottom:-50px" />
+</span></div>
+            
+            <br />
+            <div style="text-align:center; padding: 0px; padding-right: 50px;">
+
+                @{
+
+                    if (Model.paliativo == "S")
+                    { <span style="text-align:center; font-weight:bold; font-size: 12px; font-family: Calibri">
+                            PRE - FACTURACIÓN PROGRAMA ESPECIAL CUIDADOS PALIATIVOS
+                        </span><br /><br />
+                    }
+                    else
+                    {
+                        <span style="text-align:center; font-weight:bold; font-size: 12px; font-family: Calibri">
+                            PRE - FACTURACIÓN PROGRAMA CRONICO
+                        </span><br /><br />
+                    }
+                }
+
+            </div>
+            <div style="text-align:left; padding: 0px; padding-right: 50px;">
+                <span style="float:left; font-size: 11px; font-family: Calibri;">
+                    PSS:
+                    <strong>@Session["EmpresaCodigo"].ToString() - @Model.pss</strong>
+                </span><br />
+                <span style="float:left; font-size: 11px; font-family: Calibri;">
+                    Corte de facturación:
+                    <strong>@Model.fecha_hasta</strong>
+                </span><br />
+                <span style="float:left; font-size: 11px; font-family: Calibri;">
+                    Fecha desde:
+                    <strong>@Model.fecha_desde</strong>
+                </span><br />
+                <span style="float:left; font-size: 11px; font-family: Calibri;">
+                    Fecha hasta:
+                    <strong>@Model.fecha_hasta</strong>
+                </span><br />
+            </div>
+
+
+
+
+
+
+
+        </div>
+        <div width="100%" style="padding-top:15px">
+            <table width="100%">
+                <thead class="theader">
+                    <tr>
+                        <th align="left" style="border-bottom: 1px solid black ">PROGRAMA</th>
+                        <th align="left" style="border-bottom: 1px solid black ">RAMO</th>
+                        <th align="left" style="border-bottom: 1px solid black ">CANTIDAD PERSONAS</th>
+                        <th align="left" style="border-bottom: 1px solid black ">COSTO PROGRAMA / SERVICIO</th>
+                        <th align="left" style="border-bottom: 1px solid black ">MONTO A FACTURAR (RD$)</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @*//hacer el foreach de los datos con este bloque*@
+                    @foreach (var detalles in Model.detalle)
+                    {
+                        <tr>
+                            <td class="tproperty" style="font-size:10px; border-bottom: 1px solid black ">@detalles.programa</td>
+                            <td class="tproperty" style="font-size:10px; text-align:right; border-bottom: 1px solid black ">@detalles.ramo</td>
+                            <td class="tproperty" style="font-size:10px; text-align:right;border-bottom: 1px solid black">@detalles.cantidad_afiliados </td>
+                            <td class="tproperty" style="font-size:10px; text-align:right; border-bottom: 1px solid black">@String.Format("{0:n}", @detalles.costo_programa) </td>
+                            <td class="tproperty" style="font-size:10px; text-align:right; border-bottom: 1px solid black">@String.Format("{0:n}", @detalles.monto_a_facturar) </td>
+
+                        </tr>
+                    }
+                    @*   hasta aqui el foreach*@
+
+                    <tr>
+                        <table width="100%">
+                            <tbody>
+                                <tr style="font-size:10px">
+
+                                    <td colspan="4" style="width: 80%;font-size:10px; text-align:right" class="tproperty">
+                                        MONTO TOTAL A FACTURAR (RD$):
+                                    </td>
+                                    <td style="width: 12%;font-size:10px; text-align:right"> <strong> @String.Format("{0:n}", @Model.valor_total)  </strong> </td>
+                                    @*  <td style="width: 10%;font-size:10px">@String.Format("{0:n}", Model.programa > 0 ? 0 : Model.Detail.Sum(x => x.diferencia))</td>*@
+                                </tr>
+                            </tbody>
+                        </table>
+                    </tr>
+
+
+                </tbody>
+                <tr><td><br /></td></tr>
+                @*<tfoot style="width:100%; text-align:center; padding-top: 2px; font-family: Calibri; font-size: 8px;">
+                    Ave. 27 de Febrero No.50, Urb. El Vergel, Santo Domingo, Rep. Dom., Tel.: 809-381-5000, correo electrónico: servicios@mapfresaludars.com.do.
+
+                </tfoot>*@
+            </table>
+        </div>
+        @*<div style="width:100%; text-align:center; padding-top: 2px; font-family: Calibri; font-size: 10px;">
+                Ave. 27 de Febrero No.50, Urb. El Vergel, Santo Domingo, Rep. Dom., Tel.: 809-381-5000, Correo electrónico: servicios@mapfresaludars.com.do.
+            </div>*@
+
+        <!--<div align="center" id="firmas" style="width:100%; padding-top: 15px; font-family: Calibri; font-size: 10px;">
+            <ul style="padding: 0px; margin-bottom: 3px;">
+                <li style="padding-right:30px;">
+                    <span>__________________________</span>
+                </li>
+                <li>
+                    <span>__________________________</span>
+                </li>
+                <li style="padding-left:30px;">
+                    <span>__________________________</span>
+                </li>
+            </ul>
+        </div>
+        <div align="center" id="firmas" style="width:100%; font-family: Calibri; font-size: 10px;">
+            <ul style="padding: 0px; margin-top: 1px">
+                <li style="padding-right:120px;">
+                    <span>Firma del Afiliado</span>
+                </li>
+                <li>
+                    <span>Firma del Prestador</span>
+                </li>
+                <li style="padding-left:120px;">
+                    <span>Sello del Prestador</span>
+                </li>
+            </ul>
+        </div>
+
+        <div style="width:100%; text-align:justify; padding-top: 20px; font-family: Calibri; font-size: 10px;">
+            Para cualquier informacion acerca de esta reclamacion, llama a nuestra Unidad de Atencion al Cliente al
+            Numero Tel.: 809-381-5000 opcion 1, o al 1-809-200-1450, desde el interior sin cargo: correo electronico
+            servicio@mapfresaludars.com.do.
+        </div>
+        <div style="width:100%; text-align:justify; padding-top: 5px; font-family: Calibri; font-size: 10px;">
+            Administracion de Riesgos de Salud MAPFRE Salud, S. A. /Av. 27 de Febrero No. 50. El vergel, Santo
+            Domingo, Republica Dominicana. Capital Social Autorizado: RD$100,000,000.00 / Capital Suscrito y pagado
+            RD$92,551,400.00
+        </div>
+
+        <div style="width:100%; text-align:center; padding-top: 2px; font-family: Calibri; font-size: 10px;">
+            &nbsp;<br />
+            &nbsp;<br />
+
+            <img src="@TempData["printFactImage"]" width="200px" height="50px" />-->
+        @*<asp:Image ID="imgBarcode" Width="240px" Height="50px" />*@
+        <!--&nbsp;<br />
+            &nbsp;<br />
+            &nbsp;<br />
+            &nbsp;<br />
+        </div>-->
+
+
+
+
+    </div>
+
+
+
+    <!--<form id="form1">
+        <div>
+            <div id='titulo' style="position:relative; float:left; width:2.7in; top: 0px; left: 0px;">
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr align="center">
+                        <td colspan="3">-->
+    @*<img src="https://www3.arspalicsalud.com.do/Ca/img/logoabc2.png" width="204" height="auto" />*@
+    <!--<img src="~/AF_MAPFRE_Salud ARS_Mapfre_Salud ARS Horizontal Positivo.jpg" width="204" />
+        </td>
+    </tr>
+    <tr align="center">
+        <td colspan="3" style="font-size:110%;">
+            <STRONG>RECLAMACION DE PAGO POR SERVICIOS</STRONG>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3">
+            <table cellpadding="0" cellspacing="0" class="style2">
+                <tr>
+                    <td class="style10" style="padding:0px 0 4px 0; vertical-align:bottom;">
+                        <span style="font-weight: bold;">
+                            NO AUTORIZACION
+                        </span>
+                    </td>
+                    <td style="padding:0px 0 4px 0; vertical-align:bottom;" class="style13">
+                        <span style="font-weight: bold;">
+                            :
+                        </span>
+                    </td>
+                    <td style="padding:12px 0 0px 0; vertical-align:bottom; " class="style11">-->
+    @*            @Html.LabelForModel(Model.Header.autorizacion)*@
+
+    <!--</td>
+    </tr>-->
+    @*@if (@Model.Header.tipo_consulta != "0")
+        {
+            <tr>
+                <td class="style10" style="padding:0px 0 4px 0; vertical-align:bottom;">
+                    <span style="font-weight: bold;">
+                        TIPO CONSULTA
+                    </span>
+                </td>
+                <td style="padding:0px 0 4px 0; vertical-align:bottom;" class="style13">
+                    <span style="font-weight: bold;">
+                        :
+                    </span>
+                </td>
+                <td style="padding:12px 0 0px 0; vertical-align:bottom; " class="style11">
+                    TELEMEDICINA
+
+                </td>
+            </tr>
+        }*@
+
+    <!--<tr>
+        <td class="style10">
+            <span style="font-weight: bold;">
+                FECHA
+            </span>
+        </td>
+        <td class="style13">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td>-->
+    @*          @Html.LabelForModel(Model.Header.fecha.ToString("dd/MM/yyyy"))*@
+    <!--</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3">
+            <span style="vertical-align:middle;">
+                <img alt="Image" src="https://www3.arspalicsalud.com.do/Ca/img/blackline.gif" width="100%" />
+            </span>
+        </td>
+    </tr>
+    <tr>
+        <td class="style1" valign="top" style="padding:6px 0 0px 0">
+            <span style="font-weight: bold;">
+                PACIENTE
+            </span>
+        </td>
+        <td class="style1" valign="top" style="padding:6px 0 0px 0">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td style="padding:6px 0 0px 0;" valign="top">-->
+    @*         @Html.LabelForModel(Model.Header.afiliado)*@
+    <!--</td>
+    </tr>
+    <tr>
+        <td class="style1" valign="top">
+            <span style="font-weight: bold;">
+                AFILIADO
+            </span>
+        </td>
+        <td class="style1" valign="top">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td>-->
+    @*          @Html.LabelForModel(Model.Header.nombre_afiliado)*@
+    <!--</td>
+    </tr>
+    <tr>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                TIPO
+            </span>
+        </td>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                :&nbsp;
+            </span>
+        </td>
+        <td>-->
+    @*             @Html.LabelForModel(Model.Header.tipo_afiliado)*@
+    <!--</td>
+    </tr>
+    <tr>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                PLAN AFIL
+            </span>
+        </td>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td>-->
+    @*          @Html.LabelForModel(Model.Header.desc_plan)*@
+    <!--</td>
+    </tr>
+    <tr>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                PARENTESCO
+            </span>
+        </td>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td>-->
+    @*               @Html.LabelForModel(Model.Header.parentesco)*@
+    <!--</td>
+    </tr>
+    <tr>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                CEDULA
+            </span>
+        </td>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td>-->
+    @*               @Html.LabelForModel(Model.Header.cedula)*@
+    <!--</td>
+    </tr>
+    <tr>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                SEXO
+            </span>
+        </td>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td>-->
+    @*          @Html.LabelForModel(Model.Header.sexo)*@
+
+    <!--</td>
+    </tr>
+    <tr>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                EDAD
+            </span>
+        </td>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td>-->
+    @*                 @Html.LabelForModel(Model.Header.edad)*@
+    <!--</td>
+    </tr>-->
+    @*<tr>
+            <td class="style1">
+                <span style="font-weight: bold;">
+                    TELS(Res)
+                </span>
+            </td>
+            <td class="style1">
+                <span style="font-weight: bold;">
+                    :
+                </span>
+            </td>
+            <td>
+                @Html.LabelForModel(Model.Header.telefono_casa)
+            </td>
+        </tr>*@
+    <!--<tr>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                OFICINA
+            </span>
+        </td>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td>
+            &nbsp;
+        </td>
+    </tr>
+    <tr style="border-bottom:1px ridge gray;">
+        <td style="padding:0px 0 3px 0;" class="style1" valign="top">
+            <span style="font-weight: bold;">
+                CELULAR
+            </span>
+        </td>
+        <td style="padding:0px 0 3px 0;" class="style1" valign="top">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td style="padding:0px 0 3px 0;">-->
+    @*    @Html.LabelForModel(Model.Header.telefono_celular)*@
+    <!--</td>
+    </tr>
+    <tr style="border-bottom:1px ridge gray;">
+        <td class="style1" valign="top" colspan="3">
+            <span style="vertical-align:middle;">
+                <img alt="Image" src="https://www3.arspalicsalud.com.do/Ca/img/blackline.gif" width="100%" />
+            </span>
+        </td>
+    </tr>
+    <tr>
+        <td class="style1" style="padding:3px 0 0px 0;" valign="top">
+            <span style="font-weight: bold;">
+                RECLAMENTE
+            </span>
+        </td>
+        <td class="style1" style="padding:3px 0 0px 0;" valign="top">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td style="padding:3px 0 0px 0;" valign="top">-->
+    @*        @Html.LabelForModel(Model.Header.nombre_reclamante)*@
+    <!--</td>
+    </tr>
+    <tr>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                REMITENTE
+            </span>
+        </td>
+        <td class="style1">
+            <span style="font-weight: bold;">
+                :
+            </span>
+        </td>
+        <td>-->
+    @*     @Html.LabelForModel(Model.Header.nombre_remitente)*@
+    <!--</td>
+    </tr>
+    <tr>
+        <td class="style1" colspan="3">
+            <span style="vertical-align:middle;">
+                <img alt="Image" src="https://www3.arspalicsalud.com.do/Ca/img/blackline.gif" width="100%" />
+            </span>
+        </td>
+    </tr>-->
+    @*@foreach (var diag in Model.diagnosticos)
+        {
+            <tr>
+                <td style="padding:3px 0 0px 0;" class="style1" valign="top">
+                    <span style="font-weight: bold;">
+                        DIAGNOSTICO
+                    </span>
+                </td>
+                <td style="padding:3px 0 0px 0;" class="style1" valign="top">
+                    <span style="font-weight: bold;">
+                        :
+                    </span>
+                </td>
+                <td style="padding:3px 0 0px 0;">
+                    @diag.Codigo - @diag.Descripcion
+                </td>
+            </tr>
+        }*@
+    <!--<tr>
+        <td class="style1" colspan="3">
+            <span style="vertical-align:middle;">
+                <img alt="Image" src="https://www3.arspalicsalud.com.do/Ca/img/blackline.gif" width="100%" />
+            </span>
+        </td>
+    </tr>
+    <tr>
+        <td style="border-bottom:1px ridge gray;" colspan="3">
+            <table cellpadding="0" cellspacing="0" class="style2">
+                <tr>-->
+    @*@if (Model.programa > 0)
+        {
+            <td class="style7" style="padding:2px 0 2px 0; border-bottom:1px ridge gray;">
+                <span style="font-weight: bold;">
+                    COBERTURA
+                </span>
+            </td>
+
+            if (Model.Header.Medicamento == "N")
+            {
+                <td style="padding:2px 0 2px 0; border-bottom:1px ridge gray;" class="style9" align="center">
+                    <span style="font-weight: bold;">
+                        ARS
+                    </span>
+                </td>
+            }
+        }
+        else
+        {
+            <td class="style7" style="padding:2px 0 2px 0; border-bottom:1px ridge gray;">
+                <span style="font-weight: bold;">
+                    COBERTURA
+                </span>
+            </td>
+            <td style="padding:2px 0 2px 0; border-bottom:1px ridge gray;" class="style8" align="right">
+                <span style="font-weight: bold;">
+                    RECLAMADO
+                </span>
+            </td>
+            <td style="padding:2px 0 2px 0; border-bottom:1px ridge gray;" class="style9" align="center">
+                <span style="font-weight: bold;">
+                    ARS
+                </span>
+            </td>
+            <td style="padding:2px 0 2px 0; border-bottom:1px ridge gray;" align="right" class="style7">
+                <span style="font-weight: bold;">
+                    AFILIADO
+                </span>
+            </td>
+        }*@
+    <!--</tr>
+    </table>-->
+    @*@foreach (var r in Model.Detail)
+        {
+            <table cellpadding="0" cellspacing="0" class="style2">
+                <tr>
+                    <td class="style4" style="padding:7px 0 0px 0;" colspan="4">
+                        @if (r.ind_telemedicina == "1")
+                        {
+                            <span style="font-weight: bold;">
+                                @r.descripcion (TELEMEDICINA)
+                            </span>
+                        }
+                        else
+                        {
+                            <span style="font-weight: bold;">
+                                @r.descripcion
+                            </span>
+                        }
+
+                    </td>
+                </tr>
+                @if (r.frecuencia != 1)
+                {
+                    <tr>
+                        <td style="padding:0px 0 5px 3px;" colspan="4">
+                            <span>
+                                @r.frecuencia.ToString("n0")
+                            </span>
+                        </td>
+                    </tr>
+                }
+                <tr>
+
+                    <td style="padding:0px 0 1px 0; width:90px;">
+                        <span style="font-weight: bold;">
+                            @r.cobertura
+                        </span>
+                    </td>
+                    @if (Model.programa > 0)
+                    {
+                        if (Model.Header.Medicamento == "S")
+                        {
+                            <td style="padding:0px 0 1px 0; width:100%;" align="right"></td>
+                        }
+                        else
+                        {
+                            <td style="padding:0px 0 1px 0; width:100%;" align="right">@r.pagado.ToString("n2")</td>
+                        }
+                    }
+                    else
+                    {
+                        <td style="padding:0px 0 1px 0; width:66px;" align="right">@r.pagado.ToString("n2")</td>
+                        <td style="padding:0px 0 1px 0; width:66px;" align="right">@r.pagado.ToString("n2")</td>
+                        <td style="padding:0px 0 1px 0; width:66px;" align="right">@r.diferencia.ToString("n2")</td>
+                    }
+                </tr>
+            </table>
+        }*@
+
+    <!--</td>
+    </tr>
+    <tr>
+        <td align="center" colspan="3" style="text-align:justify;">
+            <table cellpadding="0" cellspacing="0" class="style2">
+                <tr>-->
+    @*<td style="padding:2px 0 2px 0; width:90px;">
+            <span style="font-weight: bold;">
+                TOTAL (<Label ID="ltotalc">@Model.Detail.Count().ToString("n0")</Label>)
+            </span>
+        </td>
+        @if (Model.programa > 0)
+        {
+
+            <td style="padding:2px 0 2px 0; width:66px;" align="right">
+                <span style="font-weight: bold;">
+                    <Label ID="ltotalp">@Model.Detail.Sum(x => x.pagado).ToString("n2")</Label>
+                </span>
+            </td>
+
+        }
+        else
+        {
+            <td style="padding:2px 0 2px 0; width:66px;" align="right">
+                <span style="font-weight: bold;">
+                    <Label ID="ltotalr">@Model.Detail.Sum(x => x.pagado).ToString("n2")</Label>
+                </span>
+            </td>
+            <td style="padding:2px 0 2px 0; width:66px;" align="right">
+                <span style="font-weight: bold;">
+                    <Label ID="ltotalp">@Model.Detail.Sum(x => x.pagado).ToString("n2")</Label>
+                </span>
+            </td>
+            <td style="padding:2px 0 2px 0; width:66px;" align="right" class="style7">
+                <span style="font-weight: bold;">
+                    <Label ID="ltotald">@Model.Detail.Sum(x => x.diferencia).ToString("n2")</Label>
+                </span>
+            </td>
+        }*@
+    <!--</tr>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td align="center" colspan="3" style="text-align:justify;">
+            <br />
+            Autorizo al prestador de servicios de salud a suministrar la información requerida por MAPFRE SALUD ARS Salud.
+        </td>
+    </tr>
+    <tr>
+        <td align="center" colspan="3" style="text-align:justify;">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td align="center" colspan="3" style="text-align:justify;">
+            &nbsp;
+        </td>
+    </tr>
+    <tr align="center">
+        <td colspan="3">
+            <span style="vertical-align:bottom;">
+                <img alt="Image" src="https://www3.arspalicsalud.com.do/Ca/img/blackline.gif" width="180px" />
+            </span>
+        </td>
+    </tr>
+    <tr>
+        <td align="center" colspan="3" class="style12">
+            FIRMA AFILIADO
+        </td>
+    </tr>
+    <tr>
+        <td align="center" colspan="3" class="style12">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td align="center" colspan="3" class="style12">
+            <span style="vertical-align:bottom;">
+                <img alt="Image" src="https://www3.arspalicsalud.com.do/Ca/img/blackline.gif" width="180px" />
+            </span>
+        </td>
+    </tr>
+    <tr>
+        <td align="center" colspan="3" class="style12">
+            FIRMA/SELLO PRESTADOR
+            &nbsp;<br />
+            &nbsp;<br />
+            &nbsp;<br />
+            &nbsp;<br />
+            &nbsp;<br />
+            &nbsp;<br />
+
+            <img src="@TempData["printFactImage"]" width="200px" height="50px" />-->
+    @*<asp:Image ID="imgBarcode" Width="240px" Height="50px" />*@
+    <!--&nbsp;<br />
+                            &nbsp;<br />
+                            &nbsp;<br />
+                            &nbsp;<br />
+                            .
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" colspan="3" style="width:100px;"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </form>-->
+
+</body>
+
+
+</html>
+<footer style="text-align:center; font-family:Calibri" class="footer">
+    Ave. 27 de Febrero No.50, Urb. El Vergel, Santo Domingo, Rep. Dom., tel.: 809-381-5000, correo electrónico:
+    servicios@mapfresaludars.com.do.
+
+</footer>
+
+@{
+    TempData.Remove("printFactImage");
+}

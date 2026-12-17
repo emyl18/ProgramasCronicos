@@ -1,0 +1,50 @@
+﻿.timeline-container {
+    padding-top: 15px;
+    margin: 20px;
+}
+
+.timeline-bubble:hover {
+    border: 1.5px solid rgba(52,73,94,.94);
+    transition: border 0.2s;
+    color: black;
+}
+
+.timeline-bubble {
+    background-color: lightgray;
+    border-radius: 20px;
+    width: 43px;
+    height: 35px;
+    display: inline-block;
+    text-align:center;
+    vertical-align: middle;
+    cursor: pointer;
+    color: black;
+    border: 1.3px solid white;
+}
+
+.timeline-bubble-active {
+    background-color: LightGreen;
+    color: black;
+}
+
+.timeline-bubble-unfinished {
+    background-color: red;
+    color: black;
+}
+
+.timeline-bubble span {
+    padding-top: 7px;
+    display: block;
+    /* vertical-align: middle; */
+}
+
+.timeline-pipe {
+    background-color: lightgray;
+    border-radius: 0px;
+    width: 20px;
+    height: 10px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: -3px;
+    margin-right: -3px;
+}

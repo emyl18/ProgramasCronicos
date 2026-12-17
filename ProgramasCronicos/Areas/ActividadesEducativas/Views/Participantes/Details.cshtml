@@ -1,0 +1,202 @@
+﻿@model ProgramasCronicos.Areas.ActividadesEducativas.Models.ResumenActividad
+
+@{
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <script src="~/scripts/jquery/dist/jquery.min.js"></script>
+    <title>MAPFRE SALUD ARS</title>
+</head>
+<body>
+
+    <table id="tbprint" border="0" cellpadding="0" cellspacing="0" width="720">
+        <tr>
+            <td>
+                <div>
+                    <table style="width:100%">
+                        <tr>
+                            <td rowspan="5">
+
+                                <img alt="logo" src="https://www.arspalic.com.do/wp-content/uploads/2017/10/Logo-ArsPalic.svg" />
+                            </td>
+                            <td>
+                                <label style="margin: 10px 20px; font-weight:bold; font-family:Calibri; font-size:12px;">
+                                    RECLAMACION DE PAGO POR SERVICIOS PRESTADOS
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="margin:10px 25px 5px 25px; font-family: Calibri; font-size: 11px;">
+                                <label style="margin :10px 25px 5px 25px; font-family :Calibri; font-size :11px;">
+                                    TEMA:
+                                </label>
+                                <strong>@Model.Header.Tema</strong>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="margin:5px 25px 10px 25px; font-family:Calibri; font-size:11px;">
+                                <label style="margin :5px 25px 10px 25px; font-family :Calibri; font-size :11px;">
+                                    FECHA DEL EVENTO:
+                                </label>
+                                <strong>@Model.Header.FechaActividad.ToString("dd/MM/yyyy")</strong>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="margin :5px 25px 10px 25px; font-family :Calibri; font-size :11px;">
+                                <label style="margin :5px 25px 10px 25px; font-family :Calibri; font-size :11px;">
+                                    PRESTADOR:
+                                </label>
+                                <strong>@Model.Header.PrestadorId - @Model.Header.Prestador</strong>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="margin :5px 25px 10px 25px; font-family :Calibri; font-size :11px;">
+                                <label style="margin :5px 25px 10px 25px; font-family :Calibri; font-size :11px;">
+                                    Numero Radicacion:&nbsp;&nbsp;
+                                </label>
+                                <strong>@Model.Header.Radicacion</strong>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img alt="l" src="https://www3.arspalicsalud.com.do/PalicCenter/Images/label1.jpg" />
+            </td>
+        </tr>
+        <tr style="display:none">
+            <td style="padding:5px 15px 5px 20px;">
+                <table cellpadding="0" cellspacing="0" style="width:100%">
+                    <tr>
+                        <td style=" width:400px;">
+                            8261230 MERCEDES MAGALY RODRIGUEZ T DE ABREU
+                        </td>
+                        <td>
+                            &nbsp;
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="height:300px;" valign="top">
+                <table cellpadding="1" cellspacing="0"
+                       style="border-collapse:collapse; width: 100%; font-size: small">
+                    <thead>
+                        <tr>
+                            <th style="width: 60%"><b>Nombre</b></th>
+                            <th style="width: 25%"><b>No. Autorización</b></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model.Partipante)
+                        {
+                            <tr>
+                                <td>@r.Afiliado</td>
+                                <td style="text-align: center;">@r.NumeroAutorizacion</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img alt="l" src="https://www3.arspalicsalud.com.do/PalicCenter/Images/label3.jpg" />
+            </td>
+        </tr>
+        <tr>
+            <td style="padding:5px;">
+                <table style="border:0; width:100%; margin-left:5px; font-size: 11px;font-family:Calibri; ">
+                    <tr>
+                        <td>
+                            Cantidad:
+                            @Model.Partipante.Count()
+                            Total Reclamado:
+                            @Model.Header.Costo.ToString("N2")
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img alt="l" src="https://www3.arspalicsalud.com.do/PalicCenter/Images/label0.jpg" />
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p>
+                    Por este medio autorizo a cualquier prestador de servicios de salud, ya sea
+                    médico, clínica, laboratorio, centro de diagnóstico, centro especializado,
+                    farmacia, así como organizaciones, empleador entre otros, a suministrar toda
+                    información que sea solicitada por MAPFRE SALUD ARS SALUD, S.A., correspondiente a todo
+                    tratamiento, servicio, estudio, laboratorio, diagnóstico o beneficios prestados
+                    a mi favor.
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td align="center" style=" text-align:center" valign="top">
+                <table cellpadding="0" cellspacing="0"
+                       style="text-align:center; width: 100%; margin: 15px 0;">
+                    <tr>
+                        <td></td>
+                        <td>
+                            _________________________
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            &nbsp;
+                        </td>
+                        <td>
+                            Firma del Prestador
+                        </td>
+                        <td>
+                            &nbsp;
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <br />
+                <p style="font-size: 10px; text-align:justify; padding:0; margin:0 20px 0 20px;">
+                    Para cualquier información acerca de esta reclamación, llame a nuestra Unidad de
+                    Atención al Cliente al Numero Tel.:809-381-5000 opción 1, o al 1-809-200-1450,
+                    desde el interior sin cargo: correo electrónico servicios@arspalic.com.do.
+                </p>
+                <p style="font-size: 10px; text-align:justify; padding:5px 0; margin:0 20px 0 20px;">
+                    Administración de Riesgos de Salud MAPFRE Salud, S.A, /Av. 27 de Febrero No. 50.
+                    El vergel, Santo Domingo, República Dominicana. Capital Social Autorizado:
+                    RD$100,000,000.00 / Capital Suscrito y pagado RD$82,551,400.00
+                </p>
+                <p style="text-align:center;display:none">
+                    <img alt="barcode" src="https://www3.arspalicsalud.com.do/ barcode.aspx?code=NE003284" />
+                </p>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+
+<script>
+    $(document).ready(function () {
+        window.print();
+       // setTimeout(function () { window.close();  }, 500);
+        //window.onfocus = function () { setTimeout(function () { window.close(); }, 500); }
+    });
+
+</script>
+

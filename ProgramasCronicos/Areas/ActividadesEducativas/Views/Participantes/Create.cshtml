@@ -1,0 +1,283 @@
+﻿@model ProgramasCronicos.Areas.ActividadesEducativas.Models.Participantes
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .fondo {
+        background-color: white !important;
+        margin-top: 50px;
+    }
+
+    .container body-content {
+        background-color: white !important;
+        margin-top: 50px;
+    }
+
+    .dataTables_filter {
+        text-align: right !important;
+    }
+</style>
+
+<div class="right_col" role="main">
+
+    <div class="">
+        <div class="clearfix"></div>
+        <div class="row" style="background-color:white; margin-top: 50px;">
+            <div>
+                <div class="x_panel">
+
+                    <div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                        <h2>Participantes  <br /><small>Carga de participantes</small></h2>
+                        <ul class="nav navbar-form panel_toolbox">
+                            <li>
+                                @if (ViewBag.MarcarCompletado)
+                                {
+                                    <button id="btCompletado" style="float:right" class="btn btn-primary" onclick="return MarcarCompletado()">Marcar Completado</button>
+                                }
+                                else
+                                {
+                                    <button id="btCompletado" class="btn btn-primary" disabled>Completado!</button>
+                                }
+                            </li>
+                        </ul>
+                        <div class="clearfix"></div>
+                   
+                        @using (Html.BeginForm("Upload", "Participantes", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                        {
+                            <table style="margin-bottom: 15px;margin-top: -15px;">
+                                <tr>
+                                    <td style="width: 12%;text-align: left;">Cargar archivo:</td>
+                                    <td>
+
+                                        <input type="hidden" name="eventoId" id="eventoId" value="@ViewBag.evento" />
+                                        <input type="hidden" name="errormsg" id="errormsg" value="@TempData["ErrorMensaje"]" />
+                                        <input type="hidden" name="warningmsg" id="warningmsg" value="@TempData["WarningMensaje"]" />
+                                        <input type="hidden" name="msg" id="msg" value="@TempData["Mensaje"]" />
+                                        <input type="hidden" name="msg2" id="msg2" value="@TempData["Mensaje2"]" />
+                                        <input type="hidden" name="completado" id="completado" value="@ViewBag.MarcarCompletado" />
+                                        <input type="file" name="UploadedFile" />
+                                    </td>
+                                    <td>
+                                        @if (ViewBag.MarcarCompletado)
+                                        {
+                                            <input type="submit" name="Submit" class="btn btn-primary" value="Cargar" style="margin-right:15px" onclick="return DisplayProgressMessage()" />
+
+                                        }
+                                        else
+                                        {
+                                            <input type="submit" name="Submit" class="btn btn-primary" value="Cargar" style="margin-right:15px" disabled />
+
+                                        }
+                                    </td>
+                                    <td style="margin-left:15px;">
+                                        @Html.ActionLink("Atras", "Index", "Actividades", null, new { @class = "btn btn-default" })
+
+                                    </td>
+                                    <td style="width: 60%;text-align: right;">
+                                        <br />
+                                        <br />
+                                        <a href="~/Areas/ActividadesEducativas/Plantilla/Plantilla.xlsx"><strong>Plantilla Excel</strong> <i class="fa fa-file-excel-o" aria-hidden="true"></i></a>
+                                    </td>
+                                </tr>
+                            </table>
+                        }
+
+                        <table id="datatable-fixed-header" class="table table-striped datatable-buttons" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>Identificacion</th>
+                                    <th>Afiliado</th>
+                                    <th>Diagnostico</th>
+                                    <th>Telefono</th>
+                                    <th>Correo</th>
+                                    @if (ViewBag.Estatus == "APERTURADA" | ViewBag.Estatus == "CARGADA")
+                                    {
+                                        <th>Firma</th>
+                                    }
+                                    else
+                                    {
+                                        <th>Reclamación</th>
+                                    }
+                                    <th></th>
+
+
+                                </tr>
+                            </thead>
+                        </table>
+
+
+                    </div>
+
+                  
+                    <div class="x_content">
+                        <br />
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script src="~/Areas/ActividadesEducativas/Script/Participantes/Create.js?v=101"></script>
+@*<script type="text/javascript">
+
+    function MarcarCompletado(){
+        alertify.confirm('Actividades Educativas', 'Desea procesar el evento como completado?', function () {
+            location.href = '@Url.Action("Completado", "Participantes")/@ViewBag.evento';
+        }, null);
+
+
+    }
+     function Borrar(participante){
+         alertify.confirm('Actividades Educativas', 'Desea eliminar el paticipante?', function () {
+             location.href = '@Url.Action("delete", "Participantes")/@ViewBag.evento' + "?idp=" + participante;
+        }, null);
+
+
+    }
+
+
+
+    $(function () {
+        $("#Descripcion").focus();
+        var errormsg = '@TempData["ErrorMensaje"]';
+        var msg = '@TempData["Mensaje"]';
+        var msg2 = '@TempData["Mensaje2"]';
+        console.log(msg);
+
+        if (msg != '') {
+            var data = @Html.Raw(Json.Encode(TempData["Mensaje"]));
+
+            msg = JSON.stringify(data.Data);
+            var errormsg = '@TempData["ErrorMensaje"]';
+            var obj = jQuery.parseJSON(msg);
+
+            var tabla = '<table style="width:100%"><tbody><tr><td><strong>Cantidad registros</strong></td><td style="text-align: right;">'+obj.totalregistro+'</td></tr><tr><td><strong>Duplicados</strong></td><td style="text-align: right;">'+obj.totalduplicado+'</td></tr><tr><td><strong>Total rechazados</strong></td><td style="text-align: right;">'+ obj.totalRechazados+'</td></tr><tr style="font-size:medium;border-top: 1px solid #2a3f54;"><td><strong>Total Registrados</strong></td><td style="text-align: right;"><strong>'+obj.totalregistrados+'<strong></td></tr></tbody></table>';
+
+            console.log(obj);
+            new PNotify({
+                title: 'Información!',
+                text: tabla,
+                type: 'info'
+            });
+        }
+
+        if(msg2 != ''){
+            new PNotify({
+                title: 'Perfecto!',
+                text: msg2,
+                type: 'success'
+            });
+        }
+
+        if (errormsg != '') {
+            new PNotify({
+                title: 'Oh No!',
+                text: errormsg,
+                type: 'error'
+            });
+        }
+    });
+
+    $(document).ready(function () {
+
+
+        var tables1 = $('#datatable-fixed-header').DataTable({
+            dom: "Bfrtip",
+            pageLength: 50,
+            columnDefs: [{
+                "targets": 2,
+                "data": null,
+                "defaultContent": "<button>Click!</button>"
+            }],
+            header: true,
+            buttons: [
+                {
+                    text: "<i class='fa fa-plus'></i> Nuevo Registro ",
+                    className: "btn-sm",
+                    action: function (e, dt, node, config) {
+                        if ('@ViewBag.MarcarCompletado' == 'True')
+                        {
+                            window.location.href = "@Url.Action("Edit", "Participantes", new { id= ViewBag.evento })?idp=0"
+                        }
+                    }
+                },
+              {
+                  extend: "copy",
+                  text: "<i class='fa fa-copy'></i> Copy",
+                  className: "btn-sm",
+                  title: 'Participates Actividad Educativa',
+                  exportOptions: {
+                      columns: [0, 1, 2, 3, 4, 5]
+                  }
+              },
+              {
+                  extend: "csv",
+                  text: "<i class='fa fa-file-excel-o'></i> CSV",
+                  className: "btn-sm",
+                  title: 'Participates Actividad Educativa',
+                  exportOptions: {
+                      columns: [0, 1, 2, 3, 4, 5]
+                  }
+              },
+              {
+                  extend: "excel",
+                  className: "btn-sm",
+                  title: 'Participates Actividad Educativa',
+                  exportOptions: {
+                      columns: [0, 1, 2, 3, 4, 5]
+                  }
+              },
+              {
+                  extend: "pdfHtml5",
+                  className: "btn-sm",
+                  title: 'Participates Actividad Educativa',
+                  exportOptions: {
+                      columns: [0, 1, 2, 3, 4, 5]
+                  }
+              },
+          
+              {
+                  text: "<i class='fa fa-chevron-left'></i> Volver",
+                  className: "btn-sm",
+                  action: function (e, dt, node, config) {
+                      window.location.href = "@Url.Action("Index", "Actividades")"
+                  }
+              }
+            ],
+            select: true,
+            columns: [
+                { data: 'Identificacion' },
+              { data: 'Afiliado' },
+              {data: 'Diagnostico' },
+              { data: 'Telefono' },
+              { data: 'Correo' },
+            //  {data: 'Estatus'},
+                { data: 'NumeroAutorizacion' },
+                {
+
+            render: function (data, type, full) {
+
+                        if ('@ViewBag.MarcarCompletado' == 'True') {
+                            return '<a class="btn btn-default btn-sm" href=' + "@Url.Action("edit","Participantes")/" + @ViewBag.evento + '?idp=' + full.Id + '>' + 'Editar' + '</a> ' + '<a class="btn btn-primary btn-sm" onclick=" return Borrar(' + full.Id + ')" >' + 'Borrar' + '</a>';
+
+                        }
+                        else {
+                            return "";
+                        }
+
+                    }
+                },
+            ],
+            "ajax": {
+                "url": "@Url.Action("LoadDataParticipantes", "Participantes")/"+ @ViewBag.evento,
+                "type": "GET",
+                "dataSrc": ''
+            }
+        });
+    });
+</script>*@
+
+

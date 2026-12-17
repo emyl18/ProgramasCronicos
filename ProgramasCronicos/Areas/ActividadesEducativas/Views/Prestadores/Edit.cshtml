@@ -1,0 +1,136 @@
+﻿@model ProgramasCronicos.Areas.ActividadesEducativas.Models.Prestadores
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .dataTables_filter {
+        text-align: right !important;
+    }
+    .ocultar {
+        display: none !important
+    }
+</style>
+<!-- page content -->
+<div class="right_col" role="main">
+    @using (Html.BeginForm())
+    {
+        <div class="">
+            <div class="clearfix"></div>
+            <div class="row" style="background-color:white; margin-top: 50px;">
+                <div>
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                                <h2>Prestadores  <br /><small>Mantenimiento prestadores</small></h2>
+
+                                <div class="clearfix"></div>
+                            </div>
+                           
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <br />
+
+                            <form class="form-horizontal" id="form1" data-parsley-validate>
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback ocultar">
+                                    <label for="fullname">CODIGO :</label>
+                                    @Html.TextBoxFor(model => Model.Id, new { @class = "form-control", @readonly = "readonly" })
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">PRESTADOR * :</label>
+                                    @Html.TextBoxFor(model => Model.Prestador, new { @class = "form-control", @readonly = "readonly" })
+                                    @Html.HiddenFor(model => Model.CodigoPrestador)
+                                </div>
+
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">Estatus * :</label>
+                                    @Html.DropDownListFor(model => Model.Estatus, new SelectList(new List<Object> { "Activo", "Inactivo" }), new { @class = "form-control" })
+                                </div>
+
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">Monto charlas * :</label>
+                                    @Html.TextBoxFor(model => Model.Monto, new { @class = "form-control", @type = "number" })
+                                    @Html.ValidationMessageFor(m => Model.Monto)
+                                </div>
+
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">Cant. minima participantes * :</label>
+                                    @Html.TextBoxFor(model => Model.CantidadMinima, new { @class = "form-control", @type = "number" })
+                                    @Html.ValidationMessageFor(m => Model.CantidadMinima)
+                                </div>
+
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">Monto por participantes * :</label>
+                                    @Html.TextBoxFor(model => Model.MontoParticipante, new { @class = "form-control", @type = "number" })
+                                    @Html.ValidationMessageFor(m => Model.MontoParticipante)
+                                </div>
+
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">Correos Electronicos <small>Separados por coma (,)</small>* :</label>
+                                    @Html.TextBoxFor(model => Model.Correos, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(m => Model.Correos)
+                                </div>
+
+                                <div class="col-md-9 col-sm-9 col-xs-12 col-md-offset-9">
+                                    @Html.ActionLink("Cancelar", "Index", "Prestadores", null, new { @class = "btn btn-default" })
+                                    <Button ID="btsubmit" class="btn btn-primary" Text="Submit" onclick="return DisplayProgressMessage();">Aceptar</Button>
+                                    <a onclick="Delete(@Model.Id)" class="btn btn-danger">Eliminar</a>
+                                    <br />
+                                    <br />
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script type="text/javascript">
+    function Delete(id) {
+        alertify.confirm('Actividades Educativas', 'Seguro que desea eliminar este registro?', function () {
+            location.href = '@Url.Action("Delete", "Prestadores")/' + id;
+        }, null);
+    }
+
+    $(function () {
+        $("#Descripcion").focus();
+        var msg = '@TempData["Mensaje"]';
+        var errormsg = '@TempData["ErrorMensaje"]';
+
+
+
+        if (msg != '') {
+            new PNotify({
+                title: 'Perfecto!',
+                text: msg,
+                type: 'success'
+            });
+        }
+
+        if (errormsg != '') {
+            new PNotify({
+                title: 'Oh No!',
+                text: errormsg,
+                type: 'error'
+            });
+        }
+
+        @*$("#DdlProgramas").change(function () {
+            var self = $(this);
+            var items="";
+            $.getJSON("@Url.Action("GetCharlas", "Charlas")/"+self.val(),
+                                                                function(data){
+              $.each(data,function(index,item){
+                  items += "<option value='" + item.Value + "'>" + item.Text + "</option>";
+              });
+
+              $("#Ddlcharlas").html(items);
+            });
+        });*@
+    });
+
+</script>

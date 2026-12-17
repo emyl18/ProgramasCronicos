@@ -1,0 +1,536 @@
+﻿@using ProgramasCronicos.Models
+@model LoginViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>MAPFRE Salud ARS contigo</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Programas Cronicos MAPFRE Salud ARS ">
+    <meta name="keywords" content="MAPFRE SALUD ARS,Programas Cronicos, Contigo">
+    <meta name="author" content="MAPFRE SALUD ARS">
+
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    @*<script src="~/scripts/jquery-3.0.0.min.js" type="text/javascript"></script>*@
+    <script src="~/Jquery 3.6.0/jquery-3.6.0.min.js"></script>
+
+    <link href="~/Content/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+    <link rel="icon" href="~/Content/favicon.ico" type="image/x-icon" />
+
+    <link href="~/Content/StyleLogin.css?ver=4.8.2" rel="stylesheet" />
+    <link href="https://www.mapfrebhd.com.do/seguros-do/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+    <link href="~/pnotify/dist/pnotify.css" rel="stylesheet" />
+    <link href="~/pnotify/dist/pnotify.buttons.css" rel="stylesheet" />
+    <link href="~/pnotify/dist/pnotify.nonblock.css" rel="stylesheet" />
+    <link href="~/pnotify/dist/pnotify.custom.min.css" rel="stylesheet" />
+
+
+    <script src="~/Scripts/jquery.blockUI.js"></script>
+    <script src="~/Jquery 3.6.0/bootstrap.js"></script>
+    <script src="~/pnotify/dist/pnotify.js"></script>
+    <script src="~/pnotify/dist/pnotify.buttons.js"></script>
+    <script src="~/pnotify/dist/pnotify.nonblock.js"></script>
+
+
+    @*Recatcha*@
+    <script src="https://www.google.com/recaptcha/api.js?hl=es" async defer></script>
+    <style type="text/css">
+        .ocultar {
+            display: none;
+        }
+
+        a:hover {
+            cursor: pointer;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: Calibri;
+        }
+
+            *,
+            *:before,
+            *:after {
+                box-sizing: border-box;
+            }
+
+        html,
+        body,
+        div,
+        span,
+        applet,
+        object,
+        iframe,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        p,
+        blockquote,
+        pre,
+        a,
+        abbr,
+        acronym,
+        address,
+        big,
+        cite,
+        code,
+        del,
+        dfn,
+        em,
+        font,
+        ins,
+        kbd,
+        q,
+        s,
+        samp,
+        small,
+        strike,
+        strong,
+        sub,
+        sup,
+        tt,
+        var,
+        dl,
+        dt,
+        dd,
+        ol,
+        ul,
+        li,
+        fieldset,
+        form,
+        label,
+        legend,
+        table,
+        caption,
+        tbody,
+        tfoot,
+        thead,
+        tr,
+        th,
+        td {
+            border: 0;
+            font-family: Calibri;
+            font-size: 100%;
+            font-style: inherit;
+            font-weight: inherit;
+            margin: 0;
+            outline: 0;
+            padding: 0;
+            vertical-align: baseline;
+        }
+
+        @@media screen and (min-width: 768px) {
+            .palic-btn {
+                width: 400px;
+            }
+        }
+
+        .dark-scheme h1,
+        .dark-scheme h3,
+        .dark-scheme p {
+            color: #ffffff;
+        }
+
+        .palic-btn {
+            display: inline-block;
+            font-weight: 900;
+            letter-spacing: 0.1rem;
+            border-width: 3px;
+            border-style: solid;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-size: 16px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-family: Calibri;
+            line-height: 58px;
+            font-weight: 900;
+            font-style: normal;
+            font-size: 60px;
+            opacity: 1;
+            visibility: visible;
+            -webkit-transition: opacity 0.24s ease-in-out;
+            -moz-transition: opacity 0.24s ease-in-out;
+            transition: opacity 0.24s ease-in-out;
+        }
+
+        h3 {
+            font-family: Calibri;
+            line-height: 26px;
+            letter-spacing: 0px;
+            font-weight: 900;
+            font-style: normal;
+            font-size: 24px;
+            opacity: 1;
+            visibility: visible;
+            -webkit-transition: opacity 0.24s ease-in-out;
+            -moz-transition: opacity 0.24s ease-in-out;
+            transition: opacity 0.24s ease-in-out;
+        }
+
+        .centro-de-autorizaciones-section {
+            width: 100vw !important;
+            /* element.style */
+            position: relative;
+            box-sizing: border-box;
+            padding-left: 0;
+            padding-right: 0;
+            min-height: 100vh;
+            /* .vc_section.vc_row-o-full-height */
+            transition: opacity .5s ease;
+            overflow: hidden;
+            /* .vc_section.vc_section-has-fill */
+            padding-top: 35px;
+            /* .vc_custom_1508877436658 */
+
+            background-image: url(../images/imgfondo.png?1) !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-size: cover !important;
+        }
+
+        section.vc_section.dark-scheme.centro-de-autorizaciones-section.vc_custom_1508858079182.vc_section-has-fill.vc_row-o-full-height {
+            background-position: center top !important;
+        }
+
+        .centro-de-autorizaciones-section h3 {
+            color: #fff;
+        }
+
+        .palic-btn {
+            width: 100%;
+            margin: auto;
+            border: none;
+            color: #fff;
+            padding: 16px 18px;
+        }
+
+
+        .control:not(:last-child) {
+            margin-bottom: 32px;
+        }
+
+        input:not([type=submit]).palic-btn {
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: 400;
+        }
+
+            input:not([type=submit]).palic-btn:hover {
+                background: rgba(19, 52, 97, 0.2);
+                color: #fff;
+            }
+
+        input[type=submit].palic-btn {
+            background-color: #fff;
+            color: black;
+            text-transform: uppercase;
+        }
+
+            input[type=submit].palic-btn:hover {
+                color: #fff;
+                background: #D81E05;
+            }
+
+        #crear-cuenta-input {
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        input::placeholder {
+            font-weight: 400;
+            color: #fff;
+        }
+
+        .contact-text {
+            margin-top: 32px;
+        }
+
+            .contact-text p,
+            .contact-text a {
+                font-size: 14px;
+                color: #fff;
+            }
+
+                .contact-text p:first-child {
+                    margin-bottom: 16px;
+                }
+
+            .contact-text a {
+                display: inline-block;
+                font-weight: 600;
+            }
+
+        @@media screen and (min-width: 768px) {
+            .intro-text {
+                width: 500px;
+            }
+
+            .palic-btn {
+                width: 400px;
+            }
+        }
+
+        label {
+            font-size: 16px;
+            line-height: 18px;
+            color: #dcdff2;
+        }
+
+        .style1 {
+            width: 400px;
+        }
+
+        .auto-style1 {
+            width: 100%;
+        }
+
+        label, p, h1 {
+            color: black !important;
+        }
+    </style>
+
+
+
+    <link href="Images/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+
+
+    <script language="javascript" type="text/javascript">
+        var urlaction = window.location.origin + "/" + window.location.pathname.split("/")[1] + "/";
+        var ruta = window.location.origin + "/"
+
+        urlaction = ruta;
+        if (document.getElementsByTagName) {
+            var inputElement = document.getElementById('Password');
+            /*   inputElement.setAttribute('autocomplete', 'off');*/
+        }
+        $("form").attr('autocomplete', 'off');
+
+        $(document).ready(function () {
+
+            $('#btsubmit').on('click', function (event) {
+                var $this = $(this);
+
+
+                //   validaCapcha(event);
+            });
+        });
+        function validaCapcha(event) {
+            var response = grecaptcha.getResponse();
+            if (response.length == 0) {
+                $('#ErrorCapcha').removeClass("ocultar");
+                event.preventDefault();
+                return;
+            }
+            $('#ErrorCapcha').addClass("ocultar");
+        }
+    </script>
+</head>
+<body style="min-width:1024px; color:black !important">
+    @using (Html.BeginForm("Login", "Account", new { ReturnUrl = "Account/Login" }, FormMethod.Post, new { @class = "form -horizontal", role = "form" }))
+    {
+
+        <input type="hidden" id="dobule_auth" value="@Model.dobleAuth.ToString()" />
+        <input type="hidden" id="e_mail" value="@Model.correo" />
+        <input type="hidden" id="ind_doble_aut" value="@Model.ind_doble_auth" />
+        @*@Html.AntiForgeryToken()*@
+        <div>
+            <section class="vc_section dark-scheme centro-de-autorizaciones-section vc_custom_1508877436658 vc_section-has-fill vc_row-o-full-height">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-12 col-lg-offset-1 col-lg-4 col-md-offset-1 col-md-4 col-xs-12">
+                            @* <img src="https://www3.arspalicsalud.com.do/PalicCenter/Images/Logo-ArsPalic-blanco-01.svg" alt="" style="width: 400px; height: auto; margin-bottom: 32px;">*@
+                            <img src="~/images/AF_MAPFRE_Salud ARS_Mapfre_Salud ARS Horizontal Positivo.png" alt="" style="width: 800px;height: auto;margin-bottom: -30px;">
+                            <h1 style="margin-bottom: 32px;font-size:50px">Contigo</h1>
+
+                            <div class="control">
+                                <label for="correo-input" style="font-weight: 800;">Usuario</label>
+                                <br>
+                                @Html.TextBoxFor(m => Model.Email, new { @class = "palic-btn", required = "required" })
+                            </div>
+                            <div class="control">
+                                <label for="password-input" style="font-weight: 800;">Contraseña</label>
+                                <br>
+                                @Html.PasswordFor(m => Model.Password, new { @class = "palic-btn", required = "required", @type = "password" })
+                            </div>
+                            <div class="control">
+                                <div class="g-recaptcha" data-sitekey="6LdO18MoAAAAAI3lpCUnrikssX7zsKx87v5ofEna"></div>
+                                <br />
+                            </div>
+                            <div class="control">
+                                <input type="submit" ID="btsubmit" class="palic-btn" Text="Iniciar Sesión" value="Iniciar Sesión" />
+                                @*@Html.ActionLink("Iniciar Sesión","Index","Login", new { @class = "palic-btn" })*@
+                            </div>
+                            <div class="control">
+
+                                @*<a href="#" onclick="$('#exampleModalCenter').modal('show');" target="_self" class="linked-icon">
+                                        <b style="color:black">¿Olvidó su contraseña?</b>
+                                    </a>*@
+
+                                <br>
+
+                            </div>
+                            @if (Model != null && Model.errorMensaje != "")
+                            {
+                                <div class="alert alert-danger" role="alert">
+                                    @Model.errorMensaje
+                                </div>
+                            }
+                            <div id="ErrorCapcha" class="alert alert-warning ocultar"><strong>Aviso!</strong> Comprueba que no eres un robot.</div>
+
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-lg-offset-1 col-lg-5 col-md-offset-1 col-md-5 col-xs-12">
+                            <div class="contact-text">
+                                <p style="text-align: justify;">
+                                    Autorizaciones médicas disponibles las 24 horas del día, 365 días del año. <br>
+                                    Llámanos al 809-381-5000, opción 2, y por correo electrónico: <br> autorizacionesmedicas@mapfresaludars.com.do
+
+                                </p>
+                                <p style="text-align: justify;">&copy; 2022 MAPFRE SALUD ARS. Todos los Derechos Reservados.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    }
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLongTitle">Cambio Contraseña</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="x_panel" id="formedit" style="border:0;">
+                        <div class="x_content">
+                            <form>
+                                <div class="form-group">
+                                    <label for="Prestador">Usuario</label>
+                                    @Html.TextBox("txtUsuario", "", new { @class = "form-control", required = "required" })
+                                </div>
+                                <div class="form-group">
+                                    <label for="Prestador">Nueva Contraseña</label>
+                                    @Html.Password("txtContrasenaNueva", "", new { @class = "form-control", required = "required" })
+                                </div>
+                                <div class="form-group">
+                                    <label for="Prestador">Repertir Contraseña </label>
+                                    @Html.Password("txtContrasenaValidar", "", new { @class = "form-control", required = "required" })
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-secondary" data-dismiss="modal">Close</a>
+                    <a class="btn btn-primary" onclick="return olvidoCredenciales()">Cambiar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="mensajeDobleAuth" tabindex="-1" role="dialog" aria-labelledby="mensajeDobleAuth" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mensajeDobleAuthLongTitle"><strong>Autenticación de Dos Factores (TFA)</strong></h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="x_panel" id="formedit" style="border:0;">
+                        <div class="x_content">
+                            <form>
+                                <div class="form-group">
+
+                                    <p>
+                                        Con el objetivo de reforzar la seguridad de nuestra plataforma, próximamente estaremos implementando la
+                                        <strong>Autenticación de Dos Factores (TFA).</strong>
+                                    </p>
+
+                                    <p>
+                                        Este mecanismo requerirá, además de su usuario y contraseña, el ingreso de un
+                                        <strong>código único enviado a su correo electrónico</strong>
+                                        al momento de iniciar sesión.
+                                    </p>
+
+                                    <p>
+                                        Esto nos permite proteger aún más su cuenta frente a accesos no autorizados.
+                                    </p>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-secondary" data-dismiss="modal">Close</a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ValidarToken" tabindex="-1" role="dialog" aria-labelledby="mensajeDobleAuth" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="ValidarTokenLongTitle"><strong>Autenticación de Dos Factores (TFA)</strong></h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="x_panel" id="formedit" style="border:0;">
+                        <div class="x_content">
+                            <form>
+                                <div class="form-group">
+
+                                    <p>
+                                        Favor validar el token enviado al correo
+                                        <strong>@Model.correo</strong>
+                                    </p>
+
+
+                                </div>
+                                <div class="form-group">
+                                    <label for="Prestador">Token</label>
+                                    @Html.TextBox("txtToken", "", new { @class = "form-control", required = "required", onkeypress = "return soloNumeros(event)" })
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-secondary" data-dismiss="modal">Close</a>
+                    <a class="btn btn-primary" onclick="return ValidarToken()">ValidarToken</a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="~/Scripts/ConfiguracionJS/Index.js"></script>
+</body>
+
+
+
+</html>

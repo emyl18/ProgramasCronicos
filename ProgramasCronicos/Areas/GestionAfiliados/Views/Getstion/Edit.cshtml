@@ -1,0 +1,67 @@
+﻿@model ProgramasCronicos.Areas.GestionAfiliados.Models.CandidatoPrograma
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- page content -->
+<div class="right_col" role="main">
+    <input type="hidden" id="msg" value="@TempData["Mensaje"]" />
+    <input type="hidden" id="errormsg" value="@TempData["ErrorMensaje"]" />
+    @using (Html.BeginForm())
+    {
+        <div class="">
+            <div class="clearfix"></div>
+            <div class="row" style="background-color:white; margin-top: 50px;">
+                <div>
+                    <div class="x_panel">
+                        <div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                            <h2>Gestión  <br /><small>Mantenimiento Gestión</small></h2>
+
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <br />
+
+                            <form class="form-horizontal" id="form1" data-parsley-validate>
+
+
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">Gestion :</label>
+                                    @Html.TextBoxFor(m => Model.id, new { @class = "form-control", @readonly = "readonly" })
+                                </div>
+
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">Descripción :</label>
+                                    @Html.TextBoxFor(model => Model.descripcion, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(m => Model.descripcion)
+                                </div>
+
+
+
+                                @if (TempData["ErrorMensaje"] != null)
+                                {
+                                    @Html.TextBox("Mensaje", TempData["ErrorMensaje"], new { style = "display:none" })
+                                }
+
+                                <div class="col-md-9 col-sm-9 col-xs-12 col-md-offset-10">
+                                    @Html.ActionLink("Cancelar", "Index", "Getstion", null, new { @class = "btn btn-default" })
+
+                                    <Button ID="btsubmit" class="btn btn-primary" Text="Submit" >Guardar</Button>
+                                    <br /><br />
+                                </div>
+                                <br /><br />
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<script src="~/Areas/ActividadesEducativas/Script/Actividades/Edit.js"></script>
+
+
+
+

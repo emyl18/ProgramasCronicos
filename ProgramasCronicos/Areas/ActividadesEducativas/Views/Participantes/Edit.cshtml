@@ -1,0 +1,280 @@
+﻿@model ProgramasCronicos.Areas.ActividadesEducativas.Models.Participantes
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- page content -->
+<style>
+    .colorBlanco {
+        color: white;
+    }
+</style>
+
+<style>
+    .fondo {
+        background-color: white !important;
+        margin-top: 50px;
+    }
+
+    .container body-content {
+        background-color: white !important;
+        margin-top: 50px;
+    }
+
+    .dataTables_filter {
+        text-align: right !important;
+    }
+</style>
+
+<div class="right_col" role="main">
+
+
+
+    @using (Html.BeginForm())
+    {
+        <div class="">
+            <div class="clearfix"></div>
+            <div class="row" style="background-color:white; margin-top: 50px;">
+                <div>
+                    <div class="x_panel">
+                        <div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                            <h2>Participantes  <br /><small>Carga de participantes</small></h2>
+                            @*<ul class="nav navbar-right panel_toolbox">
+                                    <li>
+                                        <a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                                        <ul class="dropdown-menu" role="menu">
+                                            <li>
+                                                <a href="#">Settings 1</a>
+                                            </li>
+                                            <li>
+                                                <a href="#">Settings 2</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>*@
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <br />
+
+                            <form class="form-horizontal" id="form1" data-parsley-validate>
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">Identificación *:</label>
+                                    @Html.TextBoxFor(model => Model.Identificacion, new { @class = "form-control", required = "required" })
+
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname"></label>
+                                    <span class="input-group-btn">
+                                        <button type="button" class="btn btn-primary" onclick="validaParticipante();">Buscar</button>
+                                    </span>
+                                    @if (TempData["ErrorMensaje"] != null)
+                                    {
+                                        @Html.TextBox("Mensaje", TempData["ErrorMensaje"], new { style = "display:none" })
+                                    }
+
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">Afiliado *   :</label>
+                                    @Html.TextBoxFor(model => Model.Afiliado, new { @class = "form-control", required = "required", @readonly = "reaonly" })
+
+                                </div>
+
+
+                                <div class="col-md-6 col-sm-6 col-xs-12 xdisplay_inputx form-group has-feedback">
+                                    <label for="fullname">Correo  :</label>
+                                    @Html.TextBoxFor(model => Model.Correo, new { @class = "form-control", @type = "emial", value = "" })
+                                </div>
+
+
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    <label for="fullname">Telefono *  :</label>
+                                    @Html.TextBoxFor(model => Model.Telefono, new { @class = "form-control telefono", required = "required", maxlength = "10" })
+                                </div>
+
+
+
+                                <div class="col-md-9 col-sm-9 col-xs-12 col-md-offset-10">
+                                    @Html.ActionLink("Cancelar", "create", "Participantes", new { id = ViewBag.evento }, new { @class = "btn btn-default" })
+
+                                    <Button ID="btsubmit" class="btn btn-primary" Text="Submit">Guardar</Button>
+                                    <br /><br />
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                    Campos con (*) son obligatorios
+                                </div>
+                                <br /><br />
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        @*<div class="row shadow" style="background-color:white; margin-top: 50px;">
+                <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+                    <div class="spb-asset-content">
+                        <div style="margin-bottom:10px; margin-top:10px">
+                            <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                <label for="fullname">Identificación  :</label>
+                                @Html.TextBoxFor(model => Model.Identificacion, new { @class = "form-control", required = "required" })
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-primary" onclick="validaParticipante();">Buscar</button>
+                                </span>
+                                @if (TempData["ErrorMensaje"] != null)
+                                {
+                                    @Html.TextBox("Mensaje", TempData["ErrorMensaje"], new { style = "display:none" })
+                                }
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                <label for="fullname">Afiliado *   :</label>
+                                @Html.TextBoxFor(model => Model.Afiliado, new { @class = "form-control", required = "required", @readonly = "reaonly" })
+
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-12 form-group">
+                                <label for="fullname">Correo  :</label>
+                                @Html.TextBoxFor(model => Model.Correo, new { @class = "form-control", @type = "emial", value = "" })
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-12 form-group">
+                                <label for="fullname">Telefono *  :</label>
+                                @Html.TextBoxFor(model => Model.Telefono, new { @class = "form-control", required = "required" })
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                <label for="fullname"></label>
+                                <Button ID="btsubmit" class="btn btn-success" Text="Submit" onclick="return cargar();">Buscar</Button>
+                                <Button ID="btnSinPluri" class="btn btn-success modal" Text="Submit" onclick="return cargarPersonasSinPluri();">Sin Reg. Encuentro</Button>
+                                <Button ID="btnPluri" class="btn btn-success modal" Text="Submit" onclick="return cargarPersonasPluri();">Con Reg. Encuentro</Button>
+                                <Button ID="btnPendiente" class="btn btn-success" Text="Submit" onclick="return cargarPersonasPendiente();">Reg. Pendientes</Button>
+                                <div style="text-align:right; padding-top :5px;">
+                                    <a href="@Url.Action("Index","Home")" class="btn btn-default">Atrás</a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="">
+                <div class="clearfix"></div>
+                <div class="row">
+                    <div>
+                        <div class="x_panel">
+                            <div class="x_content">
+                                <br />
+                                <form class="form-horizontal" id="form1" data-parsley-validate>
+                                    <div class="col-md-7">
+                                        <div class="col-md-4">
+                                            <label for="fullname" class="colorBlanco">Identificación :</label>
+                                            <div class="input-group">
+
+                                            </div>
+
+
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-9 col-sm-9 col-xs-12 col-md-offset-3">
+                                        @Html.ActionLink("Cancel", "create", "Participantes", new { id = ViewBag.evento }, new { @class = "btn btn-primary" })
+                                        <Button ID="btsubmit" class="btn btn-success" Text="Submit" onclick="return validaForm();">Aceptar</Button>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+    }
+
+
+
+</div>
+
+
+
+
+<div class="right_col" role="main">
+   
+</div>
+
+<script>
+
+    function validaForm(){
+        console.log($("#form1").valid());
+        //if($("#form1").validate() == true)
+
+        //if($("#form1").validate()){
+        //    return DisplayProgressMessage();
+        //}
+    //    return false;
+    }
+
+    $(document).ready(function () {
+        debugger
+
+        $("#Telefono").mouseleave(function () {
+            $("#Telefono").val($("#Telefono").val().replace(/\s/g, ""));
+        });
+        var errormsg = $("#Mensaje").val();
+     
+        if (errormsg != '' & errormsg != null) {
+            new PNotify({
+                title: 'Error!',
+                text: errormsg,
+                type: 'error'
+            });
+        }
+        $('#form1').validate();
+
+       
+    });
+
+    function validaParticipante() {
+        var identificacion = $("#Identificacion").val();
+        console.log("@Url.Action("ValidaAfiliado", "Participantes")/Identificacion=" + identificacion + "&id=" + @ViewBag.evento);
+        $.ajax({
+            type: "POST",
+            data: '{"Identificacion":"'+ identificacion +'","id":@ViewBag.evento}',
+            url: "@Url.Action("ValidaAfiliado", "Participantes")",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (msg) {
+
+                if(msg.Estatus == 'PDSS' || msg.Estatus == 'PREP'){
+                    $("#Afiliado").val(msg.Afiliado);
+                    $("#Correo").focus();
+                }
+                else
+                {
+                    new PNotify({
+                        title: 'Oh No!',
+                        text: 'Afiliado no se puede registrar, por favor comunicarse con el area correspondiente de MAPFRE SALUD ARS.',
+                        type: 'error'
+                    });
+                }
+                console.log(msg);
+                console.log(msg.Identificacion);
+            },
+            error: function (xhr, status, error) {
+                console.log(error);
+            }
+        });
+    }
+
+</script>
+
+

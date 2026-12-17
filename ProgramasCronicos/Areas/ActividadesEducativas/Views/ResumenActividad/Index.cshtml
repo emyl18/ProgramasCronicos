@@ -1,0 +1,257 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .dataTables_filter {
+        text-align: right !important;
+    }
+    .ocultar {
+        display: none !important;
+    }
+</style>
+
+<div class="right_col" role="main">
+    <div class="">
+        <div class="clearfix"></div>
+        <div class="row" style="background-color:white; margin-top: 50px;">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <input type="hidden" id="session" value="@Session["ROL"]">
+                        <h2>Resumen <small>Actividad</small></h2>
+
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+
+                        <p class="text-muted font-13 m-b-30">
+                            @*Mantenimiento de Actividades [crear, eliminar y modificar]*@
+                        </p>
+                       
+                        <table id="datatable-fixed-header" class="table table-striped datatable-buttons" style="cursor:pointer;width:100%">
+                            <thead>
+                                <tr>
+                                    <th>Módulo</th>
+                                    <th>Tema Charla</th>
+                                    <th>Facilitador</th>
+                                    <th>Fecha Actividad</th>
+                                    <th>Horario</th>
+                                    <th>Modalidad</th>
+                                    <th>Estatus</th>
+
+                                    <th>Cant Afiliados</th>
+                                    <th>Fecha Creacion</th>
+                                    <th>Usario Act</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // var handleDataTableButtons = function () {
+        //  cargaMenu();
+
+        var msg = '@TempData["Mensaje"]';
+        var errormsg = '@TempData["ErrorMensaje"]';
+
+
+        if (msg != '') {
+            new PNotify({
+                title: 'Perfecto!',
+                text: msg,
+                type: 'success'
+            });
+        }
+
+        if (errormsg != '') {
+            new PNotify({
+                title: 'Oh No!',
+                text: errormsg,
+                type: 'error'
+            });
+        }
+
+        DisplayProgressMessage();
+
+        var tables1 = $('#datatable-fixed-header').DataTable({
+            dom: "Bfrtip",
+            "order": [[3, "desc"], [4, 'asc']],
+            columnDefs: [
+                {
+                    "targets": 6,
+                    "className": "text-center",
+                }
+            ], language: {
+                "sProcessing": "Procesando...",
+                "sLengthMenu": "Mostrar _MENU_ registros",
+                "sZeroRecords": "No se encontraron resultados",
+                "sEmptyTable": "Ningún dato disponible en esta tabla",
+                "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                "sInfoPostFix": "",
+                "sSearch": "Buscar:",
+                "sUrl": "",
+                "sInfoThousands": ",",
+                "sLoadingRecords": "Cargando...",
+                "oPaginate": {
+                    "sFirst": "Primero",
+                    "sLast": "Último",
+                    "sNext": "Siguiente",
+                    "sPrevious": "Anterior"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                }
+            },
+            initComplete: function () {
+
+            var session = $("#session").val();
+
+            if (session == "AdministradorPalic") {
+                $("#divEditar").removeClass("ocultar");
+
+            }
+            else {
+                $("#divEditar").addClass("ocultar");
+
+            }
+            //RemoveProgressMessage();
+        },
+            buttons: [
+
+              {
+                  text: "<i class='fa fa-copy'></i> Copy",
+                  extend: "copy",
+                  className: "btn-sm"
+              },
+                    {
+                        text: "<i class='fa fa-file-excel-o'></i> Excel",
+                        extend: "csv",
+                        className: "btn-sm",
+                        title: 'Resumen Actividad Educativa',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7,8]
+                        }
+                    },
+                    {
+                        text: "<i class='fa fa-file-excel-o'></i> Excel",
+                        extend: "excel",
+                        className: "btn-sm",
+                        title: 'Resumen Actividad Educativa', exportOptions: {
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7,8]
+                        }
+                    },
+                    {
+                        text: "<i class='fa fa-file-pdf-o'></i> PDF",
+                        extend: "pdfHtml5",
+                        className: "btn-sm",
+                        title: 'Resumen Actividad Educativa',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7,8]
+                        }
+                    },
+                    {
+                        text: "<i class='fa fa-print'></i> Print",
+                        extend: "print",
+                        className: "btn-sm",
+                        title: 'Resumen Actividad Educativa',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7,8]
+                        }
+                    }
+            ],
+            select: true,
+            //   data: datas.rows,
+            initComplete: function () {
+                RemoveProgressMessage();
+            },
+            columns: [
+                { data: 'Charla' },
+
+                { data: 'Tema' },
+                { data: 'facilitador' },
+              {
+                  data: 'FechaActividad', render: function (d) {
+                      return moment(d).format("MM/DD/YYYY");
+                  }
+              },
+                { data: 'descHorario' },
+              //{ data: 'Programa' },
+                { data: 'modalidadvalor' },
+                { data: 'Estatus' },
+
+                {
+                    data: 'Cantidad'
+                },
+        {
+            data: 'FechaCreacion', render: function (d) {
+                return moment(d).format("DD/MM/YYYY");
+            }
+
+                },
+                {
+                    data: 'usuarioActualiza'
+                },
+
+        {
+            data: 'Estatus',
+            data: 'usuarioActualiza',
+            render: function (data, type, full) {
+
+                if (full.Estatus == "VALIDADA") {
+
+                    var session = $("#session").val();
+
+                    if (session == "AdministradorPalic") {
+                        return '<a class="btn btn-primary btn-sm" href=' + "@Url.Action("edit", "ResumenActividad")/" + full.Id + '>' + 'Procesar' + '</a>' +
+                        '<a class="btn btn-success btn-sm " style="margin-top:5px" id="divEditar"  onclick="return Actualizar(' + full.Id + ')">Actualizar</a>';
+
+
+                    }
+                    else {
+                         return '<a class="btn btn-primary btn-sm" href=' + "@Url.Action("edit", "ResumenActividad")/" + full.Id + '>' + 'Procesar' + '</a>'
+
+                    }
+                   
+                }
+                else {
+                    return '<a class="btn btn-default btn-sm" href=' + "@Url.Action("edit", "ResumenActividad")/" + full.Id + '>' + 'Ver' + '</a>';
+                }
+            }
+                },
+
+            ],
+            "ajax": {
+                "url": "@Url.Action("loaddata", "ResumenActividad")",
+                "type": "GET",
+                "dataSrc": ''
+            }
+        });
+    });
+    var urlaction = window.location.origin + "/" + window.location.pathname.split("/")[1];
+    function Actualizar(idevento) {
+        alertify.confirm('Actividades Educativas', 'Desea actualizar el estatus de esta actividad a Aperturada?', function () {
+            location.href = urlaction + "/ActividadesEducativas/Participantes/ActualizarAperturadaR/" + idevento;
+        }, null);
+
+
+    }
+
+</script>
+
+
+
+
+

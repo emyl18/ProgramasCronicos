@@ -1,0 +1,233 @@
+﻿
+@{
+    ViewBag.Title = "ImagenesPendientes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/jquery-ui-1.12.1.custom/jquery-ui.css" rel="stylesheet" />
+<link href="~/jquery-ui-1.12.1.custom/jquery-ui.theme.min.css" rel="stylesheet" />
+
+<script src="~/Scripts/DataTables/jquery.dataTables.js"></script>
+<link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+@*<link href="~/bootstrap-select-1.12.4/dist/css/bootstrap-select.min.css" rel="stylesheet" />*@
+<link href="~/Content/alertifyjs/alertify.min.css" rel="stylesheet" />
+<link href="~/Content/alertifyjs/themes/semantic.css" rel="stylesheet" />
+@*<link href="~/assets/css/material-bootstrap-wizard.css" rel="stylesheet" />*@
+<script src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Scripts/alertify.min.js"></script>
+<link href="~/Content/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+
+
+<style>
+    [data-id="ddlDiagnosticos"] {
+        background-color: #133461 !important;
+    }
+
+    [data-id="ddlCoberturas"] {
+        color: white !important;
+        background-color: #133461 !important;
+    }
+
+    [aria-controls="datatable-fixed-cobertura"] {
+        width: 95%;
+    }
+
+    .dataTables_filter {
+        text-align: right !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: red;
+        border-radius: 10px;
+    }
+
+    table.mytable tr, th {
+        font-size: 12px;
+    }
+
+    table.mytable tr, td {
+        border-bottom: 1px solid #ddd;
+        vertical-align: middle !important;
+        font-size: 11px;
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        /*font-family:Calibri;*/
+    }
+
+    .progress-bar {
+        color: #0c0c0c;
+    }
+
+    .profile_title {
+        background: #F5F7FA;
+        border: 0;
+        padding: 7px 0;
+        display: -ms-flexbox;
+        display: flex;
+    }
+
+    .open {
+        max-width: 750px;
+    }
+
+    .shadow {
+        box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+    }
+
+    .profile_rigth {
+        float: right;
+        width: 25%;
+        padding-left: 1px;
+    }
+
+    .profile_left {
+        width: 18%;
+    }
+
+    .body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+        font-family: Calibri /*"Roboto", "Helvetica", "Arial", "sans-serif"*/;
+        font-weight: 300;
+        line-height: 1.5em;
+    }
+
+
+    /*.ui-autocomplete-input {
+      border: none;
+      font-size: 14px;
+
+      height: 24px;
+      margin-bottom: 5px;
+      padding-top: 2px;
+      border: 1px solid #DDD !important;
+      padding-top: 0px !important;
+      z-index: 1511;
+      position: relative;
+    }*/
+    .ui-menu .ui-menu-item a {
+        font-size: 12px;
+    }
+
+    .ui-autocomplete {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1510 !important;
+        float: left;
+        display: none;
+        min-width: 160px;
+        width: 160px;
+        padding: 4px 0;
+        margin: 2px 0 0 0;
+        list-style: none;
+        background-color: #ffffff;
+        border-color: #ccc;
+        border-color: rgba(0, 0, 0, 0.2);
+        border-style: solid;
+        border-width: 1px;
+        -webkit-border-radius: 2px;
+        -moz-border-radius: 2px;
+        border-radius: 2px;
+        -webkit-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -moz-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        -webkit-background-clip: padding-box;
+        -moz-background-clip: padding;
+        background-clip: padding-box;
+        *border-right-width: 2px;
+        *border-bottom-width: 2px;
+    }
+
+    .ui-menu-item > a.ui-corner-all {
+        display: block;
+        padding: 3px 15px;
+        clear: both;
+        font-weight: normal;
+        line-height: 18px;
+        color: #555555;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .ui-state-hover, .ui-state-active {
+        color: #ffffff;
+        text-decoration: none;
+        background-color: #0088cc;
+        border-radius: 0px;
+        -webkit-border-radius: 0px;
+        -moz-border-radius: 0px;
+        background-image: none;
+    }
+
+    .dt-body-right {
+        text-align: center;
+        width: 100px;
+    }
+
+    .derecha {
+        text-align: right;
+    }
+</style>
+
+<div>
+    <h2 style="text-align :center;color:white;">
+        Reclamaciones Pendientes de Imagen
+        <input type="hidden" id="empresa" value="@Session["EmpresaCodigo"]">
+        <input type="hidden" id="msg" value="@TempData["Mensaje"]">
+        <input type="hidden" id="msgErr" value="@TempData["ErrorMensaje"]">
+    </h2>
+
+    <div class="row shadow" style="background-color:white; padding-top: 15px; padding-bottom: 35px; ">
+
+        <div class="col-md-12 col-xs-12 col-lg-12">
+            <div class="row" style="padding: 10px;">
+                <div class="col-xs-12 col-md-7">
+
+                </div>
+              
+                <div class="col-xs-12 col-md-5">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="No. Prestador" name="NoPrestador" id="NoPrestadorValue" style="visibility: hidden">
+                        <span class="input-group-btn">
+                            <button id="searchBtn" class="btn btn-default btn-success" name="Buscar" type="button" style="visibility: hidden">Buscar</button>
+                        </span>
+                        @*<span class="input-group-addon"></span>*@
+                        <span class="input-group-btn">
+                            <button id="subirBtn" class="btn btn-success" type="button" name="Subir" onclick="subirImagen()" disabled>Procesar</button>
+                        </span>
+                        <span class="input-group-btn">
+                            <a href="@Url.Action("Index","Home")" class="btn btn-default" type="button" name="Atras">Atrás</a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="spb_icon_box_grid col-sm-12" data-columns="4" data-colour="dark">
+            <div class="spb-asset-content">
+                <div style="margin-bottom:10px; margin-top:10px">
+                    <div style="padding: 20px; overflow-x: scroll">
+                        <table id="datatable-fixed-header" class="table table-striped datatable-buttons compact" style="cursor:pointer;width:100%; margin-bottom:10px; margin-top:10px"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <link href="~/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+    <link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/DataTables/css/buttons.bootstrap.min.css" rel="stylesheet" />
+
+    <script src="~/Scripts/accounting.min.js"></script>
+    <link href="~/Content/tile.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+    <script src="~/Scripts/fileinput.js"></script>
+
+
+    <script src="~/Scripts/autorizacionesJS/ImagenesPendientes.js"></script>
+   
+
+</div>
+
